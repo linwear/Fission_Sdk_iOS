@@ -353,7 +353,7 @@ SDK 分为以下模块，RTK、HS、Pay 均包含 Core：
 | Core | 基础模块：蓝牙连接、AT/BG 指令、OTA 管理 | ✅ |
 | RTK | 瑞昱芯片：原厂 OTA、表盘 RLE 压缩、语音 | ✅ |
 | HS | 海思芯片：表盘压缩、opus；以及 FFmpeg 音视频转码、NFC 破解 | ✅ |
-| Pay | 支付卡片（英飞凌 Secora），需要 Firebase，见[支付卡片API](#支付卡片apifbpaycommand) |  |
+| Pay | 支付卡片（英飞凌 Secora），需要 Firebase，由 App 自行安装，见[支付卡片API](#支付卡片apifbpaycommand) |  |
 
 SDK 仅支持通过 CocoaPods 安装。
 
@@ -384,13 +384,16 @@ pod 'Fission_Sdk_iOS/RTK', :git => 'https://github.com/linwear/Fission_Sdk_iOS.g
 pod 'Fission_Sdk_iOS/HS', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
 ```
 
-需要支付卡片时，再加上 Pay 模块和 Firebase（SDK 不会自动安装 Firebase）：
+需要支付卡片时，再加上 Pay 模块。Firebase 由 App 自行安装，可用 CocoaPods，或官方推荐的 Swift Package Manager：
 
 ```ruby
 pod 'Fission_Sdk_iOS/Pay', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+# CocoaPods 安装 Firebase：
 pod 'Firebase/Core'
 pod 'Firebase/Messaging'
 ```
+
+Swift Package Manager：Xcode 中 `File > Add Package Dependencies`，仓库 `https://github.com/firebase/firebase-ios-sdk`，勾选 `FirebaseCore` 和 `FirebaseMessaging`。详见 [Firebase 接入说明](https://firebase.google.com/docs/ios/setup)。
 
 2、运行 `pod install`，然后打开生成的 `.xcworkspace`。
 
@@ -5953,7 +5956,8 @@ typedef NS_ENUM (NSInteger, FB_CUSTOMDIALITEMS) {
 ### 使用前准备
 
 1. 把英飞凌提供的 `config.plist` 加入 App target。地址、OEM、分组和型号都从这里读取。
-2. 英飞凌要求 App 集成 Firebase（FirebaseCore、FirebaseMessaging）。SDK 不会安装和初始化 Firebase，以下由 App 完成：
+2. 英飞凌要求 App 集成 Firebase（FirebaseCore、FirebaseMessaging）。Firebase 由 App 自行安装，可用 CocoaPods，或官方推荐的 Swift Package Manager，以下由 App 完成：
+   - 安装 Firebase。CocoaPods 添加 `Firebase/Core` 和 `Firebase/Messaging`；Swift Package Manager 添加仓库 `https://github.com/firebase/firebase-ios-sdk`，勾选 `FirebaseCore` 和 `FirebaseMessaging`。
    - 把 `GoogleService-Info.plist` 加入 App target，其中的 `BUNDLE_ID` 要和 App 一致。文件从 Firebase 控制台或英飞凌 PORTAL 获取。
    - 在 Firebase 控制台上传 APNs 密钥，工程开启 `Push Notifications`，以及 `Background Modes` 里的 `Remote notifications`。
    - App 启动时调用 `[FIRApp configure]` 和 `registerForRemoteNotifications`，拿到 device token 后赋给 `[FIRMessaging messaging].APNSToken`。
