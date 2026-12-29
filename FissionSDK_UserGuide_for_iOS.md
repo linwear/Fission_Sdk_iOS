@@ -2,7 +2,7 @@
 
 [简体中文](iOS版FissionSDK用户指南.md)｜English
 
-Applies to: Fission_Sdk_iOS **4.0.0**
+Applies to: Fission_Sdk_iOS **4.0.0** (Build **20261229001**)
 
 > Preface: The SDK expects you to understand the basic concepts of BLE (Bluetooth Low Energy) and to be proficient with Apple's Bluetooth framework CoreBluetooth.
 
@@ -293,7 +293,7 @@ Applies to: Fission_Sdk_iOS **4.0.0**
 
 | Version | Release Date | Update Content | Note |
 | :--- | :--- | :--- | :--- |
-| V4.0.0 | 2026-12-28 | 1. Requires iOS 16.0 or later<br>2. Modular integration: Core, RTK, HS and Pay can be installed separately, see "Import SDK"<br>3. Added the payment card module, see FBPayCommand / FBPayCard |  |
+| V4.0.0 | 2026-12-29 | 1. Requires iOS 16.0 or later<br>2. Modular integration: Core, RTK, HS and Pay can be installed separately, see "Import SDK"<br>3. Added the payment card module, see FBPayCommand / FBPayCard | Build 20261229001 |
 | V3.3.7 | 2026-04-22 | 1. Sleep status record, added resting heart rate (some devices only), see FBSleepStatusRecordModel<br>2. Fixed altitude parsing |  |
 | V3.3.6 | 2026-04-03 | 1. Compatible with RTK OTA upgrade |  |
 | V3.3.5 | 2026-02-05 | 1. Generating a custom dial now returns FBCustomDialResult instead of NSData<br>2. Swift5 |  |
