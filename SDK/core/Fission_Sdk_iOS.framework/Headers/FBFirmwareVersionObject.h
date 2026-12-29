@@ -707,6 +707,13 @@ NS_ASSUME_NONNULL_BEGIN
 */
 @property (nonatomic, assign) BOOL supportBloodPressurePrivate;
 
+/**
+ 🌟是否支持英飞凌钱包支付｜Whether to support Infineon wallet payment🌟
+ 
+ @note  NO：不支持、YES：支持｜NO: not support YES: support
+*/
+@property (nonatomic, assign) BOOL supportInfineonWalletPayment;
+
 
 @end
 

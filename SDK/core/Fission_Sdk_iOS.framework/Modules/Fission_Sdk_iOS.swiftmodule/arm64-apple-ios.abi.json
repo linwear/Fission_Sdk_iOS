@@ -3026,6 +3026,174 @@
           },
           {
             "kind": "Function",
+            "name": "passcodeIsSet",
+            "printedName": "passcodeIsSet(deviceName:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.NSNumber?, Foundation.NSError?) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Foundation.NSNumber?, Foundation.NSError?)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "Foundation.NSNumber?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "NSNumber",
+                            "printedName": "Foundation.NSNumber",
+                            "usr": "c:objc(cs)NSNumber"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "Foundation.NSError?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "NSError",
+                            "printedName": "Foundation.NSError",
+                            "usr": "c:objc(cs)NSError"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@Fission_Sdk_iOS@objc(cs)FBPaySecoraBridge(cm)passcodeIsSetWithDeviceName:completion:",
+            "mangledName": "$s15Fission_Sdk_iOS17FBPaySecoraBridgeC13passcodeIsSet10deviceName10completionySS_ySo8NSNumberCSg_So7NSErrorCSgtctFZ",
+            "moduleName": "Fission_Sdk_iOS",
+            "static": true,
+            "objc_name": "passcodeIsSetWithDeviceName:completion:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "changePin",
+            "printedName": "changePin(from:to:deviceName:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.NSNumber?, Foundation.NSError?) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Foundation.NSNumber?, Foundation.NSError?)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "Foundation.NSNumber?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "NSNumber",
+                            "printedName": "Foundation.NSNumber",
+                            "usr": "c:objc(cs)NSNumber"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "Foundation.NSError?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "NSError",
+                            "printedName": "Foundation.NSError",
+                            "usr": "c:objc(cs)NSError"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@Fission_Sdk_iOS@objc(cs)FBPaySecoraBridge(cm)changePinFrom:to:deviceName:completion:",
+            "mangledName": "$s15Fission_Sdk_iOS17FBPaySecoraBridgeC9changePin4from2to10deviceName10completionySS_S2SySo8NSNumberCSg_So7NSErrorCSgtctFZ",
+            "moduleName": "Fission_Sdk_iOS",
+            "static": true,
+            "objc_name": "changePinFrom:to:deviceName:completion:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "verifyPin",
             "printedName": "verifyPin(_:deviceName:completion:)",
             "children": [
@@ -3195,6 +3363,112 @@
               "AccessControl",
               "ObjC",
               "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "saveSyncedPin",
+            "printedName": "saveSyncedPin(_:deviceName:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@Fission_Sdk_iOS@objc(cs)FBPaySecoraBridge(cm)saveSyncedPin:deviceName:",
+            "mangledName": "$s15Fission_Sdk_iOS17FBPaySecoraBridgeC13saveSyncedPin_10deviceNameySS_SStFZ",
+            "moduleName": "Fission_Sdk_iOS",
+            "static": true,
+            "objc_name": "saveSyncedPin:deviceName:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "syncedPin",
+            "printedName": "syncedPin(forDeviceName:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@Fission_Sdk_iOS@objc(cs)FBPaySecoraBridge(cm)syncedPinForDeviceName:",
+            "mangledName": "$s15Fission_Sdk_iOS17FBPaySecoraBridgeC9syncedPin13forDeviceNameSSSgSS_tFZ",
+            "moduleName": "Fission_Sdk_iOS",
+            "static": true,
+            "objc_name": "syncedPinForDeviceName:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "clearSyncedPin",
+            "printedName": "clearSyncedPin(forDeviceName:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@Fission_Sdk_iOS@objc(cs)FBPaySecoraBridge(cm)clearSyncedPinForDeviceName:",
+            "mangledName": "$s15Fission_Sdk_iOS17FBPaySecoraBridgeC14clearSyncedPin13forDeviceNameySS_tFZ",
+            "moduleName": "Fission_Sdk_iOS",
+            "static": true,
+            "objc_name": "clearSyncedPinForDeviceName:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -5092,21 +5366,21 @@
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "StringLiteral",
-      "offset": 61329,
+      "offset": 63788,
       "length": 20,
       "value": "\"FBPayCardNicknames\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "StringLiteral",
-      "offset": 63822,
+      "offset": 66281,
       "length": 28,
       "value": "\"FBPayDeletedCardReferences\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "StringLiteral",
-      "offset": 65605,
+      "offset": 68064,
       "length": 20,
       "value": "\"FBPayCardAsDefault\""
     },

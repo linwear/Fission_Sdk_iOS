@@ -472,10 +472,18 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger deviceLink
 /// 删除安全单元支付密码：resetWearable 做 DELETE CVM，再清云端 CDCVM 挑战。不删银行卡。
 /// 安全单元上本来就没有密码（6A82 / 6A88）时，SDK 直接按成功返回。
 + (void)deletePinWithDeviceName:(NSString * _Nonnull)deviceName completion:(void (^ _Nonnull)(NSNumber * _Nullable, NSError * _Nullable))completion;
+/// 安全单元是否已经设过支付密码。
++ (void)passcodeIsSetWithDeviceName:(NSString * _Nonnull)deviceName completion:(void (^ _Nonnull)(NSNumber * _Nullable, NSError * _Nullable))completion;
+/// 手表改密后，用旧口令在安全单元上换成新口令。
++ (void)changePinFrom:(NSString * _Nonnull)oldPin to:(NSString * _Nonnull)newPin deviceName:(NSString * _Nonnull)deviceName completion:(void (^ _Nonnull)(NSNumber * _Nullable, NSError * _Nullable))completion;
 /// 手表本地验 PIN 通过后，在安全单元上做与手机相同的验证解锁。成功才回 YES。
 + (void)verifyPin:(NSString * _Nonnull)pin deviceName:(NSString * _Nonnull)deviceName completion:(void (^ _Nonnull)(NSNumber * _Nullable, NSError * _Nullable))completion;
 /// 按卡的参考号拉云端交易。不访问支付 IC。返回商户、金额、货币码和时间，最多由调用方截成 20 条。
 + (void)fetchTransactionsWithReference:(NSString * _Nonnull)reference scheme:(NSString * _Nonnull)scheme deviceName:(NSString * _Nonnull)deviceName completion:(void (^ _Nonnull)(NSArray * _Nullable, NSError * _Nullable))completion;
+/// 给手表补发 PIN:1 用的同步口令。按手表名存在钥匙串。
++ (void)saveSyncedPin:(NSString * _Nonnull)pin deviceName:(NSString * _Nonnull)deviceName;
++ (NSString * _Nullable)syncedPinForDeviceName:(NSString * _Nonnull)deviceName SWIFT_WARN_UNUSED_RESULT;
++ (void)clearSyncedPinForDeviceName:(NSString * _Nonnull)deviceName;
 + (void)clearCardsWithDeviceName:(NSString * _Nonnull)deviceName completion:(void (^ _Nonnull)(NSNumber * _Nullable, NSError * _Nullable))completion;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end

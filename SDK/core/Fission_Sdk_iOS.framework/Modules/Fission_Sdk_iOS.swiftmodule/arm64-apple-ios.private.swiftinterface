@@ -68,8 +68,13 @@ public typealias RTKChatObjectOnReplySpeechHandler = (_ result: Foundation::URL)
   @objc public static func setupPin(_ pin: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
   @objc(expiryWithReference:deviceName:completion:) public static func expiry(reference: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
   @objc(deletePinWithDeviceName:completion:) public static func deletePin(deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc(passcodeIsSetWithDeviceName:completion:) public static func passcodeIsSet(deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc(changePinFrom:to:deviceName:completion:) public static func changePin(from oldPin: Swift::String, to newPin: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
   @objc(verifyPin:deviceName:completion:) public static func verifyPin(_ pin: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
   @objc(fetchTransactionsWithReference:scheme:deviceName:completion:) public static func fetchTransactions(reference: Swift::String, scheme: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSArray?, Foundation::NSError?) -> Swift::Void)
+  @objc(saveSyncedPin:deviceName:) public static func saveSyncedPin(_ pin: Swift::String, deviceName: Swift::String)
+  @objc(syncedPinForDeviceName:) public static func syncedPin(forDeviceName deviceName: Swift::String) -> Swift::String?
+  @objc(clearSyncedPinForDeviceName:) public static func clearSyncedPin(forDeviceName deviceName: Swift::String)
   @objc public static func clearCards(deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
   @objc override dynamic public init()
   @objc deinit

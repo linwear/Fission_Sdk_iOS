@@ -50,6 +50,11 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) BOOL isDefault;
 
 /**
+ 是否冻结。冻结后手表置灰且不能支付。账户状态为 Suspended 时为 YES｜Whether the card is frozen. A frozen card is greyed out on the watch and cannot pay. YES when the account status is Suspended
+ */
+@property (nonatomic, assign) BOOL isFrozen;
+
+/**
  英飞凌返回的卡片状态，例如 Active、Suspended、Pending。Pending 表示还没有开通完成，不能支付，不会设为默认卡，也不下发到手表，可以删除｜Card status returned by Infineon, such as Active, Suspended or Pending. A Pending card is not fully provisioned: it cannot pay, is never the default and is not sent to the watch. It can be deleted
  */
 @property (nonatomic, copy, nullable) NSString *status;

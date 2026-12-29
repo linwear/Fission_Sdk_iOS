@@ -32,6 +32,7 @@ FOUNDATION_EXPORT NSInteger const FBPayVerificationUnavailableCode;
     - 收到的推送原样转给 fbPayForwardRemoteNotificationToSecora:completion:。开卡、交易记录、云端删卡和解除关联都要用到推送｜Forward received notifications unchanged to fbPayForwardRemoteNotificationToSecora:completion:. Card provisioning, transaction history, and card deletion or device detach from the cloud all use them
     - 登录后用 [[FIRMessaging messaging] subscribeToTopic:] 订阅 fbPayPushTopics 返回的 topic，否则可能收不到解除关联和强制退出的推送｜After signing in, subscribe to the topics from fbPayPushTopics with [[FIRMessaging messaging] subscribeToTopic:]. Without them, device detach and forced sign-out notifications may not arrive
  c. 在 Info.plist 的 CFBundleURLTypes 注册 URL Scheme，用于银行验证后回到 App。有多个时，SDK 使用第一个｜Register a URL scheme in CFBundleURLTypes in Info.plist so that the app can be reopened after bank verification. If there are several, the SDK uses the first one
+ d. 调用支付接口前，先确认 FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment 为 YES｜Before calling the payment APIs, confirm that FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment is YES
 
  【调用顺序｜Calling order】
  1. 监听与系统回调：App 启动后尽早注册监听，并接好推送和 URL 回调｜Observers and system callbacks: register the observers early after launch, and connect the notification and URL callbacks
@@ -108,7 +109,7 @@ FOUNDATION_EXPORT NSInteger const FBPayVerificationUnavailableCode;
 
 
 #pragma mark - 4. 支付密码｜Payment PIN
-/** 设置 4 位支付密码：先写入安全单元，再通知手表。需要先登录｜Set the 4-digit payment PIN: write it to the secure element, then notify the watch. Sign-in required */
+/** 设置 4 位支付密码：先写入安全单元，再通知手表。需要先登录。四位相同或连续递增、递减的弱密码会被拒绝｜Set the 4-digit payment PIN: write it to the secure element, then notify the watch. Sign-in required. Weak PINs with four identical digits, or four strictly increasing or decreasing digits, are rejected */
 - (void)fbPayNotifyPin:(NSString *)pin block:(FBPayResultBlock)block;
 
 /** 删除支付密码，不删除银行卡。需要先登录｜Delete the payment PIN. Cards are kept. Sign-in required */
@@ -160,7 +161,7 @@ FOUNDATION_EXPORT NSInteger const FBPayVerificationUnavailableCode;
 
 
 #pragma mark - 6. 卡片管理｜Manage cards
-/** 修改昵称、默认卡或顺序后，传完整列表同步给手表｜Sync the full list to the watch after changing a nickname, the default card or the order */
+/** 修改昵称、默认卡、冻结状态或顺序后，传完整列表同步给手表｜Sync the full list to the watch after changing a nickname, the default card, freeze state or the order */
 - (void)fbPaySyncCards:(NSArray<FBPayCard *> *)cards block:(FBPayResultBlock)block;
 
 /** 删除一张卡：先删云端和安全单元，再删手表上的卡，手表确认后回调成功。card 没有 referenceNumber 时不做处理，直接返回成功｜Delete one card from the cloud and secure element, then from the watch. Succeeds once the watch confirms. Does nothing and succeeds when card has no referenceNumber */

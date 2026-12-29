@@ -33,6 +33,8 @@
                                 - 若仅安装 Pay支付卡片 模块（包含Core基础），可以使用：
                                     pod 'Fission_Sdk_iOS/Pay', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
                             3.新增 支付卡片 功能模块 详@link FBPayCommand / FBPayCard
+                            4.FBFirmwareVersionObject 新增标志位:
+                                是否支持英飞凌钱包支付 supportInfineonWalletPayment
  
     project    2026-04-22  Version:3.3.7 Build:20260422001
                             1.睡眠状态记录（增加静息心率，仅部分设备支持） 详@link FBSleepStatusRecordModel
