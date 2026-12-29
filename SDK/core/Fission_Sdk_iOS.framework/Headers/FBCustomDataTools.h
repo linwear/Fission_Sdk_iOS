@@ -65,6 +65,37 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 /**
+ 生成多项目自定义表盘bin文件数据，由于表盘内存空间有限，自定义内容最多不能超过16个控件，不同样式所占用的控件个数都有所不同。添加自定义内容前需要检查表盘空间是否足够｜Generate multi-item custom watch face bin file data. Due to the limited memory space of the watch face, the maximum number of custom content cannot exceed 16 controls, and the number of controls occupied by different styles is different. Before adding custom content, you need to check whether there is enough space on the dial
+ @param items                                 自定义的选项｜Customized options
+ @return                    YES溢出，NO正常｜YES overflow, NO normal
+*/
++ (BOOL)checkForOverflow:(NSArray <FBCustomDialItem *> *)items;
+
+
+/**
+ 单个组件中的控件数量｜Number of controls in a single component
+ @param item                                 自定义的选项｜Customized options
+ @return                   控件的数量｜Number of controls
+ */
++ (int)numberOfControlsInSingleItem:(FBCustomDialItem *)item;
+
+
+/**
+ 所有组件中的控件数量｜Number of controls in all components
+ @param items                               自定义的选项｜Customized options
+ @return                   控件的数量｜Number of controls
+ */
++ (int)numberOfControlsInAllItems:(NSArray <FBCustomDialItem *> *)items;
+
+
+/**
+ 生成多项目自定义表盘bin文件数据 | Generate multi project custom dial bin file data
+ @param dialsModel                                 自定义表盘参数模型｜Custom dial parameter model
+*/
+- (NSData *)fbGenerateMultiProjectCustomDialBinFileDataWithDialsModel:(FBMultipleCustomDialsModel * _Nonnull)dialsModel;
+
+
+/**
  生成自定义运动类型bin文件数据（⚠️暂未开发） | Generate custom motion category bin file data (⚠️Not developed yet)
  @param motionModel                             自定义运动类型参数模型｜Custom motion parameters model
 */

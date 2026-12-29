@@ -76,6 +76,11 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) NSInteger eyeMoveTime;
 
 /**
+ 本次睡眠时静息心率｜Resting heart rate during sleep
+*/
+@property (nonatomic, assign) NSInteger restingHeartRate;
+
+/**
 睡眠状态数组有效长度｜Effective length of sleep state array
 */
 @property (nonatomic, assign) NSInteger EffectiveLength;

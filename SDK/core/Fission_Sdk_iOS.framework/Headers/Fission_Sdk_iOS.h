@@ -15,6 +15,29 @@
   GitHub @link https://github.com/linwear/Fission_Sdk_iOS.git
   修改记录｜Modification Record:
  
+    project    2026-12-28  Version:4.0.0 Build:20261228002
+                            1.最低系统版本要求 iOS 16.0 及以上
+                            2.支持分模块集成:
+                                - 全量安装 RTK + HS 模块（包含Core基础）
+                                    pod 'Fission_Sdk_iOS', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+ 
+                                - 若仅安装 Core 基础模块，可以使用：
+                                    pod 'Fission_Sdk_iOS/Core', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+ 
+                                - 若仅安装 RTK 模块（包含Core基础），可以使用：
+                                    pod 'Fission_Sdk_iOS/RTK', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+ 
+                                - 若仅安装 HS 模块（包含Core基础），可以使用：
+                                    pod 'Fission_Sdk_iOS/HS', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+                        
+                                - 若仅安装 Pay支付卡片 模块（包含Core基础），可以使用：
+                                    pod 'Fission_Sdk_iOS/Pay', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+                            3.新增 支付卡片 功能模块 详@link FBPayCommand / FBPayCard
+ 
+    project    2026-04-22  Version:3.3.7 Build:20260422001
+                            1.睡眠状态记录（增加静息心率，仅部分设备支持） 详@link FBSleepStatusRecordModel
+                            2.修复海拔数值解析
+ 
     project    2026-04-03  Version:3.3.6 Build:20260403001
                             1.兼容 RTK OTA 升级
  
@@ -94,13 +117,13 @@
                             6.获取鼾宝震动记录 @see（FBBgCommand）fbGetSnoreRecordWithBlock:
  
     project    2025-05-16  Version:3.2.8 Build:20250516001
-                            1.新增获取会议纪要列表 @see（FBBgCommand）fbDeleteListFileInfoWithType:withBlock:
+                            1.新增获取会议纪要列表 @see（FBBgCommand）fbGetListFileInfoWithType:withBlock:
                             2.新增读取文件，支持断点续传 @see（FBBgCommand）fbReadFileDataName:resumeOffset:withBlock:
-                            3.新增修改指定文件名称 @see（FBAtCommand）fbSetFileDataName:replaceName:withBlock:
+                            3.新增修改指定文件名称 @see（FBBgCommand）fbSetFileDataName:replaceName:withBlock:
                             4.FB_OTANOTIFICATION 新增类型:
                                 FB_OTANotification_Download_Meeting
-                                FB_OTANotification_Download_Meeting
                                 FB_OTANotification_Album_Image
+                                FB_OTANotification_Avatar_Image
                             5.EM_FUNC_SWITCH 新增类型:
                                 FS_WEATHER_REQUEST_NOTIFY(53)
                                 FS_EXIT_GAME_NOTIFY(55)
@@ -143,7 +166,7 @@
                             11.新增"设置设备授权码"协议（FBBgCommand）fbSetDeviceAuthCodeWithList:withBlock:
                             12.新增"设置离线语音唤醒开关状态"协议（FBAtCommand）fbSetOfflineVoiceData:withBlock:
                             13.新增"设置手电筒开关状态"协议（FBAtCommand）fbSetFlashlightData:withBlock:
-                            14.变更"恢复出厂设置"协议（FBAtCommand）fbUpResetDeviceDataWithShutdown::withBlock:
+                            14.变更"恢复出厂设置"协议（FBAtCommand）fbUpResetDeviceDataWithShutdown:withBlock:
                             15.EM_FUNC_SWITCH 新增类型:
                                 FS_OFFLINEVOICE_AUTH_NOTIFY(48)
                                 FS_OFFLINEVOICE_WARN_NOTIFY(49)
@@ -514,6 +537,8 @@ FOUNDATION_EXPORT const unsigned char Fission_Sdk_iOSVersionString[];
 #import <Fission_Sdk_iOS/FBBloodPressureModel.h>
 #import <Fission_Sdk_iOS/FBBloodCompositionModel.h>
 #import <Fission_Sdk_iOS/FBBloodSugarModel.h>
+#import <Fission_Sdk_iOS/FBPayCard.h>
+#import <Fission_Sdk_iOS/FBPayCardUIConfig.h>
 
 /** 蓝牙管理器｜Bluetooth manager */
 #import <Fission_Sdk_iOS/FBCommandCallback.h>
@@ -522,6 +547,9 @@ FOUNDATION_EXPORT const unsigned char Fission_Sdk_iOSVersionString[];
 #import <Fission_Sdk_iOS/FBAtCommand.h>
 /** BG指令集｜Bg instruction set */
 #import <Fission_Sdk_iOS/FBBgCommand.h>
+#import <Fission_Sdk_iOS/FBPayCommand.h>
+/** 可选模块编译期检测（RTK/HS subspec）｜Optional module availability macros */
+#import <Fission_Sdk_iOS/FBModuleAvailability.h>
 /** OTA管理器｜OTA Manager */
 #import <Fission_Sdk_iOS/FBBluetoothOTA.h>
 /** 生成自定义bin数据工具类｜Generate custom bin data tool class */

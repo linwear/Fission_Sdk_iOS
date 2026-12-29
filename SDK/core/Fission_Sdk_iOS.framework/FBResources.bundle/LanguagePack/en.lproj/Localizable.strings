@@ -11,110 +11,167 @@
 /**
  FBAtCommand
  */
-"蓝牙未打开或不支持" = "Bluetooth is not on or not supported";
-"尚未连接到设备" = "Not yet connected to the device";
-"设备尚未初始化完成" = "The device has not been initialized";
-"写指令失败，或缺少连接参数" = "Write instruction failed, or connection parameter missing";
-"应答超时" = "Response timeout";
-"AT指令异常，无效指令/无效参数" = "At instruction exception, invalid instruction / invalid parameter";
-"参数错误，UTC时间设置不能为0" = "Parameter error, UTC time setting cannot be 0";
-"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Parameter error, time zone setting must be greater than or equal to -1440, less than or equal to +1440";
-"数据长度错误" = "Data length error";
-"设备连接超时" = "Device connection timeout";
-"数据写入失败" = "Data writing failed";
+"蓝牙未打开或不支持" = "Bluetooth is off or not supported";
+"尚未连接到设备" = "No device connected";
+"设备尚未初始化完成" = "The device has not finished initializing";
+"写指令失败，或缺少连接参数" = "Failed to send the command, or connection parameters are missing";
+"应答超时" = "Response timed out";
+"AT指令异常，无效指令/无效参数" = "AT command error: invalid command or parameter";
+"参数错误，UTC时间设置不能为0" = "Parameter error: UTC time cannot be 0";
+"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Parameter error: time zone must be between -1440 and +1440";
+"数据长度错误" = "Incorrect data length";
+"设备连接超时" = "Device connection timed out";
+"数据写入失败" = "Failed to write data";
 
-"执行失败，低压无法执行" = "Execution failed, unable to execute";
-"指令状态错误" = "Instruction status error";
-"常规运动中，请先停止当前运动" = "In normal motion, please stop the current motion first";
-"正在通话中，无法执行此指令" = "This command cannot be executed while a call is in progress";
-"手表取消开启运动" = "The watch cancels the movement";
-"本地无此运动信息" = "There is no local sports information";
-"当前设备不支持此功能" = "The current device does not support this feature";
+"执行失败，低压无法执行" = "Failed: the watch battery is too low";
+"指令状态错误" = "Incorrect command state";
+"常规运动中，请先停止当前运动" = "A workout is in progress. Stop it first";
+"正在通话中，无法执行此指令" = "This command is not available during a call";
+"手表取消开启运动" = "The workout start was canceled on the watch";
+"本地无此运动信息" = "This workout was not found on the device";
+"当前设备不支持此功能" = "This device does not support this feature";
 
 /**
  FBBgCommand
  */
-"参数错误，开始查询时间不能大于结束查询时间" = "Parameter error, start query time cannot be greater than end query time";
+"参数错误，开始查询时间不能大于结束查询时间" = "Parameter error: the query start time cannot be later than the end time";
 
-"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Parameter error, user ID setting must be greater than 0, less than 0xFFFF (4294967295)";
-"参数错误，用户昵称设置长度需小于32字节" = "Parameter error, user nickname setting length should be less than 32 bytes";
-"参数错误，用户身高设置需大于100cm，小于250cm" = "Parameter error, user height setting should be greater than 100cm and less than 250cm";
-"参数错误，用户体重设置需大于30kg，小于250kg" = "Parameter error, user's weight should be greater than 30kg and less than 250kg";
-"参数错误，用户年龄设置需大于5岁，小于130岁" = "Parameter error, user's age should be more than 5 years old and less than 130 years old";
-"参数错误，用户步幅设置需大于40，小于90" = "Parameter error, user stride setting should be greater than 40 and less than 90";
+"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Parameter error: user ID must be greater than 0 and less than 0xFFFFFFFF (4294967295)";
+"参数错误，用户昵称设置长度需小于32字节" = "Parameter error: nickname must be shorter than 32 bytes";
+"参数错误，用户身高设置需大于100cm，小于250cm" = "Parameter error: height must be greater than 100 cm and less than 250 cm";
+"参数错误，用户体重设置需大于30kg，小于250kg" = "Parameter error: weight must be greater than 30 kg and less than 250 kg";
+"参数错误，用户年龄设置需大于5岁，小于130岁" = "Parameter error: age must be greater than 5 and less than 130";
+"参数错误，用户步幅设置需大于40，小于90" = "Parameter error: stride length must be greater than 40 and less than 90";
 
-"参数错误，序号ID设置需大于等于0，小于等于%d" = "Parameter error, serial number ID setting must be greater than or equal to 0 and less than or equal to %d";
-"参数错误，描述内容设置长度需小于24字节" = "Parameter error, description content setting length should be less than 24 bytes";
-"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Parameter error, date time setting cannot be empty, format: YYYY-MM-dd HH:mm";
-"参数错误，时间设置不能为空，格式：HH:mm" = "Parameter error, time setting cannot be empty, format: HH:mm";
-"参数错误，星期未选择" = "Parameter error, week not selected";
-"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Parameter error, week checkmark setting cannot be empty (Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday)";
+"参数错误，序号ID设置需大于等于0，小于等于%d" = "Parameter error: ID must be between 0 and %d";
+"参数错误，描述内容设置长度需小于24字节" = "Parameter error: description must be shorter than 24 bytes";
+"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Parameter error: date and time cannot be empty. Format: YYYY-MM-dd HH:mm";
+"参数错误，时间设置不能为空，格式：HH:mm" = "Parameter error: time cannot be empty. Format: HH:mm";
+"参数错误，星期未选择" = "Parameter error: no day of the week selected";
+"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Parameter error: select at least one day of the week (Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday)";
 
-"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Parameter error, start time, absolute minutes of a day (greater than or equal to 0 minutes, less than or equal to 1440 minutes)";
-"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Parameter error, end time, absolute minutes of a day (greater than or equal to 0 minutes, less than or equal to 1440 minutes)";
-"参数错误，起始时间需小于结束时间" = "Parameter error, start time should be less than end time";
-"参数错误，检测时间需大于0" = "Parameter error, detection time must be greater than 0";
-"参数错误，目标步数需大于0" = "Parameter error, target steps must be greater than 0";
+"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Parameter error: start time must be given in minutes from midnight (0 to 1440)";
+"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Parameter error: end time must be given in minutes from midnight (0 to 1440)";
+"参数错误，起始时间需小于结束时间" = "Parameter error: start time must be earlier than end time";
+"参数错误，检测时间需大于0" = "Parameter error: detection duration must be greater than 0";
+"参数错误，目标步数需大于0" = "Parameter error: step goal must be greater than 0";
 
-"参数错误，目标卡路里消耗需大于0" = "Parameter error, target calorie consumption must be greater than 0";
-"参数错误，目标里程数需大于0" = "Parameter error, target mileage must be greater than 0";
-"参数错误，目标运动时间需大于0" = "Parameter error, target movement time must be greater than 0";
+"参数错误，目标卡路里消耗需大于0" = "Parameter error: calorie goal must be greater than 0";
+"参数错误，目标里程数需大于0" = "Parameter error: distance goal must be greater than 0";
+"参数错误，目标运动时间需大于0" = "Parameter error: workout time goal must be greater than 0";
 
-"参数错误，天气数据推送至少1天，最多%d天" = "Parameter error, weather data pushed for at least 1 day, up to %d days";
-"参数错误，序号设置值范围0-%d" = "Parameter error, sequence number setting value range 0-%d";
+"参数错误，天气数据推送至少一天，最多%d天" = "Parameter error: weather data must cover at least 1 day and at most %d days";
+"参数错误，序号设置值范围0-%d" = "Parameter error: index must be in the range 0-%d";
 
-"参数错误，提前提醒天数，范围为1-3天" = "Parameter error, reminder days in advance, range 1-3 days";
-"参数错误，经期天数，范围为3-15天" = "Parameter error, menstrual period days, range 3-15 days";
-"参数错误，经期周期天数，范围为17-60天" = "Parameter error, menstrual cycle days, range 17-60 days";
-"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "The parameter is wrong. The last menstrual period is month, year, year, month and days. The year range is the last two years (last year, this year), the month range is 1-12, and the days range is 1-31";
-"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Parameter error, reminder time, hour range is 0-23, minute range is 0-59";
+"参数错误，提前提醒天数，范围为1-3天" = "Parameter error: advance reminder must be 1-3 days";
+"参数错误，经期天数，范围为3-15天" = "Parameter error: period length must be 3-15 days";
+"参数错误，经期周期天数，范围为17-60天" = "Parameter error: menstrual cycle length must be 17-60 days";
+"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "Parameter error: invalid date of last period. The year must be last year or this year, the month 1-12 and the day 1-31";
+"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Parameter error: invalid reminder time. The hour must be 0-23 and the minute 0-59";
 
-"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Parameter error, the upper limit of heart rate reminder should be greater than or equal to 30 and less than or equal to 200";
-"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Parameter error, the lower limit of heart rate reminder should be greater than or equal to 30 and less than or equal to 200";
-"参数错误，心率提醒下限值需小于心率提醒上限值" = "Parameter error. The lower limit of heart rate reminder must be less than the upper limit of heart rate reminder";
-"参数错误，心率值连续超标次数不能小于1" = "Parameter error. The number of consecutive exceedances of heart rate value cannot be less than 1";
+"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Parameter error: the high heart rate alert limit must be between 30 and 200";
+"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Parameter error: the low heart rate alert limit must be between 30 and 200";
+"参数错误，心率提醒下限值需小于心率提醒上限值" = "Parameter error: the low heart rate alert limit must be less than the high limit";
+"参数错误，心率值连续超标次数不能小于1" = "Parameter error: the number of consecutive out-of-range heart rate readings cannot be less than 1";
 
-"参数错误，联系人最多不能超过%d个" = "Parameter error, the number of contacts cannot exceed %d";
+"参数错误，联系人最多不能超过%d个" = "Parameter error: no more than %d contacts are allowed";
 
-"空间不足" = "Not enough space";
-"执行失败" = "Execution failed";
-"失败，数据校验未通过" = "Failed, data verification failed";
-"数据无效(格式错误)" = "Invalid data (malformed)";
+"空间不足" = "Not enough storage space";
+"执行失败" = "Operation failed";
+"失败，数据校验未通过" = "Failed: data verification did not pass";
+"数据无效(格式错误)" = "Invalid data (wrong format)";
 "通信中(系统忙)" = "Communication in progress (system busy)";
-"无效指令" = "Invalid instruction";
-"协议版本不符" = "Protocol version does not match";
-"收到正确的结果" = "Get the right results";
+"无效指令" = "Invalid command";
+"协议版本不符" = "Protocol version mismatch";
+"收到正确的结果" = "Correct result received";
 "数据错误" = "Data error";
-"接收超时" = "Receive timeout";
+"接收超时" = "Receiving timed out";
 "内存超出" = "Out of memory";
 "校验和错误" = "Checksum error";
 "参数错误" = "Parameter error";
-"数据长度错误" = "Data length error";
+"数据长度错误" = "Incorrect data length";
 "未知的错误" = "Unknown error";
 
-"没有卡片" = "No card";
-"无激活的卡片" = "No activated card";
-"已有相同 ID 的卡片" = "A card with the same ID already exists";
+"没有卡片" = "No cards";
+"无激活的卡片" = "No active card";
+"已有相同 ID 的卡片" = "A card with this ID already exists";
 "没有此 ID 的卡片" = "No card with this ID";
-"创建卡片失败" = "Failed to create card";
-"删除卡片失败" = "Failed to delete card";
-"卡片已满" = "Card Full";
+"创建卡片失败" = "Failed to create the card";
+"删除卡片失败" = "Failed to delete the card";
+"卡片已满" = "The maximum number of cards has been reached";
 
 /**
  FBBluetoothOTA
  */
-"参数错误，bin文件错误" = "Parameter error, bin file error";
-"当前连接的设备OTA升级不可用" = "OTA upgrade of the currently connected device is not available";
-"OTA升级失败，切换到OTA mode失败" = "OTA upgrade failed, switch to OTA mode failed";
-"OTA升级失败，不支持普通升级" = "OTA upgrade failed, normal upgrade is not supported";
-"OTA升级失败，不支持静默升级" = "OTA upgrade failed, silent upgrade is not supported";
-"手表电量低于30%" = "Watch power below 30%";
+"参数错误，bin文件错误" = "Parameter error: invalid bin file";
+"当前连接的设备OTA升级不可用" = "OTA update is not available for the connected device";
+"OTA升级失败，切换到OTA mode失败" = "OTA update failed: could not switch to OTA mode";
+"OTA升级失败，不支持普通升级" = "OTA update failed: normal update is not supported";
+"OTA升级失败，不支持静默升级" = "OTA update failed: silent update is not supported";
+"手表电量低于30%" = "The watch battery is below 30%";
 
-"正在同步数据，请稍后重试..." = "Synchronizing data, please try again later...";
-"空间不足禁止推送文件" = "Insufficient space prohibits pushing files";
-"适配号错误禁止升级" = "Error in adapter number prohibits upgrading";
-"设备处于禁止OTA状态，请稍后重试..." = "The device is in OTA prohibited state, please try again later";
-"设备处于运动中，请结束运动后重试..." = "The device is in motion, please end the motion and try again...";
-"参数错误，未找到文件信息" = "Parameter error, file information not found";
+"正在同步数据，请稍后重试..." = "Syncing data. Please try again later...";
+"空间不足禁止推送文件" = "Not enough storage space to send the file";
+"适配号错误禁止升级" = "Update not allowed: the device compatibility number does not match";
+"设备处于禁止OTA状态，请稍后重试..." = "OTA update is currently not allowed on the device. Please try again later...";
+"设备处于运动中，请结束运动后重试..." = "A workout is in progress on the device. End it and try again...";
+"参数错误，未找到文件信息" = "Parameter error: file information not found";
 
-"网络错误，请检查你的网络" = "Network error, please check your network";
+"网络错误，请检查你的网络" = "Network error. Please check your connection";
+
+/* Payment card */
+"PIN须为4位数字" = "The PIN must be 4 digits";
+"手表保存PIN失败" = "The watch failed to save the PIN";
+"找不到该槽位的卡" = "No card found in this slot";
+"找不到该卡号的卡" = "No card found with this card number";
+"支付IC上电失败" = "Failed to power on the payment chip";
+"指令编码失败" = "Failed to encode the command";
+"卡片字段不合法" = "Invalid card details";
+"卡片不能超过6张" = "You can add up to 6 cards";
+"脱敏卡号不合法" = "Invalid masked card number";
+"有效期不合法" = "Invalid expiry date";
+"槽位或卡号重复" = "Duplicate slot or card number";
+"默认卡不能超过一张" = "Only one default card is allowed";
+"支付卡片同步失败" = "Failed to sync payment cards";
+"未集成支付模块" = "The payment module is not integrated";
+"未配置支付云端环境" = "The payment cloud environment is not configured";
+"缺少FCM推送令牌" = "FCM push token is missing";
+"Firebase未就绪" = "Firebase is not ready";
+"身份令牌格式无效" = "Use the Infineon OIDC id_token (three-part JWT). Do not use an access token or a Bearer prefix.";
+"未连接手表" = "No watch connected";
+"支付模块失败" = "Payment module error";
+"请先设置支付密码" = "Set a payment PIN first";
+"支付密码已锁定" = "The payment PIN is locked";
+"请先登录支付账号" = "Sign in to your payment account first";
+"手表已被挂起，不能添卡" = "This watch is suspended. Cards cannot be added";
+"请先将手表戴在手腕上" = "Put the watch on your wrist first";
+"需要额外验证" = "Additional verification is required";
+"这张卡不需要继续验证" = "This card does not need further verification";
+"找不到这张卡的验证方式，请删除后重新添加" = "No verification method was found for this card. Delete it and add it again";
+"不支持这种验证方式" = "This verification method is not supported";
+"银行应用验证超时" = "Verification in the bank app timed out";
+"银行应用验证没有通过" = "Verification in the bank app failed";
+"录卡界面配置不完整" = "The card entry screen configuration is incomplete";
+"设置默认卡失败" = "Failed to set the default card";
+"没有匹配到可取消关联的设备" = "No matching device was found to unlink";
+"注册结果里没有支付实例号" = "The registration result does not contain a payment instance ID";
+"准备安全单元没有返回安装脚本" = "Secure element preparation did not return an install script";
+"安装脚本无法解析" = "The install script could not be parsed";
+"安装脚本没有完整执行" = "The install script did not run to completion";
+"安全单元准备没有返回结果，设备 SEID 未缓存或卡号摘要失败" = "Secure element preparation did not return a result. The device SEID is not cached, or hashing the card number failed";
+"开通指令无法组包" = "The card activation commands could not be assembled";
+"开通指令没有完整执行" = "The card activation commands did not run to completion";
+"没有读到 Mastercard CASD 证书" = "Could not read the Mastercard CASD certificate";
+"没有读到 Visa CASD 证书" = "Could not read the Visa CASD certificate";
+"没有读到 RuPay CASD 证书" = "Could not read the RuPay CASD certificate";
+"删除脚本执行失败" = "Failed to run the delete script";
+"手表尚未注册支付" = "This watch is not registered for payments";
+"没有拿到卡片列表" = "Could not get the card list";
+"支付模块设置PIN失败" = "The payment module failed to set the PIN";
+"手表已断开" = "The watch is disconnected";
+"手表未连接" = "The watch is not connected";
+"支付蓝牙已释放" = "The payment Bluetooth connection has been released";
+"支付写入失败" = "Failed to send payment data to the watch";
+"支付写入超时" = "Sending payment data to the watch timed out";
+"没有支付写入特征" = "The payment write characteristic was not found";
+"未集成 Fission_Sdk_iOS/RTK，无法使用瑞昱原厂 OTA" = "Fission_Sdk_iOS/RTK is not integrated. Realtek OTA is not available";

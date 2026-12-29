@@ -11,110 +11,167 @@
 /**
  FBAtCommand
  */
-"蓝牙未打开或不支持" = "Bluetooth är inte aktiverat eller stöds inte";
-"尚未连接到设备" = "Inte ansluten till enheten";
-"设备尚未初始化完成" = "Enheten har inte initierats";
-"写指令失败，或缺少连接参数" = "Skrivinstruktion misslyckades eller anslutningsparametrar saknas";
-"应答超时" = "Svarstid";
-"AT指令异常，无效指令/无效参数" = "Vid undantag för instruktion, ogiltig instruktion / ogiltig parameter";
-"参数错误，UTC时间设置不能为0" = "Parameterfel, UTC-tidsinställning kan inte vara 0";
-"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Parameterfel, tidszonsinställningen måste vara större än eller lika med -1440 och mindre än eller lika med +1440";
-"数据长度错误" = "Fel i datalängd";
-"设备连接超时" = "Timeout för enhetsanslutning";
-"数据写入失败" = "Dataskrivning misslyckades";
+"蓝牙未打开或不支持" = "Bluetooth är avstängt eller stöds inte";
+"尚未连接到设备" = "Ingen enhet är ansluten";
+"设备尚未初始化完成" = "Initieringen av enheten är inte klar";
+"写指令失败，或缺少连接参数" = "Kommandot kunde inte skickas eller så saknas anslutningsparametrar";
+"应答超时" = "Tidsgränsen för svar överskreds";
+"AT指令异常，无效指令/无效参数" = "Fel i AT-kommando: ogiltigt kommando eller ogiltig parameter";
+"参数错误，UTC时间设置不能为0" = "Parameterfel: UTC-tiden får inte vara 0";
+"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Parameterfel: Tidszonen måste vara mellan -1440 och +1440";
+"数据长度错误" = "Felaktig datalängd";
+"设备连接超时" = "Tidsgränsen för anslutning till enheten överskreds";
+"数据写入失败" = "Det gick inte att skriva data";
 
-"执行失败，低压无法执行" = "Körning misslyckades, låg spänning kan inte utföras";
-"指令状态错误" = "Kommandostatusfel";
-"常规运动中，请先停止当前运动" = "Vid normal rörelse, vänligen stoppa den aktuella rörelsen först";
-"正在通话中，无法执行此指令" = "Det här kommandot kan inte köras medan ett samtal pågår";
-"手表取消开启运动" = "Titta på avbryt öppen rörelse";
-"本地无此运动信息" = "Ingen lokal idrottsinformation";
-"当前设备不支持此功能" = "Den aktuella enheten stöder inte den här funktionen";
+"执行失败，低压无法执行" = "Misslyckades: Klockans batterinivå är för låg";
+"指令状态错误" = "Felaktigt kommandotillstånd";
+"常规运动中，请先停止当前运动" = "Ett träningspass pågår. Stoppa det först";
+"正在通话中，无法执行此指令" = "Det här kommandot är inte tillgängligt under ett samtal";
+"手表取消开启运动" = "Starten av träningspasset avbröts på klockan";
+"本地无此运动信息" = "Det här träningspasset hittades inte på enheten";
+"当前设备不支持此功能" = "Enheten har inte stöd för den här funktionen";
 
 /**
  FBBgCommand
  */
-"参数错误，开始查询时间不能大于结束查询时间" = "Parameterfel, startfrågetiden kan inte vara större än slutfrågetiden";
+"参数错误，开始查询时间不能大于结束查询时间" = "Parameterfel: Sökningens starttid får inte vara senare än sluttiden";
 
-"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Parameterfel, inställning av användar-ID måste vara större än 0 och mindre än 0xFFFFFF (4294967295)";
-"参数错误，用户昵称设置长度需小于32字节" = "Parameterfel, användarens smeknamnsinställningslängd bör vara mindre än 32 byte";
-"参数错误，用户身高设置需大于100cm，小于250cm" = "Parameterfel, användarens höjdinställning bör vara större än 100cm och mindre än 250cm";
-"参数错误，用户体重设置需大于30kg，小于250kg" = "Parameterfel, användarens viktinställning bör vara större än 30 kg och mindre än 250 kg";
-"参数错误，用户年龄设置需大于5岁，小于130岁" = "Parameterfel, användarens ålder måste ställas in till att vara större än 5 år gammal och mindre än 130 år gammal";
-"参数错误，用户步幅设置需大于40，小于90" = "Parameterfel, användarsteginställning bör vara större än 40 och mindre än 90";
+"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Parameterfel: Användar-ID måste vara större än 0 och mindre än 0xFFFFFFFF (4294967295)";
+"参数错误，用户昵称设置长度需小于32字节" = "Parameterfel: Smeknamnet måste vara kortare än 32 byte";
+"参数错误，用户身高设置需大于100cm，小于250cm" = "Parameterfel: Längden måste vara över 100 cm och under 250 cm";
+"参数错误，用户体重设置需大于30kg，小于250kg" = "Parameterfel: Vikten måste vara över 30 kg och under 250 kg";
+"参数错误，用户年龄设置需大于5岁，小于130岁" = "Parameterfel: Åldern måste vara över 5 och under 130 år";
+"参数错误，用户步幅设置需大于40，小于90" = "Parameterfel: Steglängden måste vara större än 40 och mindre än 90";
 
-"参数错误，序号ID设置需大于等于0，小于等于%d" = "Parameterfel, S / N ID inställning måste vara större än eller lika med 0 och mindre än eller lika med %d";
-"参数错误，描述内容设置长度需小于24字节" = "Parameterfel, beskrivningens innehållsinställningslängd bör vara mindre än 24 byte";
-"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Parameterfel, datumtidsinställning kan inte vara tom, format: YYYY-MM-dd HH:mm";
-"参数错误，时间设置不能为空，格式：HH:mm" = "Parameterfel, tidsinställning kan inte vara tom, format: HH:mm";
-"参数错误，星期未选择" = "Parameterfel, vecka inte markerad";
-"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Parameterfel. Inställningen för veckobock kan inte vara tom (söndag, måndag, tisdag, onsdag, torsdag, fredag, lördag)";
+"参数错误，序号ID设置需大于等于0，小于等于%d" = "Parameterfel: ID måste vara mellan 0 och %d";
+"参数错误，描述内容设置长度需小于24字节" = "Parameterfel: Beskrivningen måste vara kortare än 24 byte";
+"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Parameterfel: Datum och tid får inte vara tomma. Format: YYYY-MM-dd HH:mm";
+"参数错误，时间设置不能为空，格式：HH:mm" = "Parameterfel: Tiden får inte vara tom. Format: HH:mm";
+"参数错误，星期未选择" = "Parameterfel: Ingen veckodag har valts";
+"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Parameterfel: Välj minst en veckodag (söndag, måndag, tisdag, onsdag, torsdag, fredag, lördag)";
 
-"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Parameterfel, starttid, absoluta minuter av en dag (större än eller lika med 0 minuter, mindre än eller lika med 1440 minuter)";
-"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Parameterfel, sluttid, absoluta minuter av en dag (större än eller lika med 0 minuter, mindre än eller lika med 1440 minuter)";
-"参数错误，起始时间需小于结束时间" = "Parameterfel, starttiden måste vara mindre än sluttiden";
-"参数错误，检测时间需大于0" = "Parameterfel, detekteringstiden måste vara större än 0";
-"参数错误，目标步数需大于0" = "Parameterfel, målsteg måste vara större än 0";
+"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Parameterfel: Starttiden måste anges i minuter från midnatt (0 till 1440)";
+"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Parameterfel: Sluttiden måste anges i minuter från midnatt (0 till 1440)";
+"参数错误，起始时间需小于结束时间" = "Parameterfel: Starttiden måste vara tidigare än sluttiden";
+"参数错误，检测时间需大于0" = "Parameterfel: Avkänningstiden måste vara större än 0";
+"参数错误，目标步数需大于0" = "Parameterfel: Stegmålet måste vara större än 0";
 
-"参数错误，目标卡路里消耗需大于0" = "Parameterfel, målkaloriförbrukning måste vara större än 0";
-"参数错误，目标里程数需大于0" = "Parameterfel, målkörsträckan måste vara större än 0";
-"参数错误，目标运动时间需大于0" = "Parameterfel, målrörelsetiden måste vara större än 0";
+"参数错误，目标卡路里消耗需大于0" = "Parameterfel: Kalorimålet måste vara större än 0";
+"参数错误，目标里程数需大于0" = "Parameterfel: Distansmålet måste vara större än 0";
+"参数错误，目标运动时间需大于0" = "Parameterfel: Målet för träningstid måste vara större än 0";
 
-"参数错误，天气数据推送至少1天，最多%d天" = "Parameterfel, väderdata trycks under minst 1 dag och högst%d dagar";
-"参数错误，序号设置值范围0-%d" = "Parameterfel, Sn-inställningsintervall 0-%d";
+"参数错误，天气数据推送至少一天，最多%d天" = "Parameterfel: Väderdata måste omfatta minst 1 dag och högst %d dagar";
+"参数错误，序号设置值范围0-%d" = "Parameterfel: Index måste vara i intervallet 0–%d";
 
-"参数错误，提前提醒天数，范围为1-3天" = "Parameterfel, förhandspåminnelsedagar, intervall: 1-3 dagar";
-"参数错误，经期天数，范围为3-15天" = "Parameterfel, menstruationsdagar, intervall: 3-15 dagar";
-"参数错误，经期周期天数，范围为17-60天" = "Parameterfel, menscykeldagar, intervall 17-60 dagar";
-"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "Parameterfel: den senaste menstruationsperioden är mm / DD / åååå, årsintervallet är de senaste två åren (förra året, i år), månadsintervallet är 1-12 och antalet dagar intervallet är 1-31";
-"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Parameterfel, påminnelsetid, timintervall 0-23, minutintervall 0-59";
+"参数错误，提前提醒天数，范围为1-3天" = "Parameterfel: Påminnelsen måste ställas in 1–3 dagar i förväg";
+"参数错误，经期天数，范围为3-15天" = "Parameterfel: Mensens längd måste vara 3–15 dagar";
+"参数错误，经期周期天数，范围为17-60天" = "Parameterfel: Menscykelns längd måste vara 17–60 dagar";
+"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "Parameterfel: Ogiltigt datum för senaste mens. Året måste vara förra året eller i år, månaden 1–12 och dagen 1–31";
+"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Parameterfel: Ogiltig påminnelsetid. Timmen måste vara 0–23 och minuten 0–59";
 
-"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Parameterfel, den övre gränsen för hjärtfrekvenspåminnelse bör vara större än eller lika med 30 och mindre än eller lika med 200";
-"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Parameterfel, den nedre gränsen för pulspåminnelse bör vara större än eller lika med 30 och mindre än eller lika med 200";
-"参数错误，心率提醒下限值需小于心率提醒上限值" = "Parameterfel. Den nedre gränsen för pulspåminnelse måste vara lägre än den övre gränsen för pulspåminnelse";
-"参数错误，心率值连续超标次数不能小于1" = "Parameterfel, antalet på varandra följande överskridanden av pulsvärdet får inte vara mindre än 1";
+"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Parameterfel: Den övre gränsen för pulsvarningar måste vara mellan 30 och 200";
+"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Parameterfel: Den nedre gränsen för pulsvarningar måste vara mellan 30 och 200";
+"参数错误，心率提醒下限值需小于心率提醒上限值" = "Parameterfel: Den nedre gränsen för pulsvarningar måste vara lägre än den övre gränsen";
+"参数错误，心率值连续超标次数不能小于1" = "Parameterfel: Antalet pulsvärden i rad utanför gränserna får inte vara mindre än 1";
 
-"参数错误，联系人最多不能超过%d个" = "Parameterfel, det maximala antalet kontakter får inte överstiga %d";
+"参数错误，联系人最多不能超过%d个" = "Parameterfel: Högst %d kontakter är tillåtna";
  
-"空间不足" = "inte tillräckligt med utrymme";
-"执行失败" = "Körning misslyckades";
-"失败，数据校验未通过" = "Misslyckades, dataverifiering misslyckades";
-"数据无效(格式错误)" = "Ogiltiga data (formatfel)";
+"空间不足" = "Det finns inte tillräckligt med lagringsutrymme";
+"执行失败" = "Åtgärden misslyckades";
+"失败，数据校验未通过" = "Misslyckades: Datakontrollen godkändes inte";
+"数据无效(格式错误)" = "Ogiltiga data (fel format)";
 "通信中(系统忙)" = "Kommunikation pågår (systemet är upptaget)";
-"无效指令" = "Ogiltig instruktion";
-"协议版本不符" = "Missmatchning av protokollversion";
-"收到正确的结果" = "Ta emot korrekta resultat";
-"数据错误" = "datafel";
-"接收超时" = "Ta emot tidsgräns";
-"内存超出" = "Slut på minnet";
-"校验和错误" = "Kontrollsummefel";
+"无效指令" = "Ogiltigt kommando";
+"协议版本不符" = "Protokollversionerna stämmer inte överens";
+"收到正确的结果" = "Korrekt resultat har tagits emot";
+"数据错误" = "Datafel";
+"接收超时" = "Tidsgränsen för mottagning överskreds";
+"内存超出" = "Otillräckligt minne";
+"校验和错误" = "Fel i kontrollsumman";
 "参数错误" = "Parameterfel";
-"数据长度错误" = "Fel i datalängd";
-"未知的错误" = "okänt fel";
+"数据长度错误" = "Felaktig datalängd";
+"未知的错误" = "Okänt fel";
 
-"没有卡片" = "Inget kort";
-"无激活的卡片" = "Inget aktiverat kort";
-"已有相同 ID 的卡片" = "Ett kort med samma ID finns redan";
+"没有卡片" = "Inga kort";
+"无激活的卡片" = "Inget aktivt kort";
+"已有相同 ID 的卡片" = "Det finns redan ett kort med detta ID";
 "没有此 ID 的卡片" = "Inget kort med detta ID";
-"创建卡片失败" = "Misslyckades med att skapa kort";
-"删除卡片失败" = "Misslyckades med att ta bort kort";
-"卡片已满" = "Kort fullt";
+"创建卡片失败" = "Det gick inte att skapa kortet";
+"删除卡片失败" = "Det gick inte att radera kortet";
+"卡片已满" = "Det maximala antalet kort har uppnåtts";
 
 /**
  FBBluetoothOTA
  */
-"参数错误，bin文件错误" = "Parameterfel, bin filfel";
-"当前连接的设备OTA升级不可用" = "Den för närvarande anslutna OTA-uppgraderingen är inte tillgänglig";
-"OTA升级失败，切换到OTA mode失败" = "OTA-uppgradering misslyckades, byte till OTA-läge misslyckades";
-"OTA升级失败，不支持普通升级" = "OTA- uppgradering misslyckades. Normal uppgradering stöds inte";
-"OTA升级失败，不支持静默升级" = "OTA-uppgradering misslyckades. Tyst uppgradering stöds inte";
-"手表电量低于30%" = "Klockbatteriet är mindre än 30%";
+"参数错误，bin文件错误" = "Parameterfel: Ogiltig bin-fil";
+"当前连接的设备OTA升级不可用" = "OTA-uppdatering är inte tillgänglig för den anslutna enheten";
+"OTA升级失败，切换到OTA mode失败" = "OTA-uppdateringen misslyckades: Det gick inte att växla till OTA-läge";
+"OTA升级失败，不支持普通升级" = "OTA-uppdateringen misslyckades: Normal uppdatering stöds inte";
+"OTA升级失败，不支持静默升级" = "OTA-uppdateringen misslyckades: Uppdatering i bakgrunden stöds inte";
+"手表电量低于30%" = "Klockans batterinivå är under 30%";
 
-"正在同步数据，请稍后重试..." = "Synkroniserar data, försök igen senare...";
-"空间不足禁止推送文件" = "Otillräckligt utrymme förbjuder att skicka filer";
-"适配号错误禁止升级" = "Anpassningsnummerfel förbjuder uppgradering";
-"设备处于禁止OTA状态，请稍后重试..." = "Enheten är i OTA förbjudet tillstånd, försök igen senare";
-"设备处于运动中，请结束运动后重试..." = "Enheten är i rörelse, avsluta rörelsen och försök igen...";
-"参数错误，未找到文件信息" = "Parameterfel, filinformation hittades inte";
+"正在同步数据，请稍后重试..." = "Synkroniserar data. Försök igen senare...";
+"空间不足禁止推送文件" = "Det finns inte tillräckligt med lagringsutrymme för att skicka filen";
+"适配号错误禁止升级" = "Uppdateringen tillåts inte: Enhetens kompatibilitetsnummer stämmer inte";
+"设备处于禁止OTA状态，请稍后重试..." = "OTA-uppdatering tillåts inte på enheten just nu. Försök igen senare...";
+"设备处于运动中，请结束运动后重试..." = "Ett träningspass pågår på enheten. Avsluta det och försök igen...";
+"参数错误，未找到文件信息" = "Parameterfel: Filinformationen hittades inte";
 
-"网络错误，请检查你的网络" = "Nätverksfel, kontrollera ditt nätverk";
+"网络错误，请检查你的网络" = "Nätverksfel. Kontrollera din internetanslutning";
+
+/* Payment card */
+"PIN须为4位数字" = "PIN-koden måste bestå av 4 siffror";
+"手表保存PIN失败" = "Klockan kunde inte spara PIN-koden";
+"找不到该槽位的卡" = "Inget kort hittades på den här platsen";
+"支付IC上电失败" = "Det gick inte att slå på betalningschippet";
+"指令编码失败" = "Det gick inte att koda kommandot";
+"卡片字段不合法" = "Ogiltiga kortuppgifter";
+"卡片不能超过6张" = "Du kan lägga till upp till 6 kort";
+"脱敏卡号不合法" = "Ogiltigt maskerat kortnummer";
+"有效期不合法" = "Ogiltigt utgångsdatum";
+"槽位或卡号重复" = "Platsen eller kortnumret används redan";
+"默认卡不能超过一张" = "Endast ett standardkort är tillåtet";
+"支付卡片同步失败" = "Det gick inte att synkronisera betalkorten";
+"未集成支付模块" = "Betalningsmodulen är inte integrerad";
+"支付模块失败" = "Fel i betalningsmodulen";
+"找不到该卡号的卡" = "Inget kort med det här kortnumret hittades";
+"未配置支付云端环境" = "Molnmiljön för betalning är inte konfigurerad";
+"缺少FCM推送令牌" = "FCM-pushtoken saknas";
+"Firebase未就绪" = "Firebase är inte redo";
+"身份令牌格式无效" = "Använd OIDC-id_token från Infineon (JWT i tre delar). Använd inte en access token eller ett Bearer-prefix.";
+"未连接手表" = "Ingen klocka är ansluten";
+"请先设置支付密码" = "Ställ in en PIN-kod för betalning först";
+"支付密码已锁定" = "PIN-koden för betalning är låst";
+"请先登录支付账号" = "Logga in på ditt betalningskonto först";
+"手表已被挂起，不能添卡" = "Den här klockan är spärrad för betalningar. Det går inte att lägga till kort";
+"请先将手表戴在手腕上" = "Sätt klockan på handleden först";
+"需要额外验证" = "Ytterligare verifiering krävs";
+"这张卡不需要继续验证" = "Det här kortet behöver ingen ytterligare verifiering";
+"找不到这张卡的验证方式，请删除后重新添加" = "Ingen verifieringsmetod hittades för det här kortet. Radera kortet och lägg till det igen";
+"不支持这种验证方式" = "Den här verifieringsmetoden stöds inte";
+"银行应用验证超时" = "Tidsgränsen för verifiering i bankappen överskreds";
+"银行应用验证没有通过" = "Verifieringen i bankappen misslyckades";
+"录卡界面配置不完整" = "Konfigurationen av skärmen för kortinmatning är ofullständig";
+"设置默认卡失败" = "Det gick inte att ställa in standardkortet";
+"没有匹配到可取消关联的设备" = "Det gick inte att hitta någon matchande enhet att ta bort länken till";
+"注册结果里没有支付实例号" = "Registreringsresultatet innehåller inget ID för betalningsinstansen";
+"准备安全单元没有返回安装脚本" = "Förberedelsen av Secure Element returnerade inget installationsskript";
+"安装脚本无法解析" = "Det gick inte att tolka installationsskriptet";
+"安装脚本没有完整执行" = "Installationsskriptet kördes inte färdigt";
+"安全单元准备没有返回结果，设备 SEID 未缓存或卡号摘要失败" = "Förberedelsen av Secure Element returnerade inget resultat. Enhetens SEID finns inte i cacheminnet eller så misslyckades hashningen av kortnumret";
+"开通指令无法组包" = "Det gick inte att sätta ihop kommandona för kortaktivering";
+"开通指令没有完整执行" = "Kommandona för kortaktivering kördes inte färdigt";
+"没有读到 Mastercard CASD 证书" = "Det gick inte att läsa CASD-certifikatet från Mastercard";
+"没有读到 Visa CASD 证书" = "Det gick inte att läsa CASD-certifikatet från Visa";
+"没有读到 RuPay CASD 证书" = "Det gick inte att läsa CASD-certifikatet från RuPay";
+"删除脚本执行失败" = "Det gick inte att köra raderingsskriptet";
+"手表尚未注册支付" = "Den här klockan är inte registrerad för betalningar";
+"没有拿到卡片列表" = "Det gick inte att hämta kortlistan";
+"支付模块设置PIN失败" = "Betalningsmodulen kunde inte ställa in PIN-koden";
+"手表已断开" = "Anslutningen till klockan har brutits";
+"手表未连接" = "Klockan är inte ansluten";
+"支付蓝牙已释放" = "Bluetooth-anslutningen för betalning har frigjorts";
+"支付写入失败" = "Det gick inte att skicka betalningsdata till klockan";
+"支付写入超时" = "Tidsgränsen för att skicka betalningsdata till klockan överskreds";
+"没有支付写入特征" = "Bluetooth-karakteristiken för att skriva betalningsdata hittades inte";
+"未集成 Fission_Sdk_iOS/RTK，无法使用瑞昱原厂 OTA" = "Fission_Sdk_iOS/RTK är inte integrerat. Realtek OTA är inte tillgängligt";

@@ -11,110 +11,167 @@
 /**
  FBAtCommand
  */
-"蓝牙未打开或不支持" = "Bluetooth nie jest włączony lub nie jest obsługiwany";
-"尚未连接到设备" = "Jeszcze nie podłączone do urządzenia";
-"设备尚未初始化完成" = "Urządzenie nie zostało zainicjowane";
-"写指令失败，或缺少连接参数" = "Błąd zapisu polecenia lub brak parametrów połączenia";
-"应答超时" = "Czas odpowiedzi";
-"AT指令异常，无效指令/无效参数" = "Z wyjątkiem instrukcji, nieprawidłowe polecenie / nieprawidłowy parametr";
-"参数错误，UTC时间设置不能为0" = "Błąd parametru, czas UTC nie może być ustawiony na 0";
-"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Błąd parametru, ustawienie strefy czasowej musi być większe lub równe -1440, mniejsze lub równe +1440";
-"数据长度错误" = "Błąd długości danych";
-"设备连接超时" = "Przekroczono limit czasu połączenia urządzenia";
-"数据写入失败" = "Zapisanie danych nie powiodło się";
+"蓝牙未打开或不支持" = "Bluetooth jest wyłączony lub nieobsługiwany";
+"尚未连接到设备" = "Brak połączonego urządzenia";
+"设备尚未初始化完成" = "Inicjowanie urządzenia nie zostało jeszcze zakończone";
+"写指令失败，或缺少连接参数" = "Nie udało się wysłać polecenia lub brakuje parametrów połączenia";
+"应答超时" = "Upłynął limit czasu odpowiedzi";
+"AT指令异常，无效指令/无效参数" = "Błąd polecenia AT: nieprawidłowe polecenie lub parametr";
+"参数错误，UTC时间设置不能为0" = "Błąd parametru: czas UTC nie może wynosić 0";
+"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Błąd parametru: strefa czasowa musi mieścić się w zakresie od -1440 do +1440";
+"数据长度错误" = "Nieprawidłowa długość danych";
+"设备连接超时" = "Upłynął limit czasu połączenia z urządzeniem";
+"数据写入失败" = "Nie udało się zapisać danych";
 
-"执行失败，低压无法执行" = "Wykonanie nie powiodło się, nie można wykonać";
-"指令状态错误" = "Błąd statusu instrukcji";
-"常规运动中，请先停止当前运动" = "W normalnym ruchu, proszę najpierw zatrzymać bieżący ruch";
-"正在通话中，无法执行此指令" = "To polecenie nie może być wykonane podczas trwania wywołania";
-"手表取消开启运动" = "Zegarek anuluje otwarty ruch";
-"本地无此运动信息" = "Brak lokalnych informacji sportowych";
-"当前设备不支持此功能" = "Obecne urządzenie nie obsługuje tej funkcji";
+"执行失败，低压无法执行" = "Błąd: zbyt niski poziom baterii zegarka";
+"指令状态错误" = "Nieprawidłowy stan polecenia";
+"常规运动中，请先停止当前运动" = "Trwa trening. Najpierw należy go zatrzymać";
+"正在通话中，无法执行此指令" = "To polecenie jest niedostępne podczas połączenia telefonicznego";
+"手表取消开启运动" = "Rozpoczęcie treningu anulowano na zegarku";
+"本地无此运动信息" = "Nie znaleziono tego treningu na urządzeniu";
+"当前设备不支持此功能" = "To urządzenie nie obsługuje tej funkcji";
 
 /**
  FBBgCommand
  */
-"参数错误，开始查询时间不能大于结束查询时间" = "Błąd parametru, czas rozpoczęcia zapytania nie może być większy niż czas zakończenia zapytania";
+"参数错误，开始查询时间不能大于结束查询时间" = "Błąd parametru: czas rozpoczęcia zapytania nie może być późniejszy niż czas zakończenia";
 
-"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Błąd parametru, ustawienie ID użytkownika musi być większe niż 0 i mniejsze niż 0xFFFFF (4299967295)";
-"参数错误，用户昵称设置长度需小于32字节" = "Błąd parametru, długość ustawienia pseudonimu użytkownika powinna być mniejsza niż 32 bajty";
-"参数错误，用户身高设置需大于100cm，小于250cm" = "Wysokość jest mniejsza niż 100cm, użytkownik musi ustawić parametr nieprawidłowo";
-"参数错误，用户体重设置需大于30kg，小于250kg" = "Parametr jest błędny. Waga użytkownika powinna być większa niż 30kg i mniejsza niż 250kg";
-"参数错误，用户年龄设置需大于5岁，小于130岁" = "Parametr jest zły. Wiek użytkownika powinien mieć więcej niż pięć lat i mniej niż 130 lat";
-"参数错误，用户步幅设置需大于40，小于90" = "Błąd parametru, ustawienie kroku użytkownika powinno być większe niż 40 i mniejsze niż 90";
+"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Błąd parametru: ID użytkownika musi być większe niż 0 i mniejsze niż 0xFFFFFFFF (4294967295)";
+"参数错误，用户昵称设置长度需小于32字节" = "Błąd parametru: pseudonim musi być krótszy niż 32 bajty";
+"参数错误，用户身高设置需大于100cm，小于250cm" = "Błąd parametru: wzrost musi być większy niż 100 cm i mniejszy niż 250 cm";
+"参数错误，用户体重设置需大于30kg，小于250kg" = "Błąd parametru: waga musi być większa niż 30 kg i mniejsza niż 250 kg";
+"参数错误，用户年龄设置需大于5岁，小于130岁" = "Błąd parametru: wiek musi być większy niż 5 lat i mniejszy niż 130 lat";
+"参数错误，用户步幅设置需大于40，小于90" = "Błąd parametru: długość kroku musi być większa niż 40 i mniejsza niż 90";
 
-"参数错误，序号ID设置需大于等于0，小于等于%d" = "Błąd parametru, ustawienie numeru seryjnego musi być większe lub równe 0 i mniejsze niż lub równe %d";
-"参数错误，描述内容设置长度需小于24字节" = "Błąd parametru, długość ustawienia zawartości opisu powinna być mniejsza niż 24 bajty";
-"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Błąd parametru, ustawienie daty nie może być puste, format: YYYY-MM-dd HH:mm";
-"参数错误，时间设置不能为空，格式：HH:mm" = "Błąd parametru, ustawienie czasu nie może być puste, format: HH:mm";
-"参数错误，星期未选择" = "Błąd parametru, nie wybrano tygodnia";
-"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Parametr błędu, ustawienie znaku kontrolnego tygodnia nie może być puste (niedziela, poniedziałek, wtorek, środa, czwartek, piątek, sobota)";
+"参数错误，序号ID设置需大于等于0，小于等于%d" = "Błąd parametru: ID musi mieścić się w zakresie od 0 do %d";
+"参数错误，描述内容设置长度需小于24字节" = "Błąd parametru: opis musi być krótszy niż 24 bajty";
+"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Błąd parametru: nie podano daty i godziny. Format: YYYY-MM-dd HH:mm";
+"参数错误，时间设置不能为空，格式：HH:mm" = "Błąd parametru: nie podano godziny. Format: HH:mm";
+"参数错误，星期未选择" = "Błąd parametru: nie wybrano dnia tygodnia";
+"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Błąd parametru: należy wybrać co najmniej jeden dzień tygodnia (niedziela, poniedziałek, wtorek, środa, czwartek, piątek, sobota)";
 
-"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Błąd parametru, czas rozpoczęcia, absolutna minuta dnia (większa lub równa 0 minutach, mniejsza lub równa 1400 minutach)";
-"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Błąd parametru, czas końcowy, absolutna minuta dnia (większa lub równa 0 minutach, mniejsza lub równa 1400 minutach)";
-"参数错误，起始时间需小于结束时间" = "Błąd parametru, czas rozpoczęcia powinien być krótszy niż czas końcowy";
-"参数错误，检测时间需大于0" = "Błąd parametru, czas detekcji powinien być większy niż 0";
-"参数错误，目标步数需大于0" = "Błąd parametru, kroki docelowe muszą być większe niż 0";
+"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Błąd parametru: czas rozpoczęcia musi być podany w minutach od północy (od 0 do 1440)";
+"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Błąd parametru: czas zakończenia musi być podany w minutach od północy (od 0 do 1440)";
+"参数错误，起始时间需小于结束时间" = "Błąd parametru: czas rozpoczęcia musi być wcześniejszy niż czas zakończenia";
+"参数错误，检测时间需大于0" = "Błąd parametru: czas wykrywania musi być większy niż 0";
+"参数错误，目标步数需大于0" = "Błąd parametru: cel kroków musi być większy niż 0";
 
-"参数错误，目标卡路里消耗需大于0" = "Błąd parametru, docelowe zużycie kalorii powinno być większe niż 0";
-"参数错误，目标里程数需大于0" = "Błąd parametru, długość celu musi być większa niż 0";
-"参数错误，目标运动时间需大于0" = "Błąd parametru, czas poruszania celu musi być większy niż 0";
+"参数错误，目标卡路里消耗需大于0" = "Błąd parametru: cel kalorii musi być większy niż 0";
+"参数错误，目标里程数需大于0" = "Błąd parametru: cel dystansu musi być większy niż 0";
+"参数错误，目标运动时间需大于0" = "Błąd parametru: cel czasu treningu musi być większy niż 0";
 
-"参数错误，天气数据推送至少1天，最多%d天" = "Błąd parametrów, dane pogodowe przesyłane przez co najmniej jeden dzień, do %d dni";
-"参数错误，序号设置值范围0-%d" = "Błąd parametru, zakres wartości numeru seryjnego 0-%d";
+"参数错误，天气数据推送至少一天，最多%d天" = "Błąd parametru: liczba dni w prognozie pogody musi wynosić od 1 do %d";
+"参数错误，序号设置值范围0-%d" = "Błąd parametru: indeks musi mieścić się w zakresie 0–%d";
 
-"参数错误，提前提醒天数，范围为1-3天" = "Błąd parametru, wcześniejsze dni przypomnienia, przedział 1-3 dni";
-"参数错误，经期天数，范围为3-15天" = "Błąd parametru, dni okresu menstruacyjnego, przedział 3-15 dni";
-"参数错误，经期周期天数，范围为17-60天" = "Błąd parametru, dni cyklu menstruacyjnego, zakres 17-60 dni";
-"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "Parametr jest błędny. Ostatni okres menstruacyjny to miesiąc, rok, miesiąc i dni. Zakres roku jest ostatni dwa lata (w zeszłym roku, w tym roku). Zakres miesiąca jest 1-12, a zakres dni to 1-31";
-"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Błąd parametru, czas przypomnienia, zakres godzin jest 0-23, zakres minuty jest 0-59";
+"参数错误，提前提醒天数，范围为1-3天" = "Błąd parametru: wyprzedzenie przypomnienia musi wynosić 1–3 dni";
+"参数错误，经期天数，范围为3-15天" = "Błąd parametru: długość miesiączki musi wynosić 3–15 dni";
+"参数错误，经期周期天数，范围为17-60天" = "Błąd parametru: długość cyklu miesiączkowego musi wynosić 17–60 dni";
+"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "Błąd parametru: nieprawidłowa data ostatniej miesiączki. Rok musi być bieżący lub poprzedni, miesiąc z zakresu 1–12, a dzień z zakresu 1–31";
+"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Błąd parametru: nieprawidłowy czas przypomnienia. Godzina musi być z zakresu 0–23, a minuty z zakresu 0–59";
 
-"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Błąd parametrów, górna granica przypomnienia o tętnie powinna być większa lub równa 30 i mniejsza niż lub równa 200";
-"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Błąd parametrów, dolna granica przypomnienia o tętnie powinna być większa lub równa 30 i mniejsza niż lub równa 200";
-"参数错误，心率提醒下限值需小于心率提醒上限值" = "Błąd parametru. Dolna granica przypomnienia o tętnie musi być mniejsza niż górna granica przypomnienia o tętnie serca";
-"参数错误，心率值连续超标次数不能小于1" = "Parametryczny błąd. Liczba kolejnych przekroczeń wartości tętna nie może być mniejsza niż 1";
+"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Błąd parametru: górny limit alertu tętna musi mieścić się w zakresie od 30 do 200";
+"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Błąd parametru: dolny limit alertu tętna musi mieścić się w zakresie od 30 do 200";
+"参数错误，心率提醒下限值需小于心率提醒上限值" = "Błąd parametru: dolny limit alertu tętna musi być niższy niż górny";
+"参数错误，心率值连续超标次数不能小于1" = "Błąd parametru: liczba kolejnych pomiarów tętna poza zakresem nie może być mniejsza niż 1";
 
-"参数错误，联系人最多不能超过%d个" = "Błąd parametru, maksymalna liczba kontaktów nie może przekroczyć %d";
+"参数错误，联系人最多不能超过%d个" = "Błąd parametru: liczba kontaktów nie może przekraczać %d";
 
-"空间不足" = "niewystarczająco miejsca";
-"执行失败" = "Błąd wykonania";
-"失败，数据校验未通过" = "Błąd weryfikacji danych";
-"数据无效(格式错误)" = "Błędne dane (błąd formatu)";
-"通信中(系统忙)" = "Komunikacja (system zajęty)";
+"空间不足" = "Za mało wolnego miejsca";
+"执行失败" = "Operacja nie powiodła się";
+"失败，数据校验未通过" = "Błąd: weryfikacja danych nie powiodła się";
+"数据无效(格式错误)" = "Nieprawidłowe dane (błędny format)";
+"通信中(系统忙)" = "Trwa komunikacja (system zajęty)";
 "无效指令" = "Nieprawidłowe polecenie";
-"协议版本不符" = "Wersja protokołu nie pasuje";
-"收到正确的结果" = "Uzyskanie właściwych wyników";
-"数据错误" = "błąd danych";
-"接收超时" = "Czas odbioru";
+"协议版本不符" = "Niezgodna wersja protokołu";
+"收到正确的结果" = "Otrzymano prawidłowy wynik";
+"数据错误" = "Błąd danych";
+"接收超时" = "Upłynął limit czasu odbioru danych";
 "内存超出" = "Brak pamięci";
-"校验和错误" = "Błąd sumy";
+"校验和错误" = "Błąd sumy kontrolnej";
 "参数错误" = "Błąd parametru";
-"数据长度错误" = "Błąd długości danych";
-"未知的错误" = "nieznany błąd";
+"数据长度错误" = "Nieprawidłowa długość danych";
+"未知的错误" = "Nieznany błąd";
 
-"没有卡片" = "Brak karty";
-"无激活的卡片" = "Brak aktywowanej karty";
-"已有相同 ID 的卡片" = "Istnieje już karta o tym samym identyfikatorze";
-"没有此 ID 的卡片" = "Brak karty o tym identyfikatorze";
+"没有卡片" = "Brak kart";
+"无激活的卡片" = "Brak aktywnej karty";
+"已有相同 ID 的卡片" = "Karta o tym ID już istnieje";
+"没有此 ID 的卡片" = "Brak karty o tym ID";
 "创建卡片失败" = "Nie udało się utworzyć karty";
 "删除卡片失败" = "Nie udało się usunąć karty";
-"卡片已满" = "Karta pełna";
+"卡片已满" = "Osiągnięto maksymalną liczbę kart";
 
 /**
  FBBluetoothOTA
  */
-"参数错误，bin文件错误" = "Błąd parametru, błąd bin pliku";
-"当前连接的设备OTA升级不可用" = "OTA aktualizacja aktualnie podłączonego urządzenia nie jest dostępna";
-"OTA升级失败，切换到OTA mode失败" = "Modernizacja OTA nie powiodła się, przełączenie na tryb OTA nie powiodło się";
-"OTA升级失败，不支持普通升级" = "Modernizacja OTA nie powiodła się. Normalna aktualizacja nie jest obsługiwana";
-"OTA升级失败，不支持静默升级" = "Modernizacja OTA nie powiodła się, cichy upgrade nie jest obsługiwany";
-"手表电量低于30%" = "Kontrola mocy poniżej 30%";
+"参数错误，bin文件错误" = "Błąd parametru: nieprawidłowy plik bin";
+"当前连接的设备OTA升级不可用" = "Aktualizacja OTA jest niedostępna dla połączonego urządzenia";
+"OTA升级失败，切换到OTA mode失败" = "Aktualizacja OTA nie powiodła się: nie udało się przełączyć w tryb OTA";
+"OTA升级失败，不支持普通升级" = "Aktualizacja OTA nie powiodła się: zwykła aktualizacja nie jest obsługiwana";
+"OTA升级失败，不支持静默升级" = "Aktualizacja OTA nie powiodła się: aktualizacja w tle nie jest obsługiwana";
+"手表电量低于30%" = "Poziom baterii zegarka jest niższy niż 30%";
 
-"正在同步数据，请稍后重试..." = "Synchronizuję dane. Spróbuj ponownie później...";
-"空间不足禁止推送文件" = "Niewystarczająca ilość miejsca uniemożliwia przesyłanie plików";
-"适配号错误禁止升级" = "Błąd numeru adaptacji uniemożliwia aktualizację";
-"设备处于禁止OTA状态，请稍后重试..." = "Urządzenie znajduje się w stanie zakazanym OTA, spróbuj ponownie później";
-"设备处于运动中，请结束运动后重试..." = "Urządzenie jest w ruchu, zakończ ruch i spróbuj ponownie...";
-"参数错误，未找到文件信息" = "Błąd parametru, nie znaleziono informacji o pliku";
+"正在同步数据，请稍后重试..." = "Trwa synchronizacja danych. Proszę spróbować ponownie później...";
+"空间不足禁止推送文件" = "Za mało miejsca, aby wysłać plik";
+"适配号错误禁止升级" = "Aktualizacja niedozwolona: niewłaściwy numer zgodności urządzenia";
+"设备处于禁止OTA状态，请稍后重试..." = "Aktualizacja OTA jest obecnie niedozwolona na urządzeniu. Proszę spróbować ponownie później...";
+"设备处于运动中，请结束运动后重试..." = "Na urządzeniu trwa trening. Proszę go zakończyć i spróbować ponownie...";
+"参数错误，未找到文件信息" = "Błąd parametru: nie znaleziono informacji o pliku";
 
-"网络错误，请检查你的网络" = "Błąd sieci. Sprawdź swoją sieć";
+"网络错误，请检查你的网络" = "Błąd sieci. Proszę sprawdzić połączenie z internetem";
+
+/* Payment card */
+"PIN须为4位数字" = "Kod PIN musi składać się z 4 cyfr";
+"手表保存PIN失败" = "Nie udało się zapisać kodu PIN na zegarku";
+"找不到该槽位的卡" = "Nie znaleziono karty w tym slocie";
+"支付IC上电失败" = "Nie udało się włączyć układu płatniczego";
+"指令编码失败" = "Nie udało się zakodować polecenia";
+"卡片字段不合法" = "Nieprawidłowe dane karty";
+"卡片不能超过6张" = "Można dodać maksymalnie 6 kart";
+"脱敏卡号不合法" = "Nieprawidłowy zamaskowany numer karty";
+"有效期不合法" = "Nieprawidłowa data ważności";
+"槽位或卡号重复" = "Zduplikowany slot lub numer karty";
+"默认卡不能超过一张" = "Dozwolona jest tylko jedna karta domyślna";
+"支付卡片同步失败" = "Nie udało się zsynchronizować kart płatniczych";
+"未集成支付模块" = "Moduł płatności nie jest zintegrowany";
+"支付模块失败" = "Błąd modułu płatności";
+"找不到该卡号的卡" = "Nie znaleziono karty o tym numerze";
+"未配置支付云端环境" = "Środowisko chmurowe płatności nie jest skonfigurowane";
+"缺少FCM推送令牌" = "Brak tokena push FCM";
+"Firebase未就绪" = "Usługa Firebase nie jest gotowa";
+"身份令牌格式无效" = "Należy użyć id_token Infineon OIDC (trzyczęściowy JWT). Nie należy używać access token ani prefiksu Bearer.";
+"未连接手表" = "Brak połączonego zegarka";
+"请先设置支付密码" = "Najpierw należy ustawić kod PIN do płatności";
+"支付密码已锁定" = "Kod PIN do płatności jest zablokowany";
+"请先登录支付账号" = "Najpierw należy zalogować się na konto płatnicze";
+"手表已被挂起，不能添卡" = "Płatności na tym zegarku są zawieszone. Nie można dodać kart";
+"请先将手表戴在手腕上" = "Najpierw należy założyć zegarek na nadgarstek";
+"需要额外验证" = "Wymagana jest dodatkowa weryfikacja";
+"这张卡不需要继续验证" = "Ta karta nie wymaga dalszej weryfikacji";
+"找不到这张卡的验证方式，请删除后重新添加" = "Nie znaleziono metody weryfikacji tej karty. Proszę ją usunąć i dodać ponownie";
+"不支持这种验证方式" = "Ta metoda weryfikacji nie jest obsługiwana";
+"银行应用验证超时" = "Upłynął limit czasu weryfikacji w aplikacji banku";
+"银行应用验证没有通过" = "Weryfikacja w aplikacji banku nie powiodła się";
+"录卡界面配置不完整" = "Konfiguracja ekranu wprowadzania danych karty jest niekompletna";
+"设置默认卡失败" = "Nie udało się ustawić karty domyślnej";
+"没有匹配到可取消关联的设备" = "Nie znaleziono pasującego urządzenia do odłączenia";
+"注册结果里没有支付实例号" = "Wynik rejestracji nie zawiera ID instancji płatniczej";
+"准备安全单元没有返回安装脚本" = "Przygotowanie bezpiecznego elementu nie zwróciło skryptu instalacyjnego";
+"安装脚本无法解析" = "Nie udało się przeanalizować skryptu instalacyjnego";
+"安装脚本没有完整执行" = "Skrypt instalacyjny nie został wykonany do końca";
+"安全单元准备没有返回结果，设备 SEID 未缓存或卡号摘要失败" = "Przygotowanie bezpiecznego elementu nie zwróciło wyniku. SEID urządzenia nie jest zapisany w pamięci podręcznej lub nie udało się obliczyć skrótu numeru karty";
+"开通指令无法组包" = "Nie udało się utworzyć poleceń aktywacji karty";
+"开通指令没有完整执行" = "Polecenia aktywacji karty nie zostały wykonane do końca";
+"没有读到 Mastercard CASD 证书" = "Nie udało się odczytać certyfikatu Mastercard CASD";
+"没有读到 Visa CASD 证书" = "Nie udało się odczytać certyfikatu Visa CASD";
+"没有读到 RuPay CASD 证书" = "Nie udało się odczytać certyfikatu RuPay CASD";
+"删除脚本执行失败" = "Nie udało się wykonać skryptu usuwania";
+"手表尚未注册支付" = "Ten zegarek nie jest zarejestrowany do płatności";
+"没有拿到卡片列表" = "Nie udało się pobrać listy kart";
+"支付模块设置PIN失败" = "Modułowi płatności nie udało się ustawić kodu PIN";
+"手表已断开" = "Zegarek został rozłączony";
+"手表未连接" = "Zegarek nie jest połączony";
+"支付蓝牙已释放" = "Połączenie Bluetooth do płatności zostało zakończone";
+"支付写入失败" = "Nie udało się wysłać danych płatniczych do zegarka";
+"支付写入超时" = "Upłynął limit czasu wysyłania danych płatniczych do zegarka";
+"没有支付写入特征" = "Nie znaleziono charakterystyki do zapisu danych płatniczych";
+"未集成 Fission_Sdk_iOS/RTK，无法使用瑞昱原厂 OTA" = "Moduł Fission_Sdk_iOS/RTK nie jest zintegrowany. Aktualizacja Realtek OTA jest niedostępna";

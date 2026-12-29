@@ -1027,4 +1027,26 @@ typedef NS_ENUM (NSInteger, FB_DEVICEVIBRATELEVEL) {
 } NS_SWIFT_NAME(FB_DEVICEVIBRATELEVEL);
 
 
+#pragma mark - 支付卡组织｜Payment card network
+/*
+ * 支付卡组织｜Payment card network
+ */
+typedef NS_ENUM(NSInteger, FB_PAYBANKTYPE) {
+    FB_PAYBANKTYPE_UNKNOWN     = 0, //未知｜Unknown
+    FB_PAYBANKTYPE_MASTERCARD  = 1, //万事达｜Mastercard
+    FB_PAYBANKTYPE_VISA        = 2, //Visa
+} NS_SWIFT_NAME(FB_PAYBANKTYPE);
+
+
+#pragma mark - 手表发起的支付操作｜Payment operation started on the watch
+/*
+ * 手表发起的支付操作｜Payment operation started on the watch
+ */
+typedef NS_ENUM(NSInteger, FB_PAYWATCHOPERATION) {
+    FB_PAYWATCHOPERATION_DELETECARD = 1, //删除一张卡｜Delete one card
+    FB_PAYWATCHOPERATION_CLEARCARDS = 2, //清除全部卡｜Delete all cards
+    FB_PAYWATCHOPERATION_SETDEFAULT = 3, //设置默认卡｜Set the default card
+} NS_SWIFT_NAME(FB_PAYWATCHOPERATION);
+
+
 #endif /* FBMacro_h */

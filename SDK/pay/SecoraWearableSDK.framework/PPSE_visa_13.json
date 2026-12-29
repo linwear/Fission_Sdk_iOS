@@ -1,0 +1,14 @@
+{
+    "apdu_list": [
+        {
+            "apdu": "00 A4 04 00 0E 32 50 41 59 2E 53 59 53 2E 44 44 46 30 31 00",
+            "apdu_seq_num": 1,
+            "command_description": "Select PPSE"
+        },
+        {
+            "apdu": "80 D2 01 00 21 A5 1F BF 0C 1C 61 1A 4F 08 A0 00 00 00 03 10 10 13 50 0B 56 49 53 41 20 43 52 45 44 49 54 87 01 01",
+            "apdu_seq_num": 2,
+            "command_description": "Put Template"
+        }
+    ]
+}

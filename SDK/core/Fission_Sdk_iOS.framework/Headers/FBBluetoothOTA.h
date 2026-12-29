@@ -13,7 +13,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  FB蓝牙OTA管理器 | FB Bluetooth OTA Manager
-*/
+ @note 瑞昱原厂 OTA（默认 MP 包分支）需集成 `Fission_Sdk_iOS/RTK`。
+ */
 @interface FBBluetoothOTA : NSObject
 
 /**
@@ -43,9 +44,9 @@ NS_ASSUME_NONNULL_BEGIN
  
  ④. 自定义表盘bin文件的生成，可使用 FBCustomDataTools 类中的生成方法 fbGenerateCustomDialBinFileDataWithDialModel:｜To generate a custom dial bin file, you can use the generation method fbGenerateCustomDialBinFileDataWithDialModel in the FBCustomDataTools class:
  
- ⑤. 多运动类型压缩bin文件的生成，可使用 FBCustomDataTools 类中的生成方法 fbGenerateMultiProjectCustomDialBinFileDataWithDialsModel:｜To generate multi-motion type compressed bin files, you can use the generation method fbGenerateMultiProjectCustomDialBinFileDataWithDialsModel in the FBCustomDataTools class:
+ ⑤. 多运动类型压缩bin文件的生成，可使用 FBCustomDataTools 类中的生成方法 fbGenerateCustomMultipleMotionBinFileDataWithItems:isBuilt_in:｜To generate multi-motion type compressed bin files, you can use the generation method fbGenerateCustomMultipleMotionBinFileDataWithItems:isBuilt_in: in the FBCustomDataTools class
  
- ⑥. 如果FBFirmwareVersionObject.firmwareConfig.chipManufacturer == FB_CHIPMANUFACTURERTYPE_HISI(海思芯片)，无论什么bin文件类型，都需要合成添加一个文件信息，可使用 FBCustomDataTools 类中的生成方法 createFileName:withFileData:withOTAType:｜If FBFirmwareVersionObject.firmwareConfig.chipManufacturer == FB_CHIPMANUFACTURERTYPE_HISI (Hisilicon chip), no matter what bin file type, a file information needs to be added synthetically. You can use the generation method createFileName:withFileData:withOTAType: in the FBCustomDataTools class:
+ ⑥. 如果FBAllConfigObject.firmwareConfig.chipManufacturer == FB_CHIPMANUFACTURERTYPE_HISI(海思芯片)，无论什么bin文件类型，都需要合成添加一个文件信息，可使用 FBCustomDataTools 类中的生成方法 createFileName:withFileData:withOTAType:｜If FBAllConfigObject.firmwareConfig.chipManufacturer == FB_CHIPMANUFACTURERTYPE_HISI (Hisilicon chip), no matter what bin file type, a file information needs to be added synthetically. You can use the generation method createFileName:withFileData:withOTAType: in the FBCustomDataTools class:
 */
 - (void)fbStartCheckingOTAWithBinFileData:(NSData * _Nonnull)binFile withOTAType:(FB_OTANOTIFICATION)OTAType withBlock:(FBSetOtaUpgradeManagerBlock _Nonnull)fbBlock;
 

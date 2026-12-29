@@ -7,5 +7,4 @@ framework module SCompressLib {
 
 module SCompressLib.Swift {
   header "SCompressLib-Swift.h"
-  requires objc
 }

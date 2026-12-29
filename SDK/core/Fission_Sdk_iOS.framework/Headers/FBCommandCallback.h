@@ -656,6 +656,47 @@ typedef void (^FBGetBloodCompositionBlock)(FB_RET_CMD status, float progress, FB
  */
 typedef void (^FBGetBloodSugarBlock)(FB_RET_CMD status, float progress, FBBloodSugarModel * _Nullable responseObject, NSError * _Nullable error);
 
+#pragma mark - 🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟 支付卡片｜Payment card 🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟
+/**
+ *@brief 支付操作结果回调｜Payment operation result callback
+ *@param error                                  错误信息，为 nil 时代表成功｜Error message. Nil means success
+ */
+typedef void (^FBPayResultBlock)(NSError * _Nullable error);
+
+/**
+ *@brief 手表请求添卡回调｜Callback when the watch requests to add a card
+ */
+typedef void (^FBPayWatchAddCardBlock)(void);
+
+/**
+ *@brief 手表发起的支付操作回调。开始可能回调两次（收到指令时，以及排队后真正执行时），结束只回调一次｜Callback for a payment operation started on the watch. The start may be reported twice (when the command arrives, and when it runs after waiting). The end is reported once
+ *@param operation                              操作类型｜Operation type
+ *@param finished                               NO 表示开始，YES 表示结束｜NO at the start, YES at the end
+ *@param error                                  结束时的错误信息，为 nil 时代表成功｜Error at the end. Nil means success
+ */
+typedef void (^FBPayWatchOperationBlock)(FB_PAYWATCHOPERATION operation, BOOL finished, NSError * _Nullable error);
+
+/**
+ *@brief 本机支付账号被强制退出的回调。内容来自英飞凌的推送，原样返回｜Callback when this phone is signed out of the payment account remotely. The values come unchanged from Infineon's notification
+ *@param reason                                 原因代码，例如 MAX_DEVICE_LIMIT_REACHED，可能为空｜Reason code, such as MAX_DEVICE_LIMIT_REACHED. May be nil
+ *@param message                                提示文字，可能为空｜Message text. May be nil
+ */
+typedef void (^FBPayDeviceLogoutBlock)(NSString * _Nullable reason, NSString * _Nullable message);
+
+/**
+ *@brief 支付卡列表变化回调｜Payment card list change callback
+ *@param cards                                  当前已同步到手表的卡片｜Cards currently synced to the watch
+ *@param error                                  错误信息，为 nil 时代表成功｜Error message. Nil means success
+ */
+typedef void (^FBPayCardsChangedBlock)(NSArray<FBPayCard *> * _Nullable cards, NSError * _Nullable error);
+
+/**
+ *@brief 录卡界面结果回调。只回传脱敏信息｜Card entry result callback. Only masked information is returned
+ *@param card                                   脱敏后的卡片｜Masked card
+ *@param error                                  错误信息，为 nil 时代表成功｜Error message. Nil means success
+ */
+typedef void (^FBPayCardEntryBlock)(FBPayCard * _Nullable card, NSError * _Nullable error);
+
 /**
  block回调类｜Block callback class
  */

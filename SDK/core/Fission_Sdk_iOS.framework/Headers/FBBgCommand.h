@@ -40,7 +40,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  获取当前睡眠实时统计报告｜Get the current sleep real-time statistical report
  
- @note 正在进行中的睡眠数据，待睡眠状态结束后，生成正式睡眠数据报告，请查看 fbGetSleepStateRecordingDataStartTime:forEndTime:withBlock:｜For the sleep data in progress, a formal sleep data report will be generated after the sleep state ends. Please check fbGetSleepStateRecordingDataStartTime:forEndTime:withBlock:
+ @note 正在进行中的睡眠数据，待睡眠状态结束后，生成正式睡眠数据报告，请查看 fbGetSleepStatisticsReportDataStartTime:forEndTime:withBlock:｜For the sleep data in progress, a formal sleep data report will be generated after the sleep state ends. Please check fbGetSleepStatisticsReportDataStartTime:forEndTime:withBlock:
 */
 - (void)fbGetCurrentSleepStatisticsReportDataWithBlock:(FBGetSleepStatisticsReportBlock _Nonnull)fbBlock;
 
@@ -49,7 +49,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  获取当前睡眠实时状态记录｜Get the current sleep real-time status record
  
- @note 正在进行中的睡眠数据，待睡眠状态结束后，生成正式睡眠数据报告，请查看 fbGetSleepStatisticsReportDataStartTime:forEndTime:withBlock:｜For the sleep data in progress, a formal sleep data report will be generated after the sleep state ends. Please check fbGetSleepStatisticsReportDataStartTime:forEndTime:withBlock:
+ @note 正在进行中的睡眠数据，待睡眠状态结束后，生成正式睡眠数据报告，请查看 fbGetSleepStateRecordingDataStartTime:forEndTime:withBlock:｜For the sleep data in progress, a formal sleep data report will be generated after the sleep state ends. Please check fbGetSleepStateRecordingDataStartTime:forEndTime:withBlock:
 */
 - (void)fbGetCurrentSleepStateRecordingDataWithBlock:(FBGetSleepStateRecordingBlock _Nonnull)fbBlock;
 
@@ -288,9 +288,9 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)fbSetMessagePushSwitchWithData:(FBMessageModel *)messageModel withBlock:(FBResultCallBackBlock _Nonnull)fbBlock;
 
 
-#pragma mark - 获取久坐提醒信息｜Set message push switch information
+#pragma mark - 获取久坐提醒信息｜Get sedentary reminder information
 /**
- 获取久坐提醒信息｜Set message push switch information
+ 获取久坐提醒信息｜Get sedentary reminder information
 */
 - (void)fbGetLongSitInforWithBlock:(FBGetLongSitInforBlock _Nonnull)fbBlock;
 

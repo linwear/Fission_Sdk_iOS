@@ -7,5 +7,4 @@ framework module Fission_Sdk_iOS {
 
 module Fission_Sdk_iOS.Swift {
   header "Fission_Sdk_iOS-Swift.h"
-  requires objc
 }

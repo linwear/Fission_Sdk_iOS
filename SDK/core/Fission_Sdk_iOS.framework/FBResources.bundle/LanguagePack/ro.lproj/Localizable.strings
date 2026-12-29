@@ -11,110 +11,167 @@
 /**
  FBAtCommand
  */
-"蓝牙未打开或不支持" = "Bluetooth nu este activat sau nu este acceptat";
-"尚未连接到设备" = "Nu este conectat la dispozitiv";
-"设备尚未初始化完成" = "Dispozitivul nu a fost inițializat";
-"写指令失败，或缺少连接参数" = "Instrucțiunea de scriere a eșuat sau parametrii de conexiune lipsesc";
-"应答超时" = "Perioadă de răspuns";
-"AT指令异常，无效指令/无效参数" = "La excepția instrucțiunii, instrucțiune nevalidă / parametru nevalid";
-"参数错误，UTC时间设置不能为0" = "Eroare parametru, setarea UTC ora nu poate fi 0";
-"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Eroare de parametru, setarea fusului orar trebuie să fie mai mare sau egală cu -1440 și mai mică sau egală cu +1440";
-"数据长度错误" = "Eroare de lungime a datelor";
-"设备连接超时" = "Timeout conexiunea dispozitivului";
-"数据写入失败" = "Scrierea datelor a eșuat";
+"蓝牙未打开或不支持" = "Bluetooth este dezactivat sau nu este acceptat";
+"尚未连接到设备" = "Niciun dispozitiv conectat";
+"设备尚未初始化完成" = "Inițializarea dispozitivului nu s-a încheiat";
+"写指令失败，或缺少连接参数" = "Comanda nu a putut fi trimisă sau lipsesc parametrii de conexiune";
+"应答超时" = "Timpul de răspuns a expirat";
+"AT指令异常，无效指令/无效参数" = "Eroare de comandă AT: comandă sau parametru nevalid";
+"参数错误，UTC时间设置不能为0" = "Eroare de parametru: ora UTC nu poate fi 0";
+"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Eroare de parametru: fusul orar trebuie să fie între -1440 și +1440";
+"数据长度错误" = "Lungimea datelor este incorectă";
+"设备连接超时" = "Timpul de conectare la dispozitiv a expirat";
+"数据写入失败" = "Datele nu au putut fi scrise";
 
-"执行失败，低压无法执行" = "Execuția a eșuat, tensiunea joasă nu poate fi executată";
-"指令状态错误" = "Eroare de stare a comenzii";
-"常规运动中，请先停止当前运动" = "În mișcare normală, vă rugăm să opriți mișcarea curentă mai întâi";
-"正在通话中，无法执行此指令" = "Această comandă nu poate fi executată în timp ce un apel este în curs de desfășurare";
-"手表取消开启运动" = "Privește anularea mișcării deschise";
-"本地无此运动信息" = "Nu există informații sportive locale";
-"当前设备不支持此功能" = "Dispozitivul actual nu acceptă această caracteristică";
+"执行失败，低压无法执行" = "Operațiune eșuată: bateria ceasului este prea descărcată";
+"指令状态错误" = "Starea comenzii este incorectă";
+"常规运动中，请先停止当前运动" = "Un antrenament este în curs. Opriți-l mai întâi";
+"正在通话中，无法执行此指令" = "Această comandă nu este disponibilă în timpul unui apel";
+"手表取消开启运动" = "Pornirea antrenamentului a fost anulată de pe ceas";
+"本地无此运动信息" = "Acest antrenament nu a fost găsit pe dispozitiv";
+"当前设备不支持此功能" = "Acest dispozitiv nu acceptă această funcție";
 
 /**
  FBBgCommand
  */
-"参数错误，开始查询时间不能大于结束查询时间" = "Eroare parametru, timpul interogării de pornire nu poate fi mai mare decât timpul interogării de sfârșit";
+"参数错误，开始查询时间不能大于结束查询时间" = "Eroare de parametru: ora de început a interogării nu poate fi ulterioară orei de sfârșit";
 
-"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Eroare de parametru, setarea ID-ului utilizator trebuie să fie mai mare de 0 și mai mică de 0xFFFFFF (4294967295)";
-"参数错误，用户昵称设置长度需小于32字节" = "Eroare parametrică, lungimea setarii poreclei utilizatorului ar trebui să fie mai mică de 32 octeți";
-"参数错误，用户身高设置需大于100cm，小于250cm" = "Eroare de parametru, setarea înălțimii utilizatorului ar trebui să fie mai mare de 100cm și mai mică de 250cm";
-"参数错误，用户体重设置需大于30kg，小于250kg" = "Eroare de parametru, setarea greutății utilizatorului ar trebui să fie mai mare de 30kg și mai mică de 250kg";
-"参数错误，用户年龄设置需大于5岁，小于130岁" = "Eroare de parametru, vârsta utilizatorului trebuie setată să fie mai mare de 5 ani și mai mică de 130 de ani";
-"参数错误，用户步幅设置需大于40，小于90" = "Eroare parametrică, setarea pasului utilizatorului ar trebui să fie mai mare de 40 și mai mică de 90";
+"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Eroare de parametru: ID-ul de utilizator trebuie să fie mai mare decât 0 și mai mic decât 0xFFFFFFFF (4294967295)";
+"参数错误，用户昵称设置长度需小于32字节" = "Eroare de parametru: pseudonimul trebuie să aibă mai puțin de 32 de octeți";
+"参数错误，用户身高设置需大于100cm，小于250cm" = "Eroare de parametru: înălțimea trebuie să fie mai mare de 100 cm și mai mică de 250 cm";
+"参数错误，用户体重设置需大于30kg，小于250kg" = "Eroare de parametru: greutatea trebuie să fie mai mare de 30 kg și mai mică de 250 kg";
+"参数错误，用户年龄设置需大于5岁，小于130岁" = "Eroare de parametru: vârsta trebuie să fie mai mare de 5 ani și mai mică de 130 de ani";
+"参数错误，用户步幅设置需大于40，小于90" = "Eroare de parametru: lungimea pasului trebuie să fie mai mare decât 40 și mai mică decât 90";
 
-"参数错误，序号ID设置需大于等于0，小于等于%d" = "Eroare parametrică, setarea ID S / N trebuie să fie mai mare sau egală cu 0 și mai mică sau egală cu %d";
-"参数错误，描述内容设置长度需小于24字节" = "Eroare parametrică, lungimea setarii conținutului descrierii ar trebui să fie mai mică de 24 octeți";
-"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Eroare de parametru, setarea datei de oră nu poate fi goală, format: YYYY-MM-dd HH:mm";
-"参数错误，时间设置不能为空，格式：HH:mm" = "Eroare parametru, setarea timpului nu poate fi goală, format: HH:mm";
-"参数错误，星期未选择" = "Eroare parametrică, săptămâna nu este selectată";
-"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Setarea semnului de bifare de săptămână nu poate fi necompletată (duminică, luni, marți, miercuri, joi, vineri, sâmbătă)";
+"参数错误，序号ID设置需大于等于0，小于等于%d" = "Eroare de parametru: ID-ul trebuie să fie între 0 și %d";
+"参数错误，描述内容设置长度需小于24字节" = "Eroare de parametru: descrierea trebuie să aibă mai puțin de 24 de octeți";
+"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Eroare de parametru: data și ora nu pot fi goale. Format: YYYY-MM-dd HH:mm";
+"参数错误，时间设置不能为空，格式：HH:mm" = "Eroare de parametru: ora nu poate fi goală. Format: HH:mm";
+"参数错误，星期未选择" = "Eroare de parametru: nu este selectată nicio zi a săptămânii";
+"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Eroare de parametru: selectați cel puțin o zi a săptămânii (duminică, luni, marți, miercuri, joi, vineri, sâmbătă)";
 
-"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Eroare parametrică, timp de pornire, minute absolute ale unei zile (mai mari sau egale cu 0 minute, mai mici sau egale cu 1440 minute)";
-"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Eroare de parametri, timp de sfârșit, minute absolute ale unei zile (mai mari sau egale cu 0 minute, mai mici sau egale cu 1440 minute)";
-"参数错误，起始时间需小于结束时间" = "Eroare parametru, ora de pornire trebuie să fie mai mică decât ora de sfârșit";
-"参数错误，检测时间需大于0" = "Eroare parametrică, timpul de detecție trebuie să fie mai mare de 0";
-"参数错误，目标步数需大于0" = "Eroare de parametru, pașii țintă trebuie să fie mai mari de 0";
+"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Eroare de parametru: ora de început trebuie indicată în minute de la miezul nopții (între 0 și 1440)";
+"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Eroare de parametru: ora de sfârșit trebuie indicată în minute de la miezul nopții (între 0 și 1440)";
+"参数错误，起始时间需小于结束时间" = "Eroare de parametru: ora de început trebuie să fie anterioară orei de sfârșit";
+"参数错误，检测时间需大于0" = "Eroare de parametru: durata de detectare trebuie să fie mai mare decât 0";
+"参数错误，目标步数需大于0" = "Eroare de parametru: obiectivul de pași trebuie să fie mai mare decât 0";
 
-"参数错误，目标卡路里消耗需大于0" = "Eroare de parametru, consumul țintă de calorii trebuie să fie mai mare de 0";
-"参数错误，目标里程数需大于0" = "Eroare de parametru, kilometrajul țintă trebuie să fie mai mare de 0";
-"参数错误，目标运动时间需大于0" = "Eroare parametrică, timpul de mișcare țintă trebuie să fie mai mare de 0";
+"参数错误，目标卡路里消耗需大于0" = "Eroare de parametru: obiectivul de calorii trebuie să fie mai mare decât 0";
+"参数错误，目标里程数需大于0" = "Eroare de parametru: obiectivul de distanță trebuie să fie mai mare decât 0";
+"参数错误，目标运动时间需大于0" = "Eroare de parametru: obiectivul de timp de antrenament trebuie să fie mai mare decât 0";
 
-"参数错误，天气数据推送至少1天，最多%d天" = "Eroare parametrică, date meteorologice împinse timp de cel puțin 1 zi și cel mult%d zile";
-"参数错误，序号设置值范围0-%d" = "Eroare parametrică, intervalul de valori de setare Sn 0-%d";
+"参数错误，天气数据推送至少一天，最多%d天" = "Eroare de parametru: numărul de zile din datele meteo trebuie să fie între 1 și %d";
+"参数错误，序号设置值范围0-%d" = "Eroare de parametru: indexul trebuie să fie în intervalul 0-%d";
 
-"参数错误，提前提醒天数，范围为1-3天" = "Eroare parametru, zile de memento în avans, interval: 1-3 zile";
-"参数错误，经期天数，范围为3-15天" = "Eroare parametrică, zile menstruale, interval: 3-15 zile";
-"参数错误，经期周期天数，范围为17-60天" = "Eroare parametrică, zile ciclului menstrual, interval 17-60 zile";
-"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "Eroare parametrică: ultima perioadă menstruală este mm / DD / aaaa, intervalul anului este ultimii doi ani (anul trecut, anul acesta), intervalul lunii este 1-12, iar intervalul de zile este 1-31";
-"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Eroare parametrică, timp de memento, interval de oră 0-23, interval de minute 0-59";
+"参数错误，提前提醒天数，范围为1-3天" = "Eroare de parametru: mementoul trebuie setat cu 1-3 zile în avans";
+"参数错误，经期天数，范围为3-15天" = "Eroare de parametru: durata menstruației trebuie să fie de 3-15 zile";
+"参数错误，经期周期天数，范围为17-60天" = "Eroare de parametru: durata ciclului menstrual trebuie să fie de 17-60 de zile";
+"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "Eroare de parametru: data ultimei menstruații nu este validă. Anul trebuie să fie cel trecut sau cel curent, luna 1-12, iar ziua 1-31";
+"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Eroare de parametru: ora mementoului nu este validă. Ora trebuie să fie 0-23, iar minutul 0-59";
 
-"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Eroare de parametru, limita superioară a memento-ului ritmului cardiac ar trebui să fie mai mare sau egală cu 30 și mai mică sau egală cu 200";
-"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Eroare de parametru, limita inferioară a memento-ului ritmului cardiac ar trebui să fie mai mare sau egală cu 30 și mai mică sau egală cu 200";
-"参数错误，心率提醒下限值需小于心率提醒上限值" = "Limita inferioară a memento-ului ritmului cardiac trebuie să fie mai mică decât limita superioară a memento-ului ritmului cardiac";
-"参数错误，心率值连续超标次数不能小于1" = "Eroare de parametru, numărul de depășiri consecutive ale valorii frecvenței cardiace nu poate fi mai mic de 1";
+"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Eroare de parametru: limita superioară a alertei de puls trebuie să fie între 30 și 200";
+"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Eroare de parametru: limita inferioară a alertei de puls trebuie să fie între 30 și 200";
+"参数错误，心率提醒下限值需小于心率提醒上限值" = "Eroare de parametru: limita inferioară a alertei de puls trebuie să fie mai mică decât limita superioară";
+"参数错误，心率值连续超标次数不能小于1" = "Eroare de parametru: numărul de valori consecutive ale pulsului în afara limitelor nu poate fi mai mic decât 1";
 
-"参数错误，联系人最多不能超过%d个" = "Eroare de parametru, numărul maxim de contacte nu poate depăși %d";
+"参数错误，联系人最多不能超过%d个" = "Eroare de parametru: numărul maxim de contacte permise este %d";
 
-"空间不足" = "spatiu insuficient";
-"执行失败" = "Executare eșuată";
-"失败，数据校验未通过" = "Eșuat, verificarea datelor eșuată";
-"数据无效(格式错误)" = "Date nevalide (eroare de format)";
-"通信中(系统忙)" = "Comunicare în curs de desfășurare (sistemul ocupat)";
-"无效指令" = "Instrucțiuni nevalide";
-"协议版本不符" = "Neconcordanță în versiunea protocolului";
-"收到正确的结果" = "Primiți rezultate corecte";
-"数据错误" = "eroare de date";
-"接收超时" = "RPerioadă primită";
-"内存超出" = "În afara memoriei";
-"校验和错误" = "Eroare sumă de verificare";
-"参数错误" = "Eroare parametrică";
-"数据长度错误" = "Eroare de lungime a datelor";
-"未知的错误" = "eroare necunoscută";
+"空间不足" = "Spațiu de stocare insuficient";
+"执行失败" = "Operațiunea nu a reușit";
+"失败，数据校验未通过" = "Operațiune eșuată: datele nu au trecut de verificare";
+"数据无效(格式错误)" = "Date nevalide (format greșit)";
+"通信中(系统忙)" = "Comunicare în curs (sistem ocupat)";
+"无效指令" = "Comandă nevalidă";
+"协议版本不符" = "Versiunea protocolului nu corespunde";
+"收到正确的结果" = "S-a primit rezultatul corect";
+"数据错误" = "Eroare de date";
+"接收超时" = "Timpul de recepție a expirat";
+"内存超出" = "Memorie insuficientă";
+"校验和错误" = "Eroare la suma de control";
+"参数错误" = "Eroare de parametru";
+"数据长度错误" = "Lungimea datelor este incorectă";
+"未知的错误" = "Eroare necunoscută";
 
 "没有卡片" = "Niciun card";
-"无激活的卡片" = "Niciun card activat";
-"已有相同 ID 的卡片" = "Există deja un card cu același ID";
-"没有此 ID 的卡片" = "Niciun card cu acest ID";
-"创建卡片失败" = "Crearea cardului a eșuat";
-"删除卡片失败" = "Ștergerea cardului a eșuat";
-"卡片已满" = "Card plin";
+"无激活的卡片" = "Niciun card activ";
+"已有相同 ID 的卡片" = "Există deja un card cu acest ID";
+"没有此 ID 的卡片" = "Nu există niciun card cu acest ID";
+"创建卡片失败" = "Cardul nu a putut fi creat";
+"删除卡片失败" = "Cardul nu a putut fi șters";
+"卡片已满" = "S-a atins numărul maxim de carduri";
 
 /**
  FBBluetoothOTA
  */
-"参数错误，bin文件错误" = "Eroare parametru, eroare fișier bin";
-"当前连接的设备OTA升级不可用" = "Actualizarea OTA a dispozitivului conectat în prezent nu este disponibilă";
-"OTA升级失败，切换到OTA mode失败" = "Actualizarea OTA a eșuat, trecerea la modul OTA a eșuat";
-"OTA升级失败，不支持普通升级" = "Actualizarea OTA a eșuat. Actualizarea normală nu este acceptată";
-"OTA升级失败，不支持静默升级" = "Actualizarea OTA a eșuat. Actualizarea silențioasă nu este acceptată";
-"手表电量低于30%" = "Bateria ceasului este mai mică de 30%";
+"参数错误，bin文件错误" = "Eroare de parametru: fișier bin nevalid";
+"当前连接的设备OTA升级不可用" = "Actualizarea OTA nu este disponibilă pentru dispozitivul conectat";
+"OTA升级失败，切换到OTA mode失败" = "Actualizarea OTA a eșuat: nu s-a putut trece în modul OTA";
+"OTA升级失败，不支持普通升级" = "Actualizarea OTA a eșuat: actualizarea normală nu este acceptată";
+"OTA升级失败，不支持静默升级" = "Actualizarea OTA a eșuat: actualizarea silențioasă nu este acceptată";
+"手表电量低于30%" = "Bateria ceasului este sub 30%";
 
-"正在同步数据，请稍后重试..." = "Se sincronizează datele, vă rugăm să încercați din nou mai târziu...";
-"空间不足禁止推送文件" = "Spațiul insuficient interzice împingerea fișierelor";
-"适配号错误禁止升级" = "Eroarea numărului de adaptare interzice actualizarea";
-"设备处于禁止OTA状态，请稍后重试..." = "Dispozitivul este în stare interzisă OTA, vă rugăm să încercați din nou mai târziu";
-"设备处于运动中，请结束运动后重试..." = "Dispozitivul este în mișcare, vă rugăm să încheiați mișcarea și să încercați din nou...";
-"参数错误，未找到文件信息" = "Eroare de parametru, informații despre fișier nu au fost găsite";
+"正在同步数据，请稍后重试..." = "Se sincronizează datele. Încercați din nou mai târziu...";
+"空间不足禁止推送文件" = "Spațiu de stocare insuficient pentru trimiterea fișierului";
+"适配号错误禁止升级" = "Actualizarea nu este permisă: numărul de compatibilitate al dispozitivului nu corespunde";
+"设备处于禁止OTA状态，请稍后重试..." = "Actualizarea OTA nu este permisă momentan pe dispozitiv. Încercați din nou mai târziu...";
+"设备处于运动中，请结束运动后重试..." = "Un antrenament este în curs pe dispozitiv. Încheiați-l și încercați din nou...";
+"参数错误，未找到文件信息" = "Eroare de parametru: informațiile despre fișier nu au fost găsite";
 
-"网络错误，请检查你的网络" = "Eroare de rețea, vă rugăm să vă verificați rețeaua";
+"网络错误，请检查你的网络" = "Eroare de rețea. Verificați conexiunea la internet";
+
+/* Payment card */
+"PIN须为4位数字" = "PIN-ul trebuie să aibă 4 cifre";
+"手表保存PIN失败" = "Ceasul nu a putut salva PIN-ul";
+"找不到该槽位的卡" = "Nu s-a găsit niciun card în acest slot";
+"支付IC上电失败" = "Cipul de plată nu a putut fi pornit";
+"指令编码失败" = "Comanda nu a putut fi codificată";
+"卡片字段不合法" = "Detaliile cardului nu sunt valide";
+"卡片不能超过6张" = "Puteți adăuga cel mult 6 carduri";
+"脱敏卡号不合法" = "Numărul mascat al cardului nu este valid";
+"有效期不合法" = "Data expirării nu este validă";
+"槽位或卡号重复" = "Slot sau număr de card duplicat";
+"默认卡不能超过一张" = "Este permis un singur card implicit";
+"支付卡片同步失败" = "Cardurile de plată nu au putut fi sincronizate";
+"未集成支付模块" = "Modulul de plată nu este integrat";
+"支付模块失败" = "Eroare a modulului de plată";
+"找不到该卡号的卡" = "Nu s-a găsit niciun card cu acest număr";
+"未配置支付云端环境" = "Mediul cloud pentru plăți nu este configurat";
+"缺少FCM推送令牌" = "Lipsește tokenul push FCM";
+"Firebase未就绪" = "Firebase nu este pregătit";
+"身份令牌格式无效" = "Utilizați id_token OIDC de la Infineon (JWT din trei părți). Nu utilizați un access token sau prefixul Bearer.";
+"未连接手表" = "Niciun ceas conectat";
+"请先设置支付密码" = "Setați mai întâi un PIN de plată";
+"支付密码已锁定" = "PIN-ul de plată este blocat";
+"请先登录支付账号" = "Conectați-vă mai întâi la contul de plăți";
+"手表已被挂起，不能添卡" = "Acest ceas este suspendat. Nu se pot adăuga carduri";
+"请先将手表戴在手腕上" = "Puneți mai întâi ceasul la încheietură";
+"需要额外验证" = "Este necesară o verificare suplimentară";
+"这张卡不需要继续验证" = "Acest card nu necesită verificare suplimentară";
+"找不到这张卡的验证方式，请删除后重新添加" = "Nu s-a găsit nicio metodă de verificare pentru acest card. Ștergeți-l și adăugați-l din nou";
+"不支持这种验证方式" = "Această metodă de verificare nu este acceptată";
+"银行应用验证超时" = "Timpul pentru verificarea în aplicația băncii a expirat";
+"银行应用验证没有通过" = "Verificarea în aplicația băncii a eșuat";
+"录卡界面配置不完整" = "Configurația ecranului de introducere a cardului este incompletă";
+"设置默认卡失败" = "Cardul implicit nu a putut fi setat";
+"没有匹配到可取消关联的设备" = "Nu s-a găsit niciun dispozitiv corespunzător pentru disociere";
+"注册结果里没有支付实例号" = "Rezultatul înregistrării nu conține un ID al instanței de plată";
+"准备安全单元没有返回安装脚本" = "Pregătirea elementului securizat nu a returnat un script de instalare";
+"安装脚本无法解析" = "Scriptul de instalare nu a putut fi interpretat";
+"安装脚本没有完整执行" = "Scriptul de instalare nu a fost executat complet";
+"安全单元准备没有返回结果，设备 SEID 未缓存或卡号摘要失败" = "Pregătirea elementului securizat nu a returnat niciun rezultat. SEID-ul dispozitivului nu este în cache sau calcularea hashului numărului de card a eșuat";
+"开通指令无法组包" = "Comenzile de activare a cardului nu au putut fi asamblate";
+"开通指令没有完整执行" = "Comenzile de activare a cardului nu au fost executate complet";
+"没有读到 Mastercard CASD 证书" = "Certificatul CASD Mastercard nu a putut fi citit";
+"没有读到 Visa CASD 证书" = "Certificatul CASD Visa nu a putut fi citit";
+"没有读到 RuPay CASD 证书" = "Certificatul CASD RuPay nu a putut fi citit";
+"删除脚本执行失败" = "Scriptul de ștergere nu a putut fi executat";
+"手表尚未注册支付" = "Acest ceas nu este înregistrat pentru plăți";
+"没有拿到卡片列表" = "Lista de carduri nu a putut fi obținută";
+"支付模块设置PIN失败" = "Modulul de plată nu a putut seta PIN-ul";
+"手表已断开" = "Ceasul s-a deconectat";
+"手表未连接" = "Ceasul nu este conectat";
+"支付蓝牙已释放" = "Conexiunea Bluetooth pentru plăți a fost eliberată";
+"支付写入失败" = "Datele de plată nu au putut fi trimise către ceas";
+"支付写入超时" = "Timpul pentru trimiterea datelor de plată către ceas a expirat";
+"没有支付写入特征" = "Caracteristica de scriere pentru plăți nu a fost găsită";
+"未集成 Fission_Sdk_iOS/RTK，无法使用瑞昱原厂 OTA" = "Fission_Sdk_iOS/RTK nu este integrat. Realtek OTA nu este disponibil";

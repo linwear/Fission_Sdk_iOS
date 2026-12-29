@@ -1,8 +1,8 @@
 {
   "ABIRoot": {
     "kind": "Root",
-    "name": "TopLevel",
-    "printedName": "TopLevel",
+    "name": "SCompressLib",
+    "printedName": "SCompressLib",
     "children": [
       {
         "kind": "Import",
@@ -113,6 +113,22 @@
         "moduleName": "SCompressLib",
         "declAttributes": [
           "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
         ]
       },
       {
@@ -849,6 +865,22 @@
         "moduleName": "SCompressLib",
         "declAttributes": [
           "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
         ]
       },
       {
@@ -2099,6 +2131,22 @@
         "moduleName": "SCompressLib",
         "declAttributes": [
           "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
         ]
       },
       {
@@ -2215,6 +2263,22 @@
         "moduleName": "SCompressLib",
         "declAttributes": [
           "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          }
         ]
       },
       {
@@ -2230,7 +2294,7 @@
           {
             "kind": "TypeNominal",
             "name": "PicZipEvent",
-            "printedName": "SCompressLib.PicZipEvent",
+            "printedName": "any SCompressLib.PicZipEvent",
             "usr": "s:12SCompressLib11PicZipEventP"
           }
         ],
@@ -2404,230 +2468,5 @@
     ],
     "json_format_version": 8
   },
-  "ConstValues": [
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/SPicZipApi.swift",
-      "kind": "StringLiteral",
-      "offset": 1926,
-      "length": 24,
-      "value": "\"Decompress id == \""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/SPicZipApi.swift",
-      "kind": "StringLiteral",
-      "offset": 1949,
-      "length": 2,
-      "value": "\"\""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/DecomressRets.swift",
-      "kind": "IntegerLiteral",
-      "offset": 179,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/DecomressRets.swift",
-      "kind": "IntegerLiteral",
-      "offset": 198,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/DecomressRets.swift",
-      "kind": "IntegerLiteral",
-      "offset": 217,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/DecomressRets.swift",
-      "kind": "Array",
-      "offset": 240,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/DecomressRets.swift",
-      "kind": "Array",
-      "offset": 266,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/DecomressRets.swift",
-      "kind": "Array",
-      "offset": 291,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/DecomressRets.swift",
-      "kind": "Array",
-      "offset": 317,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "IntegerLiteral",
-      "offset": 174,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "IntegerLiteral",
-      "offset": 192,
-      "length": 3,
-      "value": "800"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "IntegerLiteral",
-      "offset": 213,
-      "length": 4,
-      "value": "1280"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "IntegerLiteral",
-      "offset": 235,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "IntegerLiteral",
-      "offset": 259,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "IntegerLiteral",
-      "offset": 281,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "IntegerLiteral",
-      "offset": 303,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "IntegerLiteral",
-      "offset": 323,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "IntegerLiteral",
-      "offset": 343,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "Array",
-      "offset": 366,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "Array",
-      "offset": 392,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "Array",
-      "offset": 417,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/CompressParam.swift",
-      "kind": "Array",
-      "offset": 443,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/API.swift",
-      "kind": "StringLiteral",
-      "offset": 501,
-      "length": 13,
-      "value": "\"id == \""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/API.swift",
-      "kind": "StringLiteral",
-      "offset": 513,
-      "length": 2,
-      "value": "\"\""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/API.swift",
-      "kind": "StringLiteral",
-      "offset": 526,
-      "length": 19,
-      "value": "\"state == \""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/API.swift",
-      "kind": "StringLiteral",
-      "offset": 544,
-      "length": 2,
-      "value": "\"\""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/API.swift",
-      "kind": "StringLiteral",
-      "offset": 557,
-      "length": 27,
-      "value": "\"tileWidth == \""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/API.swift",
-      "kind": "StringLiteral",
-      "offset": 583,
-      "length": 2,
-      "value": "\"\""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/API.swift",
-      "kind": "StringLiteral",
-      "offset": 899,
-      "length": 13,
-      "value": "\"id == \""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/API.swift",
-      "kind": "StringLiteral",
-      "offset": 911,
-      "length": 2,
-      "value": "\"\""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/API.swift",
-      "kind": "StringLiteral",
-      "offset": 924,
-      "length": 19,
-      "value": "\"state == \""
-    },
-    {
-      "filePath": "\/Users\/l30037444\/Desktop\/Code\/SCompressDemo\/SCompressLib\/API.swift",
-      "kind": "StringLiteral",
-      "offset": 942,
-      "length": 2,
-      "value": "\"\""
-    }
-  ]
+  "ConstValues": []
 }
