@@ -2,7 +2,7 @@
 
 简体中文｜[English](FissionSDK_UserGuide_for_iOS.md)
 
-适用版本：Fission_Sdk_iOS **4.0.0**
+适用版本：Fission_Sdk_iOS **4.0.0**（Build **20261229001**）
 
 > 前言：SDK希望你理解BLE (Bluetooth Low Energy) 基本概念，熟练使用苹果的蓝牙框架CoreBluetooth。
 
@@ -293,7 +293,7 @@
 
 | 版本号 | 发布日期 | 更新内容 | 备注 |
 | :--- | :--- | :--- | :--- |
-| V4.0.0 | 2026-12-28 | 1. 最低系统版本要求 iOS 16.0 及以上<br>2. 支持分模块集成：Core、RTK、HS、Pay 可单独安装，见「导入SDK」<br>3. 新增 支付卡片 功能模块，详见 FBPayCommand / FBPayCard |  |
+| V4.0.0 | 2026-12-29 | 1. 最低系统版本要求 iOS 16.0 及以上<br>2. 支持分模块集成：Core、RTK、HS、Pay 可单独安装，见「导入SDK」<br>3. 新增 支付卡片 功能模块，详见 FBPayCommand / FBPayCard | Build 20261229001 |
 | V3.3.7 | 2026-04-22 | 1. 睡眠状态记录（增加静息心率，仅部分设备支持） FBSleepStatusRecordModel<br>2. 修复海拔数值解析 |  |
 | V3.3.6 | 2026-04-03 | 1. 兼容 RTK OTA 升级 |  |
 | V3.3.5 | 2026-02-05 | 1. 生成自定义表盘返回参数由NSData改为FBCustomDialResult<br>2. Swift5 |  |
