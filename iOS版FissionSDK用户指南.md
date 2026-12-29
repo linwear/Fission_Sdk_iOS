@@ -293,7 +293,7 @@
 
 | 版本号 | 发布日期 | 更新内容 | 备注 |
 | :--- | :--- | :--- | :--- |
-| V4.0.0 | 2026-12-29 | 1. 最低系统版本要求 iOS 16.0 及以上<br>2. 支持分模块集成：Core、RTK、HS、Pay 可单独安装，见「导入SDK」<br>3. 新增 支付卡片 功能模块，详见 FBPayCommand / FBPayCard | Build 20261229001 |
+| V4.0.0 | 2026-12-29 | 1. 最低系统版本要求 iOS 16.0 及以上<br>2. 支持分模块集成：Core、RTK、HS、Pay 可单独安装，见「导入SDK」<br>3. 新增 支付卡片 功能模块，详见 FBPayCommand / FBPayCard<br>4. FBFirmwareVersionObject 新增标志位：是否支持英飞凌钱包支付 supportInfineonWalletPayment | Build 20261229001 |
 | V3.3.7 | 2026-04-22 | 1. 睡眠状态记录（增加静息心率，仅部分设备支持） FBSleepStatusRecordModel<br>2. 修复海拔数值解析 |  |
 | V3.3.6 | 2026-04-03 | 1. 兼容 RTK OTA 升级 |  |
 | V3.3.5 | 2026-02-05 | 1. 生成自定义表盘返回参数由NSData改为FBCustomDialResult<br>2. Swift5 |  |
@@ -963,6 +963,7 @@ typedef void (^FBCommandQueueIdleBlock)(void);
 | `supportBloodComponentPrivate` | `BOOL` | 是否支持血液成分私人模式 |
 | `supportBloodSugarPrivate` | `BOOL` | 是否支持血糖私人模式 |
 | `supportBloodPressurePrivate` | `BOOL` | 是否支持血压私人模式 |
+| `supportInfineonWalletPayment` | `BOOL` | 是否支持英飞凌钱包支付 |
 
 <a id="fb_chipmanufacturertype"></a>
 
@@ -5951,7 +5952,7 @@ typedef NS_ENUM (NSInteger, FB_CUSTOMDIALITEMS) {
 
 ## 支付卡片API（FBPayCommand）
 
-支付卡片功能需要安装 `Fission_Sdk_iOS/Pay` 模块。通过 `FBPayCommand.sharedInstance` 使用，接口按调用顺序排列。
+支付卡片功能需要安装 `Fission_Sdk_iOS/Pay` 模块。通过 `FBPayCommand.sharedInstance` 使用，接口按调用顺序排列。调用前先确认 `FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment` 为 YES。
 
 ### 使用前准备
 
@@ -5965,6 +5966,7 @@ typedef NS_ENUM (NSInteger, FB_CUSTOMDIALITEMS) {
    - 登录后用 `[[FIRMessaging messaging] subscribeToTopic:]` 订阅 `fbPayPushTopics` 返回的 topic，否则可能收不到解除关联和强制退出的推送。
    - 收到的推送原样转给 `fbPayForwardRemoteNotificationToSecora:completion:`。开卡、交易记录、云端删卡、解除关联和强制退出都要用到推送。
 3. 在 `Info.plist` 的 `CFBundleURLTypes` 注册 URL Scheme，用于银行验证后回到 App。有多个时，SDK 使用第一个。
+4. 调用支付接口前，先确认 `FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment` 为 YES。
 
 **代码示例，在 AppDelegate 中接入 Firebase 和系统回调：**
 
@@ -6093,6 +6095,9 @@ typedef void (^FBPayCardsChangedBlock)(NSArray<FBPayCard *> * _Nullable cards, N
 
 /** 是否默认卡。同一时刻最多一张｜Whether this is the default card. At most one card at a time */
 @property (nonatomic, assign) BOOL isDefault;
+
+/** 是否冻结。冻结后手表置灰且不能支付。账户状态为 Suspended 时为 YES｜Whether the card is frozen. A frozen card is greyed out on the watch and cannot pay. YES when the account status is Suspended */
+@property (nonatomic, assign) BOOL isFrozen;
 
 /** 英飞凌返回的卡片状态，例如 Active、Suspended、Pending。Pending 表示还没有开通完成，不能支付，不会设为默认卡，也不下发到手表，可以删除｜Card status returned by Infineon, such as Active, Suspended or Pending. A Pending card is not fully provisioned: it cannot pay, is never the default and is not sent to the watch. It can be deleted */
 @property (nonatomic, copy, nullable) NSString *status;
@@ -6270,7 +6275,7 @@ for (NSString *topic in [FBPayCommand fbPayPushTopics]) {
 
 #### 设置支付密码
 
-设置 4 位支付密码：先写入安全单元，再通知手表。需要先登录
+设置 4 位支付密码：先写入安全单元，再通知手表。需要先登录。四位相同或连续递增、递减的弱密码会被拒绝
 
 ```objective-c
 - (void)fbPayNotifyPin:(NSString *)pin block:(FBPayResultBlock)block;
@@ -6492,7 +6497,7 @@ typedef void (^FBPayCardEntryBlock)(FBPayCard * _Nullable card, NSError * _Nulla
 
 #### 同步卡片修改
 
-修改昵称、默认卡或顺序后，传完整列表同步给手表
+修改昵称、默认卡、冻结状态或顺序后，传完整列表同步给手表
 
 ```objective-c
 - (void)fbPaySyncCards:(NSArray<FBPayCard *> *)cards block:(FBPayResultBlock)block;
