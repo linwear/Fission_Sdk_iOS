@@ -69,10 +69,13 @@ pod 'Fission_Sdk_iOS/HS', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
 pod 'Fission_Sdk_iOS/Core', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
 # 若需要银行卡支付，再加上 Pay 模块（包含Core基础）｜For card payment, also add Pay (includes Core):
 pod 'Fission_Sdk_iOS/Pay', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
-# Pay 模块需要 Firebase，SDK 不会自动安装，由 App 自行安装和管理版本｜Pay requires Firebase. The SDK does not install it; the app installs it and manages the version:
+# Pay 模块需要 Firebase，由 App 自行安装和管理版本｜Pay requires Firebase. The app installs it and manages the version
+# CocoaPods：
 pod 'Firebase/Core'
 pod 'Firebase/Messaging'
 ```
+
+Firebase 也可用官方推荐的 Swift Package Manager 安装：Xcode 中 `File > Add Package Dependencies`，仓库 `https://github.com/firebase/firebase-ios-sdk`，勾选 `FirebaseCore` 和 `FirebaseMessaging`。详见 [Firebase 接入说明](https://firebase.google.com/docs/ios/setup)｜Firebase can also be installed with the officially recommended Swift Package Manager: in Xcode, `File > Add Package Dependencies`, repository `https://github.com/firebase/firebase-ios-sdk`, then select `FirebaseCore` and `FirebaseMessaging`. See [Add Firebase to your Apple project](https://firebase.google.com/docs/ios/setup)
 
 2. 运行 `pod install` 或 `pod update`｜Run `pod install` or `pod update`
 
@@ -100,7 +103,7 @@ Privacy - Bluetooth Always Usage Description
 仅在使用 `Fission_Sdk_iOS/Pay` 时需要｜Only needed with `Fission_Sdk_iOS/Pay`
 1. 把英飞凌提供的 `config.plist` 加入 App target｜Add `config.plist` from Infineon to the app target
 
-2. 英飞凌要求集成 Firebase：由 App 自行安装 Firebase（SDK 不会自动安装），把 `GoogleService-Info.plist` 加入 App target（`BUNDLE_ID` 与 App 一致），并在 Firebase 控制台上传 APNs 密钥｜Infineon requires Firebase: install Firebase in the app (the SDK does not install it), add `GoogleService-Info.plist` to the app target (its `BUNDLE_ID` must match the app), and upload the APNs key in the Firebase console
+2. 英飞凌要求集成 Firebase：由 App 自行安装 Firebase（CocoaPods，或官方推荐的 Swift Package Manager），把 `GoogleService-Info.plist` 加入 App target（`BUNDLE_ID` 与 App 一致），并在 Firebase 控制台上传 APNs 密钥｜Infineon requires Firebase: install Firebase in the app with CocoaPods or the officially recommended Swift Package Manager, add `GoogleService-Info.plist` to the app target (its `BUNDLE_ID` must match the app), and upload the APNs key in the Firebase console
 
 3. 在 `Signing & Capabilities` 中开启 `Push Notifications`，以及 `Background Modes` 里的 `Remote notifications`｜In `Signing & Capabilities`, enable `Push Notifications`, and `Remote notifications` under `Background Modes`
 
