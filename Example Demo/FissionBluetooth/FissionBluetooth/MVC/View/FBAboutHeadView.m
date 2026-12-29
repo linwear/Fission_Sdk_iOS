@@ -20,26 +20,37 @@
 - (instancetype)initWithFrame:(CGRect)frame withImage:(UIImage *)image {
     if (self = [super initWithFrame:frame]) {
                 
-        UIImageView *headerImageView = [[UIImageView alloc] initWithFrame:frame];
+        UIImageView *headerImageView = UIImageView.new;
         headerImageView.clipsToBounds = YES;
         headerImageView.contentMode = UIViewContentModeScaleAspectFill;
         headerImageView.image = image;
         [self addSubview:headerImageView];
+        [headerImageView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(self);
+        }];
         self.headerImageView = headerImageView;
         self.originalHeaderImageViewFrame = frame;
         
         UIImageView *appIcon = [[UIImageView alloc] initWithImage:Tools.appIcon];
-        appIcon.sd_cornerRadius = @(5);
+        appIcon.layer.cornerRadius = 5;
+        appIcon.layer.masksToBounds = YES;
         appIcon.layer.borderColor = UIColorWhite.CGColor;
         appIcon.layer.borderWidth = 1;
         [self addSubview:appIcon];
-        appIcon.sd_layout.centerXEqualToView(self).centerYEqualToView(self).widthIs(65).heightIs(65);
+        [appIcon mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.center.equalTo(self);
+            make.width.height.mas_equalTo(65);
+        }];
         
         UILabel *lab = [[UILabel alloc] qmui_initWithFont:[NSObject BahnschriftFont:14] textColor:UIColorWhite];
+        lab.numberOfLines = 0;
         lab.textAlignment = NSTextAlignmentCenter;
         lab.text = [NSString stringWithFormat:@"SDK Version %@\nSDK Build %@", FBBluetoothManager.sdkVersion, FBBluetoothManager.sdkBuild];
         [self addSubview:lab];
-        lab.sd_layout.leftEqualToView(self).rightEqualToView(self).topSpaceToView(appIcon, 10).autoHeightRatio(0);
+        [lab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.right.equalTo(self);
+            make.top.equalTo(appIcon.mas_bottom).offset(10);
+        }];
     }
     return self;
 }
@@ -64,7 +75,12 @@
     CGFloat width = offset_y<0 ? self.originalHeaderImageViewFrame.size.width - offset_y :self.originalHeaderImageViewFrame.size.width;
     CGFloat height = self.originalHeaderImageViewFrame.size.height - offset_y;
     
-    self.headerImageView.frame = CGRectMake(x, y, width, height);
+    [self.headerImageView mas_remakeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(x);
+        make.top.mas_equalTo(y);
+        make.width.mas_equalTo(width);
+        make.height.mas_equalTo(height);
+    }];
 }
 
 @end

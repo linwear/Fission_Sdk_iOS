@@ -46,20 +46,21 @@
 
 - (void)layoutSubviews {
     [super layoutSubviews];
-    //frame的赋值
-    CGFloat separaterHeight = 1; //底部分割线高度
-    
-    //图片 customImageView
-    
-    self.customImageView.frame = CGRectMake(self.iconLeftMargin, (self.frame.size.height - separaterHeight - self.iconSize.height) * 0.5 ,self.iconSize.width, self.iconSize.height);
-    
-    //标题
-    CGFloat labelX = CGRectGetMaxX(self.customImageView.frame) + self.iconRightMargin;
-    self.customTitleLabel.frame = CGRectMake(labelX, 0, self.frame.size.width - labelX, self.frame.size.height - separaterHeight);
-    
-    
-    //分割线
-    self.separaterView.frame = CGRectMake(0, self.frame.size.height - separaterHeight, self.frame.size.width, separaterHeight);
+    CGFloat separaterHeight = 1;
+    [self.customImageView mas_remakeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(self.iconLeftMargin);
+        make.centerY.equalTo(self).offset(-separaterHeight * 0.5);
+        make.size.mas_equalTo(self.iconSize);
+    }];
+    [self.customTitleLabel mas_remakeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(self.customImageView.mas_right).offset(self.iconRightMargin);
+        make.top.right.equalTo(self);
+        make.bottom.mas_equalTo(-separaterHeight);
+    }];
+    [self.separaterView mas_remakeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(self);
+        make.height.mas_equalTo(separaterHeight);
+    }];
 }
 
 

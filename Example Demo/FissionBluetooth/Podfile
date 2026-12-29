@@ -1,8 +1,7 @@
-# 我这边用的源是清华的，如源不是清华的注释掉下面这一行
-source 'https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git'
-
 # Uncomment the next line to define a global platform for your project
-platform :ios, '13.0'
+# Workspace 最低 iOS 版本（platform 与 post_install 共用，只改此处）
+ios_deployment_target = '16.0'
+platform :ios, ios_deployment_target
 
 target 'FissionBluetooth' do
   # Comment the next line if you don't want to use dynamic frameworks
@@ -19,11 +18,26 @@ target 'FissionBluetooth' do
     # Pods for testing
   end
 
-  # 💥Fission SDK
-  # pod update Fission_Sdk_iOS --verbose --no-repo-update
-  pod 'Fission_Sdk_iOS', git: 'https://github.com/linwear/Fission_Sdk_iOS.git' #Release
+  # 💥Fission SDK（本地联调走 :path；对照远程 Release 时改回 git 源）
+  # 全量安装
+#  pod 'Fission_Sdk_iOS', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
+  # 仅安装RTK
+#  pod 'Fission_Sdk_iOS/RTK', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
+#  pod 'Fission_Sdk_iOS/Pay', git: 'https://github.com/linwear/Fission_Sdk_iOS.git' #当支持英飞凌钱包Pay时可选安装
+  # 仅安装HS
+#  pod 'Fission_Sdk_iOS/HS', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
   
-  pod 'QMUIKit', :git => 'https://github.com/wsr1949/QMUI_iOS.git'
+  # Demo本地快速安装调试，全量
+#  pod 'Fission_Sdk_iOS', :path => '../../'
+  # Demo本地快速安装调试，仅RTK
+  pod 'Fission_Sdk_iOS/RTK', :path => '../../'
+  pod 'Fission_Sdk_iOS/Pay', :path => '../../'
+  
+  # Firebase：英飞凌钱包Pay依赖，或使用官方推荐方式Swift Package Manager
+  pod 'Firebase/Core'
+  pod 'Firebase/Messaging'
+  
+  pod 'QMUIKit', :git => 'https://github.com/CloudlessMoon/QMUI_iOS.git'
   pod 'AFNetworking'
   pod 'MJExtension'
   pod 'MJRefresh'
@@ -33,7 +47,6 @@ target 'FissionBluetooth' do
   pod 'SDWebImage'
   pod 'Masonry'
   pod 'TZImagePickerController'
-  pod 'SDAutoLayout'
   pod 'CocoaLumberjack'
   pod 'SGQRCode'
   pod 'CWLateralSlide'
@@ -47,4 +60,26 @@ target 'FissionBluetooth' do
   pod 'UICountingLabel'
   pod 'JJException'
 
+end
+
+# 三方 Pod 的 deployment target 可能与当前 Xcode 要求不一致，统一抬到 workspace 最低版本（与 platform :ios 一致）
+post_install do |installer|
+  minimum_ios = ios_deployment_target
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      current = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if current.nil? || Gem::Version.new(current) < Gem::Version.new(minimum_ios)
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = minimum_ios
+      end
+      config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+    end
+  end
+
+  # AFNetworking 引 netinet6/in6.h，Xcode 27 在 framework module 下会报错；sockaddr_in6 已由 netinet/in.h 覆盖
+  af_dir = File.join(installer.sandbox.root, 'AFNetworking/AFNetworking')
+  Dir.glob(File.join(af_dir, '*.m')).each do |path|
+    contents = File.read(path)
+    patched = contents.gsub("#import <netinet6/in6.h>\n", '')
+    File.write(path, patched) if patched != contents
+  end
 end

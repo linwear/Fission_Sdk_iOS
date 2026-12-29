@@ -13,4 +13,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
+@interface FBBaseNavigationHeight : NSObject
+
++ (instancetype)sharedInstance;
+
+@property (nonatomic, assign) CGFloat height;
+
+@end
+
 NS_ASSUME_NONNULL_END

@@ -3,10 +3,10 @@
 <p align="center">
 
 <a href="https://github.com/linwear/Fission_Sdk_iOS.git">
-    <img src="https://img.shields.io/badge/Release-3.3.6 -Green.svg">
+    <img src="https://img.shields.io/badge/Release-4.0.0 -Green.svg">
 </a>
 <a href="https://github.com/linwear/Fission_Sdk_iOS.git">
-    <img src="https://img.shields.io/badge/Support-iOS13.0+ -blue.svg">
+    <img src="https://img.shields.io/badge/Support-iOS16.0+ -blue.svg">
 </a>
 <a href="https://github.com/linwear/Fission_Sdk_iOS.git">
     <img src="https://img.shields.io/badge/Support-CocoaPods -aquamarine.svg">
@@ -42,44 +42,46 @@
 
 ## 📃接入指南｜Access Guide
 
-* **📝[中文文档(Chinese Document)](iOS版FissionSDK用户指南.pdf)**
-* **📝[英文文档(English Document)](FissionSDK_UserGuide_for_iOS.pdf)**
+* **📝[中文文档(Chinese Document)](iOS版FissionSDK用户指南.md)**
+* **📝[英文文档(English Document)](FissionSDK_UserGuide_for_iOS.md)**
 
 ### 兼容性｜Compatibility
 
-1. iOS 13.0 及以上操作系统｜iOS 13.0 and above operating systems
+1. iOS 16.0+
 
-2. 支持 arm64 指令集（不再支持模拟器）｜Support arm64 instruction set (simulators is no longer supported)
+2. ARC
 
 ### 安装｜Installation
 
-* **方式一(推荐): CocoaPods｜Method 1 (Recommend): CocoaPods**
-1. 在 `Podfile` 中添加以下内容｜Add the following content in `Podfile`
+仅支持通过 CocoaPods 安装｜Installation is supported through CocoaPods only
+1. 在 `Podfile` 中添加以下内容，target 内需要开启 `use_frameworks!`｜Add the following content in `Podfile`. `use_frameworks!` is required in the target
+
 ```ruby
+# 全量安装 RTK + HS 模块（包含Core基础）
 pod 'Fission_Sdk_iOS', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
+
+# 分块：自行组合子规格｜Modular — pick subspecs explicitly:
+# 若仅安装 RTK 模块（包含Core基础），可以使用：
+pod 'Fission_Sdk_iOS/RTK', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
+# 若仅安装 HS 模块（包含Core基础），可以使用：
+pod 'Fission_Sdk_iOS/HS', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
+# 若仅安装 Core 基础模块，可以使用：
+pod 'Fission_Sdk_iOS/Core', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
+# 若需要银行卡支付，再加上 Pay 模块（包含Core基础）｜For card payment, also add Pay (includes Core):
+pod 'Fission_Sdk_iOS/Pay', git: 'https://github.com/linwear/Fission_Sdk_iOS.git'
+# Pay 模块需要 Firebase，SDK 不会自动安装，由 App 自行安装和管理版本｜Pay requires Firebase. The SDK does not install it; the app installs it and manages the version:
+pod 'Firebase/Core'
+pod 'Firebase/Messaging'
 ```
 
 2. 运行 `pod install` 或 `pod update`｜Run `pod install` or `pod update`
-
-* **方式二: 手动导入｜Method 2: Manually**
-1. 将 Fission_Sdk_iOS.framework、RTKOTASDK.xcframework、RTKLEFoundation.xcframework、RTKRealChatConnection.xcframework、RTKAudioStreaming.xcframework、SCompressLib.framework、opus.framework 文件 `Add File` 导入工程｜Import Fission_Sdk_iOS.framework、RTKOTASDK.xcframework、RTKLEFoundation.xcframework、RTKRealChatConnection.xcframework、RTKAudioStreaming.xcframework、SCompressLib.framework、opus.framework files `Add File` into the project
-
-2. 集成依赖 FFmpeg｜Integrated dependency FFmpeg (reference https://github.com/arthenica/ffmpeg-kit.git)
-
-3. 在 TARGETS - General 中修改 Fission_Sdk_iOS.framework、RTKOTASDK.framework、 RTKLEFoundation.framework、RTKRealChatConnection.xcframework、RTKAudioStreaming.xcframework、SCompressLib.framework 的嵌入方式为 `Embed&Sign`｜Modify the embedding mode of Fission_Sdk_iOS.framework、RTKOTASDK.framework、 RTKLEFoundation.framework、RTKRealChatConnection.xcframework、RTKAudioStreaming.xcframework、SCompressLib.framework in the TARGETS - General to `Embed&Sign`
-
-4. 在 TARGETS - Build Settings - Other Linker Flags 中添加 `-ObjC`｜Add `-ObjC` in TARGETS - Build Settings - Other Linker Flags
-
-| Add File  | Embed&Sign  |
-| :----:  | :----:  |
-| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/007.png) | ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/008.png) |
 
 ### 设置蓝牙后台模式｜Set Bluetooth Background Modes
 1. 在 project 的 `Background Modes` 中勾选开启 `Uses Bluetooth LE accessories`｜Check and enable `Uses Bluetooth LE accessories` in the `Background Modes` of the project
 
 | Background Modes  |
 | :----:  |
-| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/009.png) |
+| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/007.png) |
 
 ### 设置隐私权限｜Set privacy permissions
 1. 在 `info plist` 文件中增加以下两个隐私权限｜Add the following two privacy permissions in the `info plist` file
@@ -92,7 +94,46 @@ Privacy - Bluetooth Always Usage Description
 
 | Privacy  |
 | :----:  |
-| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/010.png) |
+| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/008.png) |
+
+### 支付模块（可选）｜Payment module (optional)
+仅在使用 `Fission_Sdk_iOS/Pay` 时需要｜Only needed with `Fission_Sdk_iOS/Pay`
+1. 把英飞凌提供的 `config.plist` 加入 App target｜Add `config.plist` from Infineon to the app target
+
+2. 英飞凌要求集成 Firebase：由 App 自行安装 Firebase（SDK 不会自动安装），把 `GoogleService-Info.plist` 加入 App target（`BUNDLE_ID` 与 App 一致），并在 Firebase 控制台上传 APNs 密钥｜Infineon requires Firebase: install Firebase in the app (the SDK does not install it), add `GoogleService-Info.plist` to the app target (its `BUNDLE_ID` must match the app), and upload the APNs key in the Firebase console
+
+3. 在 `Signing & Capabilities` 中开启 `Push Notifications`，以及 `Background Modes` 里的 `Remote notifications`｜In `Signing & Capabilities`, enable `Push Notifications`, and `Remote notifications` under `Background Modes`
+
+4. 在 `AppDelegate` 中初始化 Firebase 并转发推送｜Initialize Firebase and forward notifications in `AppDelegate`
+```objective-c
+#import <FirebaseCore/FirebaseCore.h>
+#import <FirebaseMessaging/FirebaseMessaging.h>
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    [FIRApp configure];
+    [application registerForRemoteNotifications];
+    return YES;
+}
+
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+    [FIRMessaging messaging].APNSToken = deviceToken;
+}
+
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
+    [FBPayCommand fbPayForwardRemoteNotificationToSecora:userInfo completion:^(BOOL handled) {
+        completionHandler(handled ? UIBackgroundFetchResultNewData : UIBackgroundFetchResultNoData);
+    }];
+}
+```
+
+5. 登录成功后和每次 FCM token 更新后，订阅 `fbPayPushTopics` 返回的 topic，退出登录后取消订阅。在 App 启动时注册 `fbPayOnDeviceLogout:`，处理强制退出｜After signing in and whenever the FCM token changes, subscribe to the topics from `fbPayPushTopics`, and unsubscribe after signing out. Register `fbPayOnDeviceLogout:` at launch to handle forced sign-out
+```objective-c
+for (NSString *topic in [FBPayCommand fbPayPushTopics]) {
+    [[FIRMessaging messaging] subscribeToTopic:topic];
+}
+```
+
+6. 登录、刷新、设密、添卡等接口的调用顺序见 `FBPayCommand.h` 的类说明｜See the class description in `FBPayCommand.h` for the calling order of sign-in, refresh, PIN and add-card APIs
 
 ### 使用｜Usage
 1. 由于SDK使用Objective-C与Swift混合开发。如果你的项目没有自动生成桥接头文件（Bridging Header），请手动创建一个。这里不对Bridging Header做过多叙述。｜Because the SDK is developed using a mixture of Objective-C and Swift. If your project does not automatically generate a bridging header file (Bridging Header), please create one manually. There is not much description of Bridging Header here.
@@ -146,7 +187,30 @@ Privacy - Bluetooth Always Usage Description
 
 | Public Header Files  |
 | :----:  |
-| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/011.png) |
+| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/009.png) |
+
+     project    2026-12-28  Version:4.0.0 Build:20261228002
+                            1.最低系统版本要求 iOS 16.0 及以上
+                            2.支持分模块集成:
+                                - 全量安装 RTK + HS 模块（包含Core基础）
+                                    pod 'Fission_Sdk_iOS', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+
+                                - 若仅安装 Core 基础模块，可以使用：
+                                    pod 'Fission_Sdk_iOS/Core', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+
+                                - 若仅安装 RTK 模块（包含Core基础），可以使用：
+                                    pod 'Fission_Sdk_iOS/RTK', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+
+                                - 若仅安装 HS 模块（包含Core基础），可以使用：
+                                    pod 'Fission_Sdk_iOS/HS', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+
+                                - 若仅安装 Pay支付卡片 模块（包含Core基础），可以使用：
+                                    pod 'Fission_Sdk_iOS/Pay', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+                            3.新增 支付卡片 功能模块 详@link FBPayCommand / FBPayCard
+
+     project    2026-04-22  Version:3.3.7 Build:20260422001
+                            1.睡眠状态记录（增加静息心率，仅部分设备支持） 详@link FBSleepStatusRecordModel
+                            2.修复海拔数值解析
 
      project    2026-04-03  Version:3.3.6 Build:20260403001
                             1.兼容 RTK OTA 升级
@@ -158,6 +222,7 @@ Privacy - Bluetooth Always Usage Description
      project    2025-12-10  Version:3.3.4 Build:20251210001
                             1.设置设备震动一次（增加震动等级） @see（FBAtCommand）fbSetDeviceVibrateOnceWithLevel:withBlock:
                             2.鼾宝震动记录（增加佩戴状态，震动等级） @see（FBSnoreRecordModel）
+                            3.过滤鼾宝无效记录
 
      project    2025-10-13  Version:3.3.3 Build:20251013001
                             1.设置设备震动一次 @see（FBAtCommand）fbSetDeviceVibrateOnceWithBlock:
@@ -226,13 +291,13 @@ Privacy - Bluetooth Always Usage Description
                             6.获取鼾宝震动记录 @see（FBBgCommand）fbGetSnoreRecordWithBlock:
      
      project    2025-05-16  Version:3.2.8 Build:20250516001
-                            1.新增获取会议纪要列表 @see（FBBgCommand）fbDeleteListFileInfoWithType:withBlock:
+                            1.新增获取会议纪要列表 @see（FBBgCommand）fbGetListFileInfoWithType:withBlock:
                             2.新增读取文件，支持断点续传 @see（FBBgCommand）fbReadFileDataName:resumeOffset:withBlock:
-                            3.新增修改指定文件名称 @see（FBAtCommand）fbSetFileDataName:replaceName:withBlock:
+                            3.新增修改指定文件名称 @see（FBBgCommand）fbSetFileDataName:replaceName:withBlock:
                             4.FB_OTANOTIFICATION 新增类型:
                                 FB_OTANotification_Download_Meeting
-                                FB_OTANotification_Download_Meeting
                                 FB_OTANotification_Album_Image
+                                FB_OTANotification_Avatar_Image
                             5.EM_FUNC_SWITCH 新增类型:
                                 FS_WEATHER_REQUEST_NOTIFY(53)
                                 FS_EXIT_GAME_NOTIFY(55)
@@ -276,7 +341,7 @@ Privacy - Bluetooth Always Usage Description
                             12.新增"获取离线语音唤醒开关状态以及授权状态"协议（FBAtCommand）fbGetOfflineVoiceAllStatusWithBlock:
                             13.新增"设置离线语音唤醒开关状态"协议（FBAtCommand）fbSetOfflineVoiceData:withBlock:
                             14.新增"设置手电筒开关状态"协议（FBAtCommand）fbSetFlashlightData:withBlock:
-                            15.变更"恢复出厂设置"协议（FBAtCommand）fbUpResetDeviceDataWithShutdown::withBlock:
+                            15.变更"恢复出厂设置"协议（FBAtCommand）fbUpResetDeviceDataWithShutdown:withBlock:
                             16.EM_FUNC_SWITCH 新增类型:
                                 FS_OFFLINEVOICE_AUTH_NOTIFY(48)
                                 FS_OFFLINEVOICE_WARN_NOTIFY(49)

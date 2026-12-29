@@ -45,13 +45,18 @@ static NSString *UITableViewHeaderFooterViewID = @"UITableViewHeaderFooterView";
     
     self.dataSource = NSMutableArray.array;
     
-    UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, SCREEN_HEIGHT-NavigationContentTop - 60 - 48) style:UITableViewStylePlain];
+    UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     tableView.delegate = self;
     tableView.dataSource = self;
     tableView.estimatedRowHeight = UITableViewAutomaticDimension;
     tableView.rowHeight = UITableViewAutomaticDimension;
     [self.view addSubview:tableView];
+    [tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight);
+        make.bottom.mas_equalTo(-60-48);
+    }];
     [tableView registerNib:[UINib nibWithNibName:FBAutomaticOTACellID bundle:nil] forCellReuseIdentifier:FBAutomaticOTACellID];
     [tableView registerClass:UITableViewHeaderFooterView.class forHeaderFooterViewReuseIdentifier:UITableViewHeaderFooterViewID];
     self.tableView = tableView;
@@ -135,7 +140,9 @@ static NSString *UITableViewHeaderFooterViewID = @"UITableViewHeaderFooterView";
         sectionButton.titleLabel.numberOfLines = 0;
         [sectionView addSubview:sectionButton];
         [sectionButton addTarget:self action:@selector(sectionButtonClick) forControlEvents:UIControlEventTouchUpInside];
-        sectionButton.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 12, 0, 12));
+        [sectionButton mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(sectionView).insets(UIEdgeInsetsMake(0, 12, 0, 12));
+        }];
     }
     
     return sectionView;

@@ -27,10 +27,14 @@
     self.navigationBGColor = UIColorClear;
     
     UILabel *lab = [[UILabel alloc] qmui_initWithFont:FONT(13) textColor:UIColorGrayLighten];
+    lab.numberOfLines = 0;
     lab.textAlignment = NSTextAlignmentCenter;
     lab.text = [NSString stringWithFormat:@"Fission Bluetooth\n©️2020 - %ld All Rights Reserved.", NSDate.date.br_year];
     [self.view addSubview:lab];
-    lab.sd_layout.leftEqualToView(self.view).rightEqualToView(self.view).bottomSpaceToView(self.view, 25).autoHeightRatio(0);
+    [lab mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.bottom.mas_equalTo(-25);
+    }];
     
     UITableView *tableView = UITableView.new;
     tableView.delegate = self;
@@ -38,7 +42,10 @@
     tableView.rowHeight = 64;
     [tableView registerClass:UITableViewCell.class forCellReuseIdentifier:@"FBAboutTableViewCell"];
     [self.view addSubview:tableView];
-    tableView.sd_layout.leftEqualToView(self.view).rightEqualToView(self.view).topEqualToView(self.view).bottomSpaceToView(lab, 0);
+    [tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.top.equalTo(self.view);
+        make.bottom.equalTo(lab.mas_top);
+    }];
     self.tableView = tableView;
     
     FBAboutHeadView *headView = [[FBAboutHeadView alloc] initWithFrame:CGRectMake(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT*0.42) withImage:UIImageMake(@"IMG_0737")];

@@ -26,7 +26,7 @@ UITextFieldDelegate>
 
 -(UITextView *)textView{
     if (!_textView) {
-        _textView = [[UITextView alloc] initWithFrame:CGRectMake(0, NavigationContentTop+10, SCREEN_WIDTH, 200)];
+        _textView = UITextView.new;
         _textView.textColor = [UIColor redColor];
         _textView.font = [UIFont systemFontOfSize:14];
         _textView.editable = NO;
@@ -40,7 +40,7 @@ UITextFieldDelegate>
 
 -(UITableView *)tableView{
     if (!_tableView) {
-        _tableView = [[UITableView alloc] initWithFrame:CGRectMake(0, CGRectGetMaxY(_textView.frame)+10, SCREEN_WIDTH,SCREEN_HEIGHT-NavigationContentTop-200) style:UITableViewStylePlain];
+        _tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
         _tableView.delegate = self;
         _tableView.dataSource = self;
         _tableView.tableFooterView = [UIView new];
@@ -56,7 +56,6 @@ UITextFieldDelegate>
 -(UIButton *)sendBtn{
     if (!_sendBtn) {
         _sendBtn = [UIButton buttonWithType:UIButtonTypeCustom];
-        _sendBtn.frame = CGRectMake(100,SCREEN_HEIGHT-120,SCREEN_WIDTH-100 * 2,40);
         [_sendBtn setTitle:LWLocalizbleString(@"Set") forState:UIControlStateNormal];
         _sendBtn.layer.cornerRadius = 5;
         _sendBtn.layer.masksToBounds = YES;
@@ -69,7 +68,6 @@ UITextFieldDelegate>
 -(UIButton *)getBtn{
     if (!_getBtn) {
         _getBtn = [UIButton buttonWithType:UIButtonTypeCustom];
-        _getBtn.frame = CGRectMake(100,SCREEN_HEIGHT-70,SCREEN_WIDTH-100 * 2,40);
         [_getBtn setTitle:LWLocalizbleString(@"Get") forState:UIControlStateNormal];
         _getBtn.layer.cornerRadius = 5;
         _getBtn.layer.masksToBounds = YES;
@@ -84,9 +82,28 @@ UITextFieldDelegate>
     
     [self.view addSubview:self.textView];
     [self.view addSubview:self.tableView];
-    
     [self.view addSubview:self.sendBtn];
     [self.view addSubview:self.getBtn];
+    [self.textView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight+10);
+        make.height.mas_equalTo(200);
+    }];
+    [self.getBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(100);
+        make.right.mas_equalTo(-100);
+        make.bottom.mas_equalTo(-30);
+        make.height.mas_equalTo(40);
+    }];
+    [self.sendBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.height.equalTo(self.getBtn);
+        make.bottom.equalTo(self.getBtn.mas_top).offset(-10);
+    }];
+    [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.equalTo(self.textView.mas_bottom).offset(10);
+        make.bottom.equalTo(self.sendBtn.mas_top).offset(-10);
+    }];
     
     self.longSitModel = [[FBLongSitModel alloc] init];
     
@@ -257,6 +274,10 @@ UITextFieldDelegate>
         self.titelLab = titelLab;
         self.titelLab.text = LWLocalizbleString(@"Switch");
         [self.contentView addSubview:self.titelLab];
+        [titelLab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.top.bottom.equalTo(self.contentView);
+            make.width.mas_equalTo(120);
+        }];
         
         UISwitch *swtch = [[UISwitch alloc] init];
         [swtch setOn:YES];
@@ -264,6 +285,10 @@ UITextFieldDelegate>
         [swtch addTarget:self action:@selector(swtchChange:) forControlEvents:UIControlEventValueChanged];
         self.swtch = swtch;
         [self.contentView addSubview:self.swtch];
+        [swtch mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.centerY.equalTo(self.contentView);
+            make.centerX.equalTo(self.contentView).offset(60);
+        }];
         
     }
     return self;
@@ -273,18 +298,6 @@ UITextFieldDelegate>
     if (self.swtchBlock) {
         self.swtchBlock(sender.isOn);
     }
-}
-
--(void)layoutSubviews{
-    [super layoutSubviews];
-    
-    self.titelLab.frame = CGRectMake(0, 0, 120, self.frame.size.height);
-    
-    CGFloat rightSpace = (self.frame.size.width - 120);
-    
-    self.swtch.frame = CGRectMake(CGRectGetMaxX(self.titelLab.frame) + rightSpace-30,(self.frame.size.height-51)/2.0,60,51);
-    self.swtch.center = CGPointMake(CGRectGetMaxX(self.titelLab.frame) + rightSpace/2.0 , self.frame.size.height/2.0);
-    
 }
 
 @end
@@ -300,6 +313,10 @@ UITextFieldDelegate>
         titelLab.textAlignment = NSTextAlignmentRight;
         self.titelLab = titelLab;
         [self.contentView addSubview:self.titelLab];
+        [titelLab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.top.bottom.equalTo(self.contentView);
+            make.width.mas_equalTo(120);
+        }];
         
         UITextField *textField = [[UITextField alloc] init];
         textField.font = [UIFont systemFontOfSize:16];
@@ -319,18 +336,20 @@ UITextFieldDelegate>
         unitLab.textAlignment = NSTextAlignmentRight;
         self.unitLab = unitLab;
         [self.contentView addSubview:self.unitLab];
+        [textField mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.equalTo(titelLab.mas_right).offset(10);
+            make.right.equalTo(unitLab.mas_left).offset(-10);
+            make.top.mas_equalTo(5);
+            make.bottom.mas_equalTo(-5);
+        }];
+        [unitLab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.top.bottom.equalTo(self.contentView);
+            make.right.mas_equalTo(-10);
+            make.width.mas_equalTo(70);
+        }];
         
     }
     return self;
-    
-}
-
--(void)layoutSubviews{
-    [super layoutSubviews];
-    
-   self.titelLab.frame = CGRectMake(0, 0, 120, self.frame.size.height);
-   self.textField.frame = CGRectMake(CGRectGetMaxX(self.titelLab.frame) + 10, 5, self.frame.size.width - CGRectGetMaxX(self.titelLab.frame)-80, self.frame.size.height-5 * 2);
-   self.unitLab.frame = CGRectMake(self.frame.size.width-80, 0, 70, self.frame.size.height);
     
 }
 
@@ -377,22 +396,30 @@ UITextFieldDelegate>
         self.centerLab = centerLab;
         self.centerLab.text = @":";
         [self.contentView addSubview:self.centerLab];
+        [titelLab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.top.bottom.equalTo(self.contentView);
+            make.width.mas_equalTo(120);
+        }];
+        [centerLab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.centerX.equalTo(self.contentView).offset(60);
+            make.top.bottom.equalTo(self.contentView);
+            make.width.mas_equalTo(20);
+        }];
+        [textField1 mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.equalTo(titelLab.mas_right).offset(5);
+            make.right.equalTo(centerLab.mas_left);
+            make.top.mas_equalTo(10);
+            make.bottom.mas_equalTo(-10);
+        }];
+        [textField2 mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.equalTo(centerLab.mas_right);
+            make.right.mas_equalTo(-10);
+            make.top.bottom.equalTo(textField1);
+            make.width.equalTo(textField1);
+        }];
         
     }
     return self;
-}
-
--(void)layoutSubviews{
-    [super layoutSubviews];
-    
-     self.titelLab.frame = CGRectMake(0, 0, 120, self.frame.size.height);
-    
-     CGFloat unitLabWidth = 20;
-     CGFloat textFieldWidth = (self.frame.size.width - 120-20-20)/2.0;
-     self.textField1.frame = CGRectMake(CGRectGetMaxX(self.titelLab.frame)+5,10,textFieldWidth, self.frame.size.height-5*2);
-     self.centerLab.frame = CGRectMake(CGRectGetMaxX(self.textField1.frame),0, unitLabWidth, self.frame.size.height);
-     self.textField2.frame = CGRectMake(CGRectGetMaxX(self.centerLab.frame), 5, textFieldWidth, self.frame.size.height - 5 * 2);
-    
 }
 
 @end

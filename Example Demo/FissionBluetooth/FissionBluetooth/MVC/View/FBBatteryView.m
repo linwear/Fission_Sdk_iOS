@@ -35,7 +35,7 @@
     }
     
     
-    UIImageView *imageView = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 20, self.height)];
+    UIImageView *imageView = UIImageView.new;
     imageView.contentMode = UIViewContentModeScaleAspectFit;
     imageView.image = imageArray.firstObject;
     imageView.animationImages = imageArray;
@@ -43,13 +43,20 @@
     imageView.animationRepeatCount = 0; // 重复次数 0 表示重复
     imageView.qmui_smoothAnimation = YES; // 高性能
     [self addSubview:imageView];
+    [imageView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.top.bottom.equalTo(self);
+        make.width.mas_equalTo(20);
+    }];
     imageView.hidden = YES;
     self.batteryImage = imageView;
     
     
     QMUILabel *label = [[QMUILabel alloc] qmui_initWithFont:[NSObject BahnschriftFont:14] textColor:UIColorWhite];
-    label.frame = CGRectMake(imageView.width+3, imageView.top, self.width-imageView.width-3, imageView.height);
     [self addSubview:label];
+    [label mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(imageView.mas_right).offset(3);
+        make.top.bottom.right.equalTo(self);
+    }];
     self.batteryLabel = label;
 }
 /*
@@ -65,7 +72,17 @@
     self.battery = battery;
     self.level = level;
     
-    self.batteryLabel.hidden = (battery == -1); // -1 隐藏电量🔋
+    BOOL shouldHide = (battery == -1); // -1 隐藏电量🔋
+    self.hidden = shouldHide;
+    self.batteryLabel.hidden = shouldHide;
+    
+    if (shouldHide) {
+        self.batteryImage.hidden = YES;
+        if (self.batteryImage.isAnimating) {
+            [self.batteryImage stopAnimating];
+        }
+        return;
+    }
     
     if (level==BATT_CHARGING) {
         self.batteryImage.hidden = NO;

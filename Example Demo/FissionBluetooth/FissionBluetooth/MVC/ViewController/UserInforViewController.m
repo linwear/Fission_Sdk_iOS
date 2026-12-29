@@ -35,7 +35,7 @@ UITextFieldDelegate>
 
 -(UITextView *)textView{
     if (!_textView) {
-        _textView = [[UITextView alloc] initWithFrame:CGRectMake(0, NavigationContentTop+10, SCREEN_WIDTH,100)];
+        _textView = UITextView.new;
         _textView.textColor = [UIColor redColor];
         _textView.font = [UIFont systemFontOfSize:14];
         _textView.editable = NO;
@@ -49,7 +49,7 @@ UITextFieldDelegate>
 
 -(UITableView *)tableView{
     if (!_tableView) {
-        _tableView = [[UITableView alloc] initWithFrame:CGRectMake(0, CGRectGetMaxY(_textView.frame)+10, SCREEN_WIDTH,SCREEN_HEIGHT-NavigationContentTop-250) style:UITableViewStylePlain];
+        _tableView = [[UITableView alloc] initWithFrame:CGRectMake(0, CGRectGetMaxY(_textView.frame)+10, SCREEN_WIDTH,SCREEN_HEIGHT-FBNavigationBarHeight-250) style:UITableViewStylePlain];
         _tableView.delegate = self;
         _tableView.dataSource = self;
         _tableView.tableHeaderView = [UIView new];
@@ -65,7 +65,6 @@ UITextFieldDelegate>
 -(UIButton *)sendBtn{
     if (!_sendBtn) {
         _sendBtn = [UIButton buttonWithType:UIButtonTypeCustom];
-        _sendBtn.frame = CGRectMake(100,SCREEN_HEIGHT-120,SCREEN_WIDTH-100 * 2,40);
         [_sendBtn setTitle:LWLocalizbleString(@"Set") forState:UIControlStateNormal];
         _sendBtn.layer.cornerRadius = 5;
         _sendBtn.layer.masksToBounds = YES;
@@ -78,7 +77,6 @@ UITextFieldDelegate>
 -(UIButton *)getBtn{
     if (!_getBtn) {
         _getBtn = [UIButton buttonWithType:UIButtonTypeCustom];
-        _getBtn.frame = CGRectMake(100,SCREEN_HEIGHT-70,SCREEN_WIDTH-100 * 2,40);
         [_getBtn setTitle:LWLocalizbleString(@"Get") forState:UIControlStateNormal];
         _getBtn.layer.cornerRadius = 5;
         _getBtn.layer.masksToBounds = YES;
@@ -120,9 +118,28 @@ UITextFieldDelegate>
     
     [self.view addSubview:self.textView];
     [self.view addSubview:self.tableView];
-    
     [self.view addSubview:self.sendBtn];
-    [self.view addSubview:self.getBtn];    
+    [self.view addSubview:self.getBtn];
+    [self.textView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight+10);
+        make.height.mas_equalTo(100);
+    }];
+    [self.getBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(100);
+        make.right.mas_equalTo(-100);
+        make.bottom.mas_equalTo(-30);
+        make.height.mas_equalTo(40);
+    }];
+    [self.sendBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.height.equalTo(self.getBtn);
+        make.bottom.equalTo(self.getBtn.mas_top).offset(-10);
+    }];
+    [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.equalTo(self.textView.mas_bottom).offset(10);
+        make.bottom.equalTo(self.sendBtn.mas_top).offset(-10);
+    }];
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
@@ -230,6 +247,10 @@ UITextFieldDelegate>
         titelLab.numberOfLines = 2;
         self.titelLab = titelLab;
         [self.contentView addSubview:titelLab];
+        [titelLab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.top.bottom.equalTo(self.contentView);
+            make.width.equalTo(self.contentView).multipliedBy(0.5);
+        }];
         
         UITextField *textField = [[UITextField alloc] init];
         textField.font = [UIFont systemFontOfSize:16];
@@ -241,6 +262,12 @@ UITextFieldDelegate>
        
         self.textField = textField;
         [self.contentView addSubview:self.textField];
+        [textField mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.equalTo(titelLab.mas_right).offset(10);
+            make.right.mas_equalTo(-20);
+            make.top.mas_equalTo(5);
+            make.bottom.mas_equalTo(-5);
+        }];
         
         for (int i = 0; i<2; i++) {
             UIButton *btn = [UIButton buttonWithType:UIButtonTypeCustom];
@@ -256,12 +283,22 @@ UITextFieldDelegate>
                 [btn setTitle:LWLocalizbleString(@"Male") forState:UIControlStateNormal];
                 self.leftBtn = btn;
                 [self.contentView addSubview:self.leftBtn];
+                [self.leftBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+                    make.left.equalTo(titelLab.mas_right).offset(10);
+                    make.centerY.equalTo(self.contentView);
+                    make.height.mas_equalTo(30);
+                }];
                 
             }else{
                 btn.selected = YES;
                 [btn setTitle:LWLocalizbleString(@"Female") forState:UIControlStateNormal];
                 self.rightBtn = btn;
                 [self.contentView addSubview:self.rightBtn];
+                [self.rightBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+                    make.left.equalTo(self.leftBtn.mas_right).offset(5);
+                    make.right.mas_equalTo(-10);
+                    make.centerY.width.height.equalTo(self.leftBtn);
+                }];
             }
         }
     }
@@ -292,20 +329,6 @@ UITextFieldDelegate>
     
 }
 
--(void)layoutSubviews{
-    [super layoutSubviews];
-    
-    self.titelLab.frame = CGRectMake(0,0,SCREEN_WIDTH/2,self.frame.size.height);
-    self.textField.frame = CGRectMake(CGRectGetMaxX(self.titelLab.frame)+10,5,self.frame.size.width-CGRectGetMaxX(self.titelLab.frame)-30,self.frame.size.height - 5 * 2);
-    
-    for (int i = 0; i<2; i++) {
-        UIButton *btn = [self.contentView viewWithTag:10 + i];
-        CGFloat originX = CGRectGetMaxX(self.titelLab.frame)+10;
-        CGFloat btnWidth = (self.frame.size.width - CGRectGetMaxX(self.titelLab.frame)-20)/2.0;
-        btn.frame = CGRectMake(originX + (btnWidth + 5) * i,15,btnWidth,30);
-    }
-    
-}
 - (void)setUserInfoModel:(FBUserInforModel *)userInfoModel{
     _userInfoModel = userInfoModel;
 }

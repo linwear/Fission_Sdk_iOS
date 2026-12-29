@@ -73,7 +73,7 @@
 
 - (void)UI {
     
-    CGFloat ViewWidth = self.frame.size.width;
+    CGFloat ViewWidth = SCREEN_WIDTH;
     CGFloat rectRadius = 40.0; // 方，圆角大小
     
     FBFirmwareVersionObject *object = FBAllConfigObject.firmwareConfig;
@@ -97,7 +97,12 @@
         dialPreviewView.layer.cornerRadius = dialHigh/2;
     }
     [self addSubview:dialPreviewView];
-    dialPreviewView.sd_layout.leftSpaceToView(self, 60).rightSpaceToView(self, 60).topSpaceToView(self, 30).heightIs(dialHigh);
+    [dialPreviewView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(60);
+        make.right.mas_equalTo(-60);
+        make.top.mas_equalTo(30);
+        make.height.mas_equalTo(dialHigh);
+    }];
     self.dialPreviewView = dialPreviewView;
     
     
@@ -105,10 +110,12 @@
     UIView *dialBackgroundView = UIView.new;
     dialBackgroundView.backgroundColor = UIColorClear;
     [dialPreviewView addSubview:dialBackgroundView];
-    dialBackgroundView.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+    [dialBackgroundView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(dialPreviewView);
+    }];
     self.dialBackgroundView = dialBackgroundView;
     [self createDialBackgroundView:dialBackgroundView]; // 创建背景、刻度
-    [dialBackgroundView updateLayout];
+    [self layoutIfNeeded];
     if (isCircle) {
         dialBackgroundView.layer.cornerRadius = dialBackgroundView.height/2;
     }
@@ -123,9 +130,13 @@
     backgroundView.userInteractionEnabled = NO;
     backgroundView.backgroundColor = UIColorClear;
     [self addSubview:backgroundView];
-    backgroundView.sd_layout.leftSpaceToView(self, 40).rightSpaceToView(self, 40).topSpaceToView(self, 10).heightIs(dialHigh+40);
-    
-    [backgroundView updateLayout];
+    [backgroundView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(40);
+        make.right.mas_equalTo(-40);
+        make.top.mas_equalTo(10);
+        make.height.mas_equalTo(dialHigh+40);
+    }];
+    [self layoutIfNeeded];
     backgroundView.layer.borderWidth = 10;
     backgroundView.layer.borderColor = UIColorWhite.CGColor;
     if (isCircle) {
@@ -139,8 +150,10 @@
     contourBackgroundView.userInteractionEnabled = NO;
     contourBackgroundView.backgroundColor = UIColorClear;
     [backgroundView addSubview:contourBackgroundView];
-    contourBackgroundView.sd_layout.spaceToSuperView(UIEdgeInsetsMake(10, 10, 10, 10));
-    [contourBackgroundView updateLayout];
+    [contourBackgroundView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(backgroundView).insets(UIEdgeInsetsMake(10, 10, 10, 10));
+    }];
+    [self layoutIfNeeded];
     contourBackgroundView.layer.masksToBounds = YES;
     contourBackgroundView.layer.borderWidth = 10;
     contourBackgroundView.layer.borderColor = COLOR_HEX(0xDEDEDE, 1).CGColor;
@@ -155,32 +168,41 @@
     UILabel *controlsNumber = [[UILabel alloc] qmui_initWithFont:FONT(14) textColor:UIColorBlack];
     controlsNumber.textAlignment = NSTextAlignmentCenter;
     [self addSubview:controlsNumber];
-    controlsNumber.sd_layout.topSpaceToView(backgroundView, 10).heightIs(19).centerXEqualToView(backgroundView);
-    [controlsNumber setSingleLineAutoResizeWithMaxWidth:SCREEN_WIDTH];
+    [controlsNumber mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(backgroundView.mas_bottom).offset(10);
+        make.height.mas_equalTo(19);
+        make.centerX.equalTo(backgroundView);
+    }];
     self.controlsNumber = controlsNumber;
     
     UILabel *number = [[UILabel alloc] qmui_initWithFont:FONT(12) textColor:UIColor.redColor];
     number.alpha = 0.0;
     [self addSubview:number];
-    number.sd_layout.leftSpaceToView(controlsNumber, 2).centerYEqualToView(controlsNumber).offset(-8).widthIs(20).heightIs(16);
+    [number mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(controlsNumber.mas_right).offset(2);
+        make.centerY.equalTo(controlsNumber).offset(-8);
+        make.width.mas_equalTo(20);
+        make.height.mas_equalTo(16);
+    }];
     self.number = number;
     
     UILabel *label = [[UILabel alloc] qmui_initWithFont:FONT(14) textColor:UIColorGray];
     label.textAlignment = NSTextAlignmentCenter;
     label.text = LWLocalizbleString(@"Long press the module to move");
     [self addSubview:label];
-    label.sd_layout.leftSpaceToView(self, 10).rightSpaceToView(self, 10).topSpaceToView(controlsNumber, 10).autoHeightRatio(0);
-    [label updateLayout];
-    
-    
-#pragma mark - 7⃣️更新高度
-    self.height = CGRectGetMaxY(label.frame)+20;
+    label.numberOfLines = 0;
+    [label mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(10);
+        make.right.mas_equalTo(-10);
+        make.top.equalTo(controlsNumber.mas_bottom).offset(10);
+        make.bottom.mas_equalTo(-20);
+    }];
     
     
 #pragma mark - 8⃣️初始化小组件位置信息
     self.modulePoint = NSMutableArray.array;
     
-    [self.dialPreviewView updateLayout];
+    [self layoutIfNeeded];
     
     CGFloat sw = self.BLE.width;
     
@@ -242,7 +264,9 @@
     dialImage.backgroundColor = UIColorClear;
     dialImage.contentMode = UIViewContentModeScaleAspectFill;
     [dialBackgroundView addSubview:dialImage];
-    dialImage.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+    [dialImage mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(dialBackgroundView);
+    }];
     self.dialImage = dialImage;
     
     UIImageView *scaleImage = UIImageView.new;
@@ -250,7 +274,9 @@
     scaleImage.backgroundColor = UIColorClear;
     scaleImage.contentMode = UIViewContentModeScaleToFill;
     [dialBackgroundView addSubview:scaleImage];
-    scaleImage.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+    [scaleImage mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(dialBackgroundView);
+    }];
     self.scaleImage = scaleImage;
 }
 
@@ -268,7 +294,9 @@
     pointerImage.backgroundColor = UIColorClear;
     pointerImage.contentMode = UIViewContentModeScaleToFill;
     [dialPreviewView addSubview:pointerImage];
-    pointerImage.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+    [pointerImage mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(dialPreviewView);
+    }];
     self.pointerImage = pointerImage;
     
     // 电池电量
@@ -324,7 +352,10 @@
     }
     
     [dialModuleView addSubview:dragView];
-    dragView.sd_layout.centerXEqualToView(dialModuleView).centerYEqualToView(dialModuleView);
+    [dragView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.center.equalTo(dialModuleView);
+        make.size.mas_equalTo(size);
+    }];
     return dragView;
 }
 
@@ -500,7 +531,13 @@
                 }
                 if (allowSettings) {
                     pointModel.itemEvent = itemEvent;
-                    dragView.origin_sd = CGPointMake(pointModel.point.x, pointModel.point.y);
+                    [dragView.superview layoutIfNeeded];
+                    CGFloat offsetX = pointModel.point.x + dragView.width / 2.0 - CGRectGetMidX(dragView.superview.bounds);
+                    CGFloat offsetY = pointModel.point.y + dragView.height / 2.0 - CGRectGetMidY(dragView.superview.bounds);
+                    [dragView mas_updateConstraints:^(MASConstraintMaker *make) {
+                        make.centerX.equalTo(dragView.superview).offset(offsetX);
+                        make.centerY.equalTo(dragView.superview).offset(offsetY);
+                    }];
                     break;
                 }
             }
@@ -626,8 +663,9 @@
     
     self.controlsNumber.text = [NSString stringWithFormat:@"%@: 16/%d", LWLocalizbleString(@"Space Occupied"), all];
     self.number.alpha = 1.0; // 显示
-    [self.controlsNumber updateLayout];
-    self.number.centerY = self.controlsNumber.centerY - 8; // 重置Y
+    [self.number mas_updateConstraints:^(MASConstraintMaker *make) {
+        make.centerY.equalTo(self.controlsNumber).offset(-8);
+    }];
     
     // 计时器
     WeakSelf(self);
@@ -636,7 +674,10 @@
             if (timeIndex >= 3) {
                 [dispatch_source_timer.sharedInstance PauseTiming]; // 停止计时
                 [UIView animateWithDuration:0.3 animations:^{ // 上升Y 动画
-                    weakSelf.number.centerY = weakSelf.controlsNumber.centerY - 18;
+                    [weakSelf.number mas_updateConstraints:^(MASConstraintMaker *make) {
+                        make.centerY.equalTo(weakSelf.controlsNumber).offset(-18);
+                    }];
+                    [weakSelf layoutIfNeeded];
                     weakSelf.number.alpha = 0.3;
                 } completion:^(BOOL finished) {
                     weakSelf.number.alpha = 0.0; // 隐藏

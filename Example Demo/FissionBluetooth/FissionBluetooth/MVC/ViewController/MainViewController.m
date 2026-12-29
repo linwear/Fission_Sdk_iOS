@@ -36,6 +36,8 @@
 #import "FBSystemFunctionSwitchVC.h"
 
 #import "FBBatteryView.h"
+#import "FBDeviceNFCViewController.h"
+#import "FBDevicePayViewController.h"
 
 @interface MainViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate>
 
@@ -138,9 +140,6 @@
     UIBarButtonItem *leftItem = [[UIBarButtonItem alloc] initWithImage:UIImageMake(@"personal_myservice_icons") style:UIBarButtonItemStylePlain target:self action:@selector(scaleYAnimationFromLeft)];
     [self.navigationItem setLeftBarButtonItem:leftItem animated:YES];
     
-    UIBarButtonItem *rigtItem = [[UIBarButtonItem alloc] initWithCustomView:self.batteryView];
-    [self.navigationItem setRightBarButtonItem:rigtItem animated:YES];
-    
     CGFloat leftSpace = 5;
     
     UILabel *receLab = [[UILabel alloc] qmui_initWithFont:FONT(14) textColor:UIColorBlue];
@@ -150,7 +149,7 @@
     [receLab mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(leftSpace);
         make.right.mas_equalTo(-leftSpace);
-        make.top.mas_equalTo(NavigationContentTop);
+        make.top.mas_equalTo(FBNavigationBarHeight);
         make.height.mas_equalTo(50);
     }];
     self.receLab = receLab;
@@ -417,7 +416,7 @@
 //                                 LWLocalizbleString(@"Text To Speech"),
 //                                 LWLocalizbleString(@"Start Recording"),
 //                                 LWLocalizbleString(@"Stop Recording"),
-//                                 LWLocalizbleString(@"Baidu Navigation"),
+                                 LWLocalizbleString(@"Baidu Navigation"),
                              ]
     };
     
@@ -433,6 +432,14 @@
                              ]
     };
     
+    NSDictionary *dict7  = @{@"command":LWLocalizbleString(@"Device Capabilities"),
+                             @"status":@(0),
+                             @"funcArr":@[
+                                 LWLocalizbleString(@"NFC"),
+                                 LWLocalizbleString(@"Pay"),
+                             ]
+    };
+    
     self.funDatas = NSMutableArray.array;
     [self.funDatas addObject:dict1];
     [self.funDatas addObject:dict2];
@@ -440,6 +447,7 @@
     [self.funDatas addObject:dict4];
     [self.funDatas addObject:dict5];
     [self.funDatas addObject:dict6];
+    [self.funDatas addObject:dict7];
 }
 
 #pragma mark - UITableViewDelegate, UITableViewDataSource
@@ -463,12 +471,17 @@
     UIView *view = [[UIView alloc] initWithFrame:CGRectMake(0, 0, SCREEN_WIDTH, 60)];
     view.backgroundColor = UIColorWhite;
     
-    UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(10, 0,SCREEN_WIDTH-20, 60)];
+    UILabel *label = UILabel.new;
     label.font = [NSObject BahnschriftFont:17];
     label.textColor = UIColorRed;
     [view addSubview:label];
+    [label mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(10);
+        make.top.bottom.equalTo(view);
+        make.right.mas_equalTo(-110);
+    }];
     
-    UIButton *clickBtn = [[UIButton alloc] initWithFrame:CGRectMake(SCREEN_WIDTH-100,10,80, 40)];
+    UIButton *clickBtn = [UIButton buttonWithType:UIButtonTypeCustom];
     [clickBtn setTitle:LWLocalizbleString(@"Expand") forState:UIControlStateNormal];
     [clickBtn setTitle:LWLocalizbleString(@"Away") forState:UIControlStateSelected];
     [clickBtn setTitleColor:UIColorBlack forState:UIControlStateNormal];
@@ -480,14 +493,28 @@
     clickBtn.layer.cornerRadius = 10;
     clickBtn.tag = 100 + section;
     [view addSubview:clickBtn];
+    [clickBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.right.mas_equalTo(-20);
+        make.centerY.equalTo(view);
+        make.width.mas_equalTo(80);
+        make.height.mas_equalTo(40);
+    }];
     
-    UIView *topLine = [[UIView alloc] initWithFrame:CGRectMake(0,60-0.5, SCREEN_WIDTH, 0.5)];
+    UIView *topLine = UIView.new;
     topLine.backgroundColor = [UIColor blackColor];
     [view addSubview:topLine];
+    [topLine mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(view);
+        make.height.mas_equalTo(0.5);
+    }];
     
-    UIView *downLine = [[UIView alloc] initWithFrame:CGRectMake(0, 0.5, SCREEN_WIDTH, 0.5)];
+    UIView *downLine = UIView.new;
     downLine.backgroundColor = [UIColor blackColor];
     [view addSubview:downLine];
+    [downLine mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.top.equalTo(view);
+        make.height.mas_equalTo(0.5);
+    }];
     
     NSDictionary *dict = self.funDatas[section];
     clickBtn.selected = [dict[@"status"] boolValue];
@@ -2195,6 +2222,24 @@
             [self.navigationController pushViewController:vc animated:YES];
         }
     }
+    
+#pragma mark - 设备能力
+    else if (section == 6) {
+        if ([rowStr containsString:LWLocalizbleString(@"NFC")]) {
+            if (FBAllConfigObject.firmwareConfig.supportNFC) {
+                FBDeviceNFCViewController *vc = FBDeviceNFCViewController.new;
+                vc.title = rowStr;
+                [self.navigationController pushViewController:vc animated:YES];
+            }
+        }
+        else if ([rowStr containsString:LWLocalizbleString(@"Pay")]) {
+            if (FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment) {
+                FBDevicePayViewController *vc = FBDevicePayViewController.new;
+                vc.title = rowStr;
+                [self.navigationController pushViewController:vc animated:YES];
+            }
+        }
+    }
 }
 
 /// 初始化录音
@@ -2227,6 +2272,9 @@
     if (index >= array.count) return;
     GCD_AFTER(3.0, (^{
         [FBBaiduCloudKit requestSyncJsBaiduNaviInfo:array[index] callback:^(NSError * _Nullable error) {
+            if (error) {
+                [NSObject showHUDText:[NSString stringWithFormat:@"%@", error]];
+            }
             [self syncJsBaiduNaviInfo:array index:index+1];
         }];
     }));
@@ -2237,7 +2285,10 @@
     if (!_mainTitleView) {
         _mainTitleView = [QMUIButton buttonWithType:UIButtonTypeCustom];
         _mainTitleView.titleLabel.font = [NSObject BahnschriftFont:18];
-        _mainTitleView.frame = CGRectMake(0, 0, SCREEN_WIDTH-120, 44);
+        [_mainTitleView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.width.mas_equalTo(SCREEN_WIDTH-120);
+            make.height.mas_equalTo(44);
+        }];
         [_mainTitleView setTitleColor:self.navigationController.navigationBar.tintColor forState:UIControlStateNormal];
         [_mainTitleView setImage:IMAGE_NAME(@"ic_device_disconnect") forState:UIControlStateNormal];
         [_mainTitleView setImage:IMAGE_NAME(@"ic_device_connect") forState:UIControlStateSelected];
@@ -2253,10 +2304,32 @@
     }
 }
 
+#pragma mark - 首页电量（仅设备已连接时显示）
+- (BOOL)shouldShowHomeBattery {
+    FBFirmwareVersionObject *object = FBAllConfigObject.firmwareConfig;
+    return !StringIsEmpty(object.deviceName) && FBBluetoothManager.sharedInstance.IsTheDeviceReady;
+}
+
+- (void)updateHomeBatteryDisplay {
+    if ([self shouldShowHomeBattery]) {
+        if (self.navigationItem.rightBarButtonItem == nil) {
+            UIBarButtonItem *rightItem = [[UIBarButtonItem alloc] initWithCustomView:self.batteryView];
+            [self.navigationItem setRightBarButtonItem:rightItem animated:NO];
+        }
+    } else {
+        [self.batteryView reloadBattery:-1 state:BATT_NORMAL];
+        self.navigationItem.rightBarButtonItem = nil;
+    }
+}
+
 #pragma mark - batteryView
 - (FBBatteryView *)batteryView {
     if (!_batteryView) {
-        _batteryView = [[FBBatteryView alloc] initWithFrame:CGRectMake(0, 0, 60, 44)];
+        _batteryView = [[FBBatteryView alloc] initWithFrame:CGRectZero];
+        [_batteryView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.width.mas_equalTo(60);
+            make.height.mas_equalTo(44);
+        }];
     }
     return _batteryView;
 }
@@ -2285,11 +2358,15 @@
         self.receTextView.text = [NSString stringWithFormat:@"%@", model.mj_keyValues];
         
         if (functionMode == FS_STATEOFCHARGE_WARN) { // Refresh battery
-            [self.batteryView reloadBattery:self.batteryView.battery state:(FB_BATTERYLEVEL)functionChangeValue];
+            if ([self shouldShowHomeBattery]) {
+                [self.batteryView reloadBattery:self.batteryView.battery state:(FB_BATTERYLEVEL)functionChangeValue];
+            }
         }
         
         else if (model.functionMode == FS_PERCENTAGE_BATTERY) { // Refresh battery
-            [self.batteryView reloadBattery:functionChangeValue state:self.batteryView.level];
+            if ([self shouldShowHomeBattery]) {
+                [self.batteryView reloadBattery:functionChangeValue state:self.batteryView.level];
+            }
         }
         
         else if (model.functionMode == FS_TAKEPHOTOS_WARN) { // Camera mode
@@ -2350,10 +2427,15 @@
         
         WeakSelf(self);
         if (state == CONNECTBINGSTATE_COMPLETE) {
-            [FBAtCommand.sharedInstance fbReqBatteryStatusDataWithBlock:^(FBBatteryInfoModel * _Nullable responseObject, NSError * _Nullable error) { // Refresh battery
-                
-                [weakSelf.batteryView reloadBattery:responseObject.batteryLevel state:responseObject.batteryState];
-            }];
+            [weakSelf updateHomeBatteryDisplay];
+            if ([weakSelf shouldShowHomeBattery]) {
+                [FBAtCommand.sharedInstance fbReqBatteryStatusDataWithBlock:^(FBBatteryInfoModel * _Nullable responseObject, NSError * _Nullable error) { // Refresh battery
+                    if (![weakSelf shouldShowHomeBattery]) {
+                        return;
+                    }
+                    [weakSelf.batteryView reloadBattery:responseObject.batteryLevel state:responseObject.batteryState];
+                }];
+            }
         }
     }
 }
@@ -2366,7 +2448,6 @@
     if (StringIsEmpty(object.deviceName)) {
         self.mainTitleView.selected = NO;
         [self.mainTitleView setTitle:LWLocalizbleString(@"No Connection") forState:UIControlStateNormal];
-        [self.batteryView reloadBattery:-1 state:BATT_NORMAL]; // -1 隐藏电量🔋
         
         self.versionLab.text = @"";
     }
@@ -2378,7 +2459,6 @@
         } else {
             self.mainTitleView.selected = NO;
             [self.mainTitleView setTitle:object.deviceName forState:UIControlStateNormal];
-            [self.batteryView reloadBattery:-1 state:BATT_NORMAL]; // -1 隐藏电量🔋
         }
         
         self.versionLab.text = [NSString stringWithFormat:@"%@:%@ %@:%@\n%@ %@",
@@ -2388,6 +2468,7 @@
     }
     
     self.navigationItem.titleView = self.mainTitleView;
+    [self updateHomeBatteryDisplay];
 }
 
 #pragma mark - 海思GNSS

@@ -1,0 +1,17 @@
+SPDX-FileCopyrightText: 2025 Infineon Technologies AG
+
+SPDX-License-Identifier: MIT
+
+Description: License information for all JSON script files in this directory.
+
+All JSON files in this directory (PPSE-*.json, PPSE_visa_*.json, CPLC-getdata.json, 
+and InstallAndDeleteScripts/*.json) are licensed under the MIT License.
+
+These files contain APDU (Application Protocol Data Unit) command scripts used for:
+- PPSE (Proximity Payment System Environment) selection and card initialization
+- CPLC (Card Production Life Cycle) data retrieval
+- SCP11c MCM (Mobile Card Management) applet installation and deletion
+
+Usage: These JSON files are parsed by JsonScriptLoader and ScriptRunner classes
+to execute sequences of APDU commands for secure element communication.
+

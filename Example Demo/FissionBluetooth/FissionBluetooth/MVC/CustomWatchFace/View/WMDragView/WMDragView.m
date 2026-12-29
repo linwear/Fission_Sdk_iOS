@@ -47,13 +47,15 @@ typedef enum {
         //没有设置freeRect--活动范围，则设置默认的活动范围为父视图的frame
         self.freeRect = (CGRect){CGPointZero,self.superview.bounds.size};
     }
-    _textImageView.frame = (CGRect){CGPointZero,self.bounds.size};
 }
 -(void)setUp{
     
-    FBTextImageView *textImageView = [[FBTextImageView alloc] initWithFrame:self.bounds];
+    FBTextImageView *textImageView = [[FBTextImageView alloc] initWithFrame:CGRectZero];
     textImageView.clipsToBounds = YES;
     [self addSubview:textImageView];
+    [textImageView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(self);
+    }];
     self.textImageView = textImageView;
     
     self.dragEnable = YES;//默认可以拖曳
@@ -133,10 +135,8 @@ typedef enum {
                     break;
             }
             
-            //计算移动后的view中心点
             CGPoint newCenter = CGPointMake(self.center.x + dx, self.center.y + dy);
-            //移动view
-            self.center = newCenter;
+            [self moveCenterToPoint:newCenter];
             //  注意完成上述移动后，将translation重置为0十分重要。否则translation每次都会叠加
             [pan setTranslation:CGPointZero inView:self];
             break;
@@ -158,6 +158,16 @@ typedef enum {
         self.clickDragViewBlock(self);
     }
 }
+- (void)moveCenterToPoint:(CGPoint)center {
+    if (!self.superview) return;
+    CGFloat offsetX = center.x - CGRectGetMidX(self.superview.bounds);
+    CGFloat offsetY = center.y - CGRectGetMidY(self.superview.bounds);
+    [self mas_updateConstraints:^(MASConstraintMaker *make) {
+        make.centerX.equalTo(self.superview).offset(offsetX);
+        make.centerY.equalTo(self.superview).offset(offsetY);
+    }];
+}
+
 #pragma mark - 吴2023.05.31暴改
 //黏贴边界效果
 - (void)keepBounds{
@@ -200,12 +210,10 @@ typedef enum {
 
         rect = [self rectifyRect:RectifyPoint point:point];
         
-        CGContextRef context = UIGraphicsGetCurrentContext();
-        [UIView beginAnimations:@"rectifyRectMove" context:context];
-        [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
-        [UIView setAnimationDuration:0.5];
-        self.frame = rect;
-        [UIView commitAnimations];
+        [UIView animateWithDuration:0.5 delay:0 options:UIViewAnimationOptionCurveEaseInOut animations:^{
+            [self moveCenterToPoint:CGPointMake(CGRectGetMidX(rect), CGRectGetMidY(rect))];
+            [self.superview layoutIfNeeded];
+        } completion:nil];
     }
 }
 

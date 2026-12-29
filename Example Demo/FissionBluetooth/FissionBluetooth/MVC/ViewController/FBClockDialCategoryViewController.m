@@ -53,7 +53,7 @@
     
     self.arrayData = NSMutableArray.array;
     
-    JXCategoryTitleView *categoryView = [[JXCategoryTitleView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, 50)];
+    JXCategoryTitleView *categoryView = [JXCategoryTitleView new];
     categoryView.backgroundColor = COLOR_HEX(0xE6E6FA, 1);
     categoryView.titleColor = UIColorBlack;
     categoryView.titleSelectedColor = UIColorBlue;
@@ -63,6 +63,11 @@
     categoryView.cellSpacing = 10;
     categoryView.averageCellSpacingEnabled = NO;
     [self.view addSubview:categoryView];
+    [categoryView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.mas_equalTo(FBNavigationBarHeight);
+        make.left.right.mas_equalTo(0);
+        make.height.mas_equalTo(50);
+    }];
     self.categoryView = categoryView;
 
     JXCategoryIndicatorLineView *lineView = JXCategoryIndicatorLineView.new;
@@ -75,8 +80,11 @@
     self.categoryView.indicators = @[lineView];
 
     JXCategoryListContainerView *listContainerView = [[JXCategoryListContainerView alloc] initWithType:JXCategoryListContainerType_ScrollView delegate:self];
-    listContainerView.frame = CGRectMake(0, NavigationContentTop + 50, SCREEN_WIDTH, SCREEN_HEIGHT - NavigationContentTop - 50);
     [self.view addSubview:listContainerView];
+    [listContainerView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.mas_equalTo(categoryView.mas_bottom);
+        make.left.right.bottom.mas_equalTo(0);
+    }];
     self.listContainerView = listContainerView;
     
     //关联到categoryView

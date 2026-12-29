@@ -56,11 +56,15 @@ static NSString *FBTestUISportsRecordCellID = @"FBTestUISportsRecordCell";
     layout.sectionInset = UIEdgeInsetsMake(10, 10, 10, 10);
     layout.delegate = self;
     
-    UICollectionView *collectionView = [[UICollectionView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, SCREEN_HEIGHT-NavigationContentTop) collectionViewLayout:layout];
+    UICollectionView *collectionView = [[UICollectionView alloc] initWithFrame:CGRectZero collectionViewLayout:layout];
     collectionView.backgroundColor = UIColorClear;
     collectionView.delegate = self;
     collectionView.dataSource = self;
     [self.view addSubview:collectionView];
+    [collectionView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight);
+    }];
     [collectionView registerNib:[UINib nibWithNibName:FBTestUITodayDataCellID bundle:nil] forCellWithReuseIdentifier:FBTestUITodayDataCellID];
     [collectionView registerNib:[UINib nibWithNibName:FBTestUISportsRecordCellID bundle:nil] forCellWithReuseIdentifier:FBTestUISportsRecordCellID];
     [collectionView registerNib:[UINib nibWithNibName:FBTestUIItemCellID bundle:nil] forCellWithReuseIdentifier:FBTestUIItemCellID];

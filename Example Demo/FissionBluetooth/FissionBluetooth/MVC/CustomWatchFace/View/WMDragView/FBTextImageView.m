@@ -14,11 +14,15 @@
         self.imageView = UIImageView.new;
         self.imageView.contentMode = UIViewContentModeScaleAspectFit;
         [self addSubview:self.imageView];
-        self.imageView.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+        [self.imageView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(self);
+        }];
         
         self.titleLable = UILabel.new;
         [self addSubview:self.titleLable];
-        self.titleLable.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+        [self.titleLable mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(self);
+        }];
     }
     return self;
 }
@@ -26,31 +30,55 @@
 - (void)setImagePosition:(FBTextImagePosition)imagePosition {
     _imagePosition = imagePosition;
     
-    [self updateLayout];
-    
     self.titleLable.hidden = NO;
     self.titleLable.textAlignment = NSTextAlignmentCenter;
     
     if (imagePosition == FBTextImageFill) {
         self.titleLable.hidden = YES;
-        self.imageView.sd_resetLayout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+        [self.imageView mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(self);
+        }];
     }
     else if (imagePosition == FBTextImagePositionTop) {
-        self.imageView.sd_resetLayout.spaceToSuperView(UIEdgeInsetsMake(0, 0, self.frame.size.height/2.0, 0));
-        self.titleLable.sd_resetLayout.spaceToSuperView(UIEdgeInsetsMake(self.frame.size.height/2.0, 0, 0, 0));
+        [self.imageView mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.left.right.top.equalTo(self);
+            make.height.equalTo(self).multipliedBy(0.5);
+        }];
+        [self.titleLable mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.left.right.bottom.equalTo(self);
+            make.top.equalTo(self.imageView.mas_bottom);
+        }];
     }
     else if (imagePosition == FBTextImagePositionBottom) {
-        self.imageView.sd_resetLayout.spaceToSuperView(UIEdgeInsetsMake(self.frame.size.height/2.0, 0, 0, 0));
-        self.titleLable.sd_resetLayout.spaceToSuperView(UIEdgeInsetsMake(0, 0, self.frame.size.height/2.0, 0));
+        [self.titleLable mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.left.right.top.equalTo(self);
+            make.height.equalTo(self).multipliedBy(0.5);
+        }];
+        [self.imageView mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.left.right.bottom.equalTo(self);
+            make.top.equalTo(self.titleLable.mas_bottom);
+        }];
     }
     else if (imagePosition == FBTextImagePositionLeft) {
-        self.imageView.sd_resetLayout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, self.frame.size.width*0.65));
-        self.titleLable.sd_resetLayout.spaceToSuperView(UIEdgeInsetsMake(0, self.frame.size.width*0.35, 0, 0));
+        [self.imageView mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.left.top.bottom.equalTo(self);
+            make.width.equalTo(self).multipliedBy(0.35);
+        }];
+        [self.titleLable mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.right.top.bottom.equalTo(self);
+            make.left.equalTo(self.imageView.mas_right);
+        }];
         self.titleLable.textAlignment = NSTextAlignmentLeft;
     }
     else if (imagePosition == FBTextImagePositionRight) {
-        self.imageView.sd_resetLayout.spaceToSuperView(UIEdgeInsetsMake(0, self.frame.size.width*0.65, 0, 0));
-        self.titleLable.sd_resetLayout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, self.frame.size.width*0.35));
+        [self.imageView mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.right.top.bottom.equalTo(self);
+            make.width.equalTo(self).multipliedBy(0.35);
+        }];
+        [self.titleLable mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.left.top.bottom.equalTo(self);
+            make.right.equalTo(self.imageView.mas_left);
+        }];
         self.titleLable.textAlignment = NSTextAlignmentRight;
     }
 }

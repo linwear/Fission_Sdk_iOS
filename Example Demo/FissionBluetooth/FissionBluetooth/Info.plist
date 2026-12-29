@@ -71,6 +71,7 @@
 		<string>audio</string>
 		<string>bluetooth-central</string>
 		<string>location</string>
+		<string>remote-notification</string>
 	</array>
 	<key>UIFileSharingEnabled</key>
 	<true/>
@@ -93,5 +94,16 @@
 	<string>Light</string>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.fission.secora.cognito</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fissionsecora</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

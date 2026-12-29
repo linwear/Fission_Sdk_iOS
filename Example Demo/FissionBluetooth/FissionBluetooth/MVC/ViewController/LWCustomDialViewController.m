@@ -43,7 +43,7 @@ const CGFloat CustomDiaButtonMargin = 24.0;
 
 - (LWCustomDialTableView *)tableView {
     if (!_tableView) {
-        _tableView = [[LWCustomDialTableView alloc] initWithFrame:CGRectMake(0, NavigationContentTop+CustomDiaHeaderViewHeight, SCREEN_WIDTH, SCREEN_HEIGHT-NavigationContentTop-48-k_SafeAreaBottomMargin-CustomDiaButtonMargin-CustomDiaButtonMargin-CustomDiaHeaderViewHeight) style:UITableViewStylePlain];
+        _tableView = [[LWCustomDialTableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     }
     return _tableView;
 }
@@ -55,10 +55,20 @@ const CGFloat CustomDiaButtonMargin = 24.0;
     
     self.navigationItem.title = LWLocalizbleString(@"Custom Dial");
         
-    self.headerView = [[LWCustomDialHeaderView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, CustomDiaHeaderViewHeight)];
+    self.headerView = [[LWCustomDialHeaderView alloc] initWithFrame:CGRectZero];
     [self.view addSubview:self.headerView];
+    [self.headerView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight);
+        make.height.mas_equalTo(CustomDiaHeaderViewHeight);
+    }];
     
     [self.view addSubview:self.tableView];
+    [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.equalTo(self.headerView.mas_bottom);
+        make.bottom.mas_equalTo(-(48 + k_SafeAreaBottomMargin + CustomDiaButtonMargin + CustomDiaButtonMargin));
+    }];
     
     // 设置表盘按钮
     UIButton *setPlateBtn = [UIButton buttonWithType:UIButtonTypeCustom];

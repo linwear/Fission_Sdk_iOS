@@ -1,0 +1,867 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.108 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-ios16 -enable-objc-interop -enable-library-evolution -swift-version 5 -Onone -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name SecoraWearableSDK
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.2
+import CommonCrypto
+import CryptoKit
+import Darwin
+import Foundation
+import Security
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@preconcurrency import iWearable
+import os.log
+import os
+public struct Apdu {
+}
+public struct ApduResponse : Swift.Sendable {
+  public let data: Foundation.Data
+  public let statusWord: Swift.UInt16
+  public init(sw: Swift.UInt16)
+  public init(data: Foundation.Data, sw: Swift.UInt16) throws
+  public func getData() -> Foundation.Data
+  public func getStatusWord() -> Swift.UInt16
+  public struct Decoder {
+    public static func decode(_ encoded: Foundation.Data) throws -> SecoraWearableSDK.ApduResponse
+  }
+  public struct Encoder {
+    public static func encode(_ response: SecoraWearableSDK.ApduResponse) -> Foundation.Data
+  }
+}
+extension SecoraWearableSDK.ApduResponse {
+  public static func is61xxStatusWord(_ statusWord: Swift.UInt16) -> Swift.Bool
+  public static func isAcceptableProvisioningStatusWord(_ statusWord: Swift.UInt16) -> Swift.Bool
+  public static func isSuccessfulProvisioningScriptStatusWord(_ statusWord: Swift.UInt16) -> Swift.Bool
+  public static func normalizedProvisioningStatusWordForReporting(_ statusWord: Swift.UInt16) -> Swift.UInt16
+  public static func isAcceptedProvisioningCommandResult(statusWord: Swift.UInt16, ins: Swift.UInt8) -> Swift.Bool
+}
+public class SetPuk {
+  public typealias Response = SecoraWearableSDK.NonNullVoid
+  public init(puk: [Swift.UInt8]) throws
+  public func getRequest() throws -> SecoraWearableSDK.Apdu
+  public func getResponseParser() -> (SecoraWearableSDK.ApduResponse) throws -> SecoraWearableSDK.NonNullVoid
+  @_hasMissingDesignatedInitializers public class AlreadySetException : Swift.Error, Swift.CustomStringConvertible {
+    public var description: Swift.String {
+      get
+    }
+    @objc deinit
+  }
+  @objc deinit
+}
+public protocol IUsecaseDataProvider {
+  func pkCaKlccEcdsa() throws -> Security.SecKey
+  func certOceEcka() throws -> SecoraWearableSDK.SCP11CertificateStore
+  func skOceEcka() throws -> Security.SecKey
+  func cvmId() -> Swift.UInt8
+  func puk() -> [Swift.UInt8]
+  func challenge() -> [Swift.UInt8]
+  func setChallenge(_ challenge: [Swift.UInt8])
+  func passcode() -> [Swift.UInt8]
+}
+extension SecoraWearableSDK.IUsecaseDataProvider {
+  public func isConsistent() -> Swift.Bool
+  public func allEqual(_ array: [Swift.UInt8], _ value: Swift.UInt8) -> Swift.Bool
+}
+final public class KeychainCredentialProvider : SecoraWearableSDK.IUsecaseDataProvider {
+  public static let shared: SecoraWearableSDK.KeychainCredentialProvider
+  public init(fallback: SecoraWearableSDK.UsecaseDataProvider = UsecaseDataProvider.shared)
+  final public func pkCaKlccEcdsa() throws -> Security.SecKey
+  final public func certOceEcka() throws -> SecoraWearableSDK.SCP11CertificateStore
+  final public func skOceEcka() throws -> Security.SecKey
+  final public func cvmId() -> Swift.UInt8
+  final public func puk() -> [Swift.UInt8]
+  final public func challenge() -> [Swift.UInt8]
+  final public func persistedPasscodeChallenge(forDeviceKey deviceKey: Swift.String? = nil) -> [Swift.UInt8]?
+  final public func setChallenge(_ challenge: [Swift.UInt8])
+  final public func setChallenge(_ challenge: [Swift.UInt8], forDeviceKey deviceKey: Swift.String)
+  final public func clearCachedChallenge()
+  final public func passcode() -> [Swift.UInt8]
+  @objc deinit
+}
+public enum OEMCredentialStore {
+  public static var hasProductionCredentials: Swift.Bool {
+    get
+  }
+  public static var hasStoredCredentials: Swift.Bool {
+    get
+  }
+  public static func loadPrivateKey() throws -> Security.SecKey
+  public static func loadCertificateData() -> Foundation.Data?
+  public static func saveCertificateBytes(_ bytes: [Swift.UInt8])
+  public static func loadCvmId() -> Swift.UInt8
+  public static func clearAll()
+}
+extension SecoraWearableSDK.OEMCredentialStore {
+  public static func normalizeChallengeDeviceKey(_ raw: Swift.String) -> Swift.String
+  public static func hostDerivedChallenge(forDeviceKey deviceKey: Swift.String) -> [Swift.UInt8]
+  public static func passcodeChallenge(forKitName kitName: Swift.String) -> [Swift.UInt8]?
+  public static func loadChallenge(forDeviceKey deviceKey: Swift.String?) -> [Swift.UInt8]?
+  public static func saveChallenge(_ challenge: [Swift.UInt8], forDeviceKey deviceKey: Swift.String)
+  public static func hasLocalChallengeBackup(forDeviceKey deviceKey: Swift.String?) -> Swift.Bool
+  public static func clearPasscodeChallenge(forDeviceKey deviceKey: Swift.String)
+  public static func clearPasscodeChallenges(matchingDeviceKeys keys: [Swift.String])
+}
+public enum LoginOceInstallResult : Swift.Equatable {
+  case installed
+  case certificateNotScp11(description: Swift.String)
+  case keyMismatch
+  case invalid(reason: Swift.String)
+  public static func == (a: SecoraWearableSDK.LoginOceInstallResult, b: SecoraWearableSDK.LoginOceInstallResult) -> Swift.Bool
+}
+extension SecoraWearableSDK.OEMCredentialStore {
+  public static var hasLoginOceCredentials: Swift.Bool {
+    get
+  }
+  @discardableResult
+  public static func installLoginOceCredentials(privateKeyPkcs8: Foundation.Data, certificateBase64: Swift.String, kaKlocCertificateHex: Swift.String? = nil) -> SecoraWearableSDK.LoginOceInstallResult
+  public static func clearLoginOceCredentials()
+  public static func activeOceCertificateFingerprint() -> Swift.String?
+}
+open class UsecaseDataProvider : SecoraWearableSDK.IUsecaseDataProvider {
+  public static var shared: SecoraWearableSDK.UsecaseDataProvider
+  public init()
+  public static func configurePkCaKlcc(xHex: Swift.String, yHex: Swift.String) throws
+  public func pkCaKlccEcdsa() throws -> Security.SecKey
+  public func certOceEcka() throws -> SecoraWearableSDK.SCP11CertificateStore
+  public func skOceEcka() throws -> Security.SecKey
+  public func cvmId() -> Swift.UInt8
+  public func puk() -> [Swift.UInt8]
+  public func challenge() -> [Swift.UInt8]
+  public func setChallenge(_ challenge: [Swift.UInt8])
+  public func passcode() -> [Swift.UInt8]
+  @objc deinit
+}
+final public class CDCVMManager : @unchecked Swift.Sendable {
+  public static let shared: SecoraWearableSDK.CDCVMManager
+  public init(credentialProvider: any SecoraWearableSDK.IUsecaseDataProvider = KeychainCredentialProvider.shared, bodyOnProvider: SecoraWearableSDK.BodyOnProvider = .shared)
+  final public func getCvmState(adapter wearable: any iWearable.IWearable) async throws -> SecoraWearableSDK.CvmState
+  @discardableResult
+  final public func refreshBodyOnFromBleStatus(adapter wearable: any iWearable.IWearable, waitIfBusy: Swift.Bool = true) async throws -> SecoraWearableSDK.CvmBleStatus
+  final public func openSecureChannelWithPkExchangeFallback(deviceName: Swift.String, adapter wearable: any iWearable.IWearable, passcodeEstablishedOnSE: Swift.Bool, context: Swift.String) async throws
+  @objc deinit
+}
+public typealias CdcvmManager = SecoraWearableSDK.CDCVMManager
+extension SecoraWearableSDK.CDCVMManager {
+  final public func changePasscode(oldPin: Swift.String, newPin: Swift.String, deviceName: Swift.String, adapter wearable: any iWearable.IWearable, kitName: Swift.String) async throws
+}
+extension SecoraWearableSDK.CDCVMManager {
+  final public func verifyDevice(deviceName: Swift.String, adapter wearable: any iWearable.IWearable) async throws -> SecoraWearableSDK.SCP11CertificateStore
+  final public func claimDevice(deviceName: Swift.String, adapter wearable: any iWearable.IWearable) async throws
+  final public func ensureDeviceOnboarded(deviceName: Swift.String, adapter wearable: any iWearable.IWearable) async throws
+}
+extension SecoraWearableSDK.CDCVMManager {
+  final public func performPkExchange(adapter wearable: any iWearable.IWearable) async throws
+}
+extension SecoraWearableSDK.CDCVMManager {
+  final public func resetWearable(deviceName: Swift.String, adapter wearable: any iWearable.IWearable) async throws
+}
+extension SecoraWearableSDK.CDCVMManager {
+  final public func setupPasscode(_ fourDigitPin: Swift.String, deviceName: Swift.String, adapter wearable: any iWearable.IWearable, kitName: Swift.String) async throws
+  final public func setupPasscodeWithScp11c(_ fourDigitPin: Swift.String, deviceName: Swift.String, adapter wearable: any iWearable.IWearable) async throws
+}
+extension SecoraWearableSDK.CDCVMManager {
+  final public func verifyPasscode(_ fourDigitPin: Swift.String, deviceName: Swift.String, adapter wearable: any iWearable.IWearable, kitName: Swift.String, skipBodyOnCheck: Swift.Bool = false) async throws -> SecoraWearableSDK.VerifyPasscodeResult
+}
+public struct CvmState : Swift.Equatable, Swift.Sendable {
+  public let isInitialized: Swift.Bool
+  public let verificationStatus: SecoraWearableSDK.CvmVerificationStatus
+  public let consentStatus: SecoraWearableSDK.CvmConsentStatus
+  public let isPasscodeSet: Swift.Bool
+  public let isChallengeSet: Swift.Bool
+  public let remainingRetries: Swift.Int
+  public let isBlocked: Swift.Bool
+  public let isPukInitialized: Swift.Bool
+  public var isConsentSet: Swift.Bool {
+    get
+  }
+  public init(verificationStatus: SecoraWearableSDK.CvmVerificationStatus, consentStatus: SecoraWearableSDK.CvmConsentStatus, isPasscodeSet: Swift.Bool, isChallengeSet: Swift.Bool, remainingRetries: Swift.Int, isBlocked: Swift.Bool, isInitialized: Swift.Bool = true, isPukInitialized: Swift.Bool = false)
+  public var needsPasscodeSetup: Swift.Bool {
+    get
+  }
+  public var needsVerification: Swift.Bool {
+    get
+  }
+  public var isAuthenticated: Swift.Bool {
+    get
+  }
+  public static func blocked(consentStatus: SecoraWearableSDK.CvmConsentStatus = .set, isPasscodeSet: Swift.Bool = true, isChallengeSet: Swift.Bool = true) -> SecoraWearableSDK.CvmState
+  public static let uninitialized: SecoraWearableSDK.CvmState
+  public static func == (a: SecoraWearableSDK.CvmState, b: SecoraWearableSDK.CvmState) -> Swift.Bool
+}
+public enum CvmVerificationStatus : Swift.UInt8, Swift.Sendable {
+  case notVerified
+  case verified
+  case failed
+  case blocked
+  case unknown
+  public init(raw: Swift.UInt8)
+  public init?(rawValue: Swift.UInt8)
+  public typealias RawValue = Swift.UInt8
+  public var rawValue: Swift.UInt8 {
+    get
+  }
+}
+public enum CvmConsentStatus : Swift.UInt8, Swift.Sendable {
+  case notSet
+  case set
+  public init(raw: Swift.UInt8)
+  public init?(rawValue: Swift.UInt8)
+  public typealias RawValue = Swift.UInt8
+  public var rawValue: Swift.UInt8 {
+    get
+  }
+}
+public struct CvmBleStatus : Swift.Equatable, Swift.Sendable {
+  public let rawValue: Swift.UInt8
+  public let frame: Foundation.Data
+  public let isAvailable: Swift.Bool
+  public init(rawValue: Swift.UInt8, frame: Foundation.Data = Data(), isAvailable: Swift.Bool = true)
+  public static func unavailable() -> SecoraWearableSDK.CvmBleStatus
+  public static func parse(_ frame: Foundation.Data) throws -> SecoraWearableSDK.CvmBleStatus
+  public var isOnBody: Swift.Bool {
+    get
+  }
+  public var isPATimerActive: Swift.Bool {
+    get
+  }
+  public var isConsentActive: Swift.Bool {
+    get
+  }
+  public var shouldEnableUnlockPayments: Swift.Bool {
+    get
+  }
+  public static func == (a: SecoraWearableSDK.CvmBleStatus, b: SecoraWearableSDK.CvmBleStatus) -> Swift.Bool
+}
+public struct VerifyPasscodeResult : Swift.Equatable, Swift.Sendable {
+  public let success: Swift.Bool
+  public let remainingRetries: Swift.Int
+  public let isBlocked: Swift.Bool
+  public let statusWord: Swift.UInt16
+  public static let retriesNotReported: Swift.Int
+  public static func success() -> SecoraWearableSDK.VerifyPasscodeResult
+  public static func == (a: SecoraWearableSDK.VerifyPasscodeResult, b: SecoraWearableSDK.VerifyPasscodeResult) -> Swift.Bool
+}
+public enum CDCVMError : Swift.Error, Foundation.LocalizedError, Swift.Equatable {
+  case invalidPasscodeFormat
+  case weakPasscode
+  case bodyNotOn
+  case deviceNotConnected
+  case passcodeNotSet
+  case passcodeBlocked
+  case incorrectPasscode(remainingRetries: Swift.Int)
+  case passcodeChallengeMissing
+  case secureChannelRequired
+  case secureChannelFailed(Swift.String)
+  case apduFailed(statusWord: Swift.UInt16, context: Swift.String)
+  case pairingRequired
+  case invalidResponse(Swift.String)
+  case oemCredentialsRequired
+  case bleTransportTimeout
+  case kitNameRequired
+  public var errorDescription: Swift.String? {
+    get
+  }
+  public static func isBleProtocolOrTransportFailure(_ error: any Swift.Error) -> Swift.Bool
+  public static func == (a: SecoraWearableSDK.CDCVMError, b: SecoraWearableSDK.CDCVMError) -> Swift.Bool
+}
+public typealias CdcvmError = SecoraWearableSDK.CDCVMError
+public enum CvmStateParser {
+  public static func parse(_ data: [Swift.UInt8]) throws -> SecoraWearableSDK.CvmState
+}
+public enum PasscodeEncoder {
+  public static func encodePasscode(_ fourDigitPin: Swift.String) throws -> [Swift.UInt8]
+  public static func encodeVerificationPayload(passcode fourDigitPin: Swift.String, challenge: [Swift.UInt8]) throws -> [Swift.UInt8]
+}
+public enum PasscodePolicy {
+  public static func isFourAsciiDigits(_ pin: Swift.String) -> Swift.Bool
+  public static func isValid(_ fourDigitPin: Swift.String) -> Swift.Bool
+  public static func validate(_ fourDigitPin: Swift.String) throws
+}
+final public class SCP11aSessionManager {
+  public init(credentialProvider: any SecoraWearableSDK.IUsecaseDataProvider = KeychainCredentialProvider.shared)
+  final public var hasCompletedPkExchange: Swift.Bool {
+    get
+  }
+  final public func invalidatePkExchange()
+  final public func ensurePkExchangeReady(passcodeEstablishedOnSE: Swift.Bool) throws
+  final public func openSecureChannel(using wearable: any iWearable.IWearable) async throws
+  final public func persistPasscodeChallengeFromSession(forDeviceKey deviceKey: Swift.String) throws
+  final public func passcodeChallengeForVerification(forDeviceKey deviceKey: Swift.String, fallbackChallenge: [Swift.UInt8]) throws -> [Swift.UInt8]
+  final public func closeSecureChannel()
+  final public func transceiveSecure(_ apdu: SecoraWearableSDK.Apdu, using wearable: any iWearable.IWearable) async throws -> SecoraWearableSDK.ApduResponse
+  final public func currentChallenge() -> [Swift.UInt8]
+  @objc deinit
+}
+extension SecoraWearableSDK.SCP11aSessionManager {
+  final public func selectCdcvm(using wearable: any iWearable.IWearable) async throws
+  final public func getCvmState(using wearable: any iWearable.IWearable) async throws -> SecoraWearableSDK.CvmState
+  final public func verifyDevice(using wearable: any iWearable.IWearable) async throws -> SecoraWearableSDK.SCP11CertificateStore
+  final public func claimDevice(using wearable: any iWearable.IWearable) async throws
+  final public func performPkExchange(using wearable: any iWearable.IWearable) async throws
+  final public func performSecurityOperation(using wearable: any iWearable.IWearable) async throws
+  final public func resetAllCvm(using wearable: any iWearable.IWearable) async throws
+}
+@_hasMissingDesignatedInitializers final public class OceKeyManager {
+  public static let shared: SecoraWearableSDK.OceKeyManager
+  final public func hostPrivateKey() throws -> Security.SecKey
+  @objc deinit
+}
+final public class SCP11cSessionManager {
+  public init(channel: SecoraWearableSDK.SCP11aSessionManager, oceKeyManager: SecoraWearableSDK.OceKeyManager = .shared)
+  final public func openChannel(using wearable: any iWearable.IWearable) async throws
+  final public var passcodeChallenge: [Swift.UInt8] {
+    get
+  }
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class BodyOnProvider {
+  public static let shared: SecoraWearableSDK.BodyOnProvider
+  public static func configure(characteristicUUID: Swift.String?)
+  @discardableResult
+  final public func updateBodyOn(_ isOn: Swift.Bool, for peripheralUUID: Foundation.UUID) -> Swift.Bool
+  final public func knownBodyPresence(for peripheralUUID: Foundation.UUID?) -> Swift.Bool?
+  final public func isBodyOn(for peripheralUUID: Foundation.UUID?) -> Swift.Bool
+  final public func clear(peripheralUUID: Foundation.UUID)
+  @objc deinit
+}
+final public class CdcvmApduExecutor {
+  public init()
+  final public func transceive(_ apdu: SecoraWearableSDK.Apdu, using wearable: any iWearable.IWearable) async throws -> SecoraWearableSDK.ApduResponse
+  final public func transceiveRaw(_ data: Foundation.Data, using wearable: any iWearable.IWearable) async throws -> SecoraWearableSDK.ApduResponse
+  public static func is61xxStatusWord(_ statusWord: Swift.UInt16) -> Swift.Bool
+  public static func decodeApduResponse(_ binaryResponse: Foundation.Data) throws -> SecoraWearableSDK.ApduResponse
+  public static func trimTrailingZeroPadding(_ encoded: Foundation.Data) -> Foundation.Data
+  public static func buildGetResponseApdu(remainingBytes: Swift.Int) -> Foundation.Data
+  public static func mergeApduResponses(previous: SecoraWearableSDK.ApduResponse, next: SecoraWearableSDK.ApduResponse) -> Foundation.Data
+  @objc deinit
+}
+public enum WearableBleTransportGate {
+  public static func resetAfterTransportLoss(asOf disconnectedAt: Foundation.Date = Date()) async
+}
+@_hasMissingDesignatedInitializers final public class SecoraWearableSDKHelper {
+  public static var shared: SecoraWearableSDK.SecoraWearableSDKHelper
+  @objc deinit
+}
+public struct WearableScriptCommand : Swift.Equatable {
+  public let sequenceNumber: Swift.Int
+  public let instruction: Swift.UInt8
+  public init(sequenceNumber: Swift.Int, instruction: Swift.UInt8)
+  public static func == (a: SecoraWearableSDK.WearableScriptCommand, b: SecoraWearableSDK.WearableScriptCommand) -> Swift.Bool
+}
+public struct WearableScriptStatusError : Swift.Error, Swift.CustomStringConvertible {
+  public let statusWord: Swift.Int
+  public let sequenceNumber: Swift.Int
+  public init(statusWord: Swift.Int, sequenceNumber: Swift.Int)
+  public var description: Swift.String {
+    get
+  }
+}
+public struct WearableInstallScriptResult {
+  public let commands: [SecoraWearableSDK.WearableScriptCommand]
+  public let responses: [SecoraWearableSDK.ApduResponse]
+  public let responseHexes: [Swift.String]
+  public let tag85: Swift.String?
+  public let tag86: Swift.String?
+  public let sdScript: Swift.String?
+  public init(commands: [SecoraWearableSDK.WearableScriptCommand], responses: [SecoraWearableSDK.ApduResponse], responseHexes: [Swift.String] = [], tag85: Swift.String? = nil, tag86: Swift.String? = nil, sdScript: Swift.String? = nil)
+}
+@_hasMissingDesignatedInitializers final public class SecoraWearableSDKService {
+  public static var shared: SecoraWearableSDK.SecoraWearableSDKService
+  final public func getSDKVersion() -> Swift.String
+  final public func fetchCPLCData(_ wearable: any iWearable.IWearable) async throws -> Swift.String
+  final public func fetchParsedCPLCData(_ wearable: any iWearable.IWearable) async throws -> SecoraWearableSDK.ScriptRunner.CPLCData
+  final public func executePPSEScript(_ wearable: any iWearable.IWearable, ppseFileName: Swift.String) async throws -> Swift.Bool
+  @available(iOS 15.0, *)
+  final public func executePPSEScript(_ wearable: any iWearable.IWearable, appletInstanceAid: Swift.String, cardType: Swift.String, otherCardAppletInstanceAids: [Swift.String] = []) async throws -> Swift.Bool
+  final public func executeScript(_ wearable: any iWearable.IWearable, jsonBytes: Foundation.Data) async throws -> Swift.Bool
+  @available(iOS 15.0, *)
+  final public func executeScript(_ wearable: any iWearable.IWearable, jsonBytes: Foundation.Data, stopOnDefaultCardStatusWords: Swift.Bool = false, deleteScript: Swift.Bool = false) async throws -> Swift.Bool
+  @available(iOS 15.0, *)
+  final public func executeScript(_ wearable: any iWearable.IWearable, installJsonBytes jsonBytes: Foundation.Data) async throws -> SecoraWearableSDK.WearableInstallScriptResult
+  final public func handleBleLinkLost(at date: Foundation.Date = Date()) async
+  final public func exchange(_ apdu: Foundation.Data, using link: any iWearable.IWearable) async throws -> Foundation.Data
+  final public func selectPpse(using link: any iWearable.IWearable) async throws -> Foundation.Data
+  final public func selectAid(_ aid: Foundation.Data, using link: any iWearable.IWearable) async throws -> Foundation.Data
+  final public func exchangeWithRetry(_ apdu: Foundation.Data, using link: any iWearable.IWearable, maxAttempts: Swift.Int = 3) async throws -> Foundation.Data
+  @objc deinit
+}
+extension SecoraWearableSDK.SecoraWearableSDKService {
+  public struct CDCVM {
+    public func getCvmState(_ adapter: any iWearable.IWearable, deviceName _: Swift.String) async throws -> SecoraWearableSDK.CvmState
+    public func ensureDeviceOnboarded(_ adapter: any iWearable.IWearable, deviceName: Swift.String) async throws
+    @discardableResult
+    public func queryCvmBleStatus(_ adapter: any iWearable.IWearable, waitIfBusy: Swift.Bool = true) async throws -> SecoraWearableSDK.CvmBleStatus
+    public func setupPasscode(_ adapter: any iWearable.IWearable, deviceName: Swift.String, passcode: Swift.String, kitName: Swift.String) async throws
+    public func setupPasscodeWithScp11c(_ adapter: any iWearable.IWearable, deviceName: Swift.String, passcode: Swift.String) async throws
+    public func verifyPasscode(_ adapter: any iWearable.IWearable, deviceName: Swift.String, passcode: Swift.String, kitName: Swift.String, skipBodyOnCheck: Swift.Bool = false) async throws -> SecoraWearableSDK.VerifyPasscodeResult
+    public func changePasscode(_ adapter: any iWearable.IWearable, deviceName: Swift.String, currentPasscode: Swift.String, newPasscode: Swift.String, kitName: Swift.String) async throws
+    public func resetWearable(_ adapter: any iWearable.IWearable, deviceName: Swift.String) async throws
+    public func getStoredChallengeHex(_ adapter: any iWearable.IWearable, deviceName: Swift.String) -> Swift.String?
+    public func fetchChallenge(_ adapter: any iWearable.IWearable, deviceName: Swift.String, codeChallengeHex: Swift.String?) -> Swift.Bool
+    @discardableResult
+    public func installCdcvmLoginOceCredentials(privateKeyPkcs8: Foundation.Data, certificateBase64: Swift.String, kaKlocCertificateHex: Swift.String? = nil) -> SecoraWearableSDK.LoginOceInstallResult
+    public func clearCdcvmLoginOceCredentials()
+    @discardableResult
+    public func updateBodyOn(_ isOn: Swift.Bool, forPeripheralId peripheralId: Foundation.UUID) -> Swift.Bool
+    public func clearDeviceOnboardingCache(deviceName: Swift.String)
+  }
+  final public var cdcvmManager: SecoraWearableSDK.SecoraWearableSDKService.CDCVM {
+    get
+  }
+}
+public enum WearableCardScript {
+  public static func isNfcDevice(_ deviceName: Swift.String) -> Swift.Bool
+  public static func isRetryableNfcPresentationError(_ error: any Swift.Error) -> Swift.Bool
+  public static func isRetryableNfcPresentationMessage(_ message: Swift.String) -> Swift.Bool
+  @available(iOS 15.0, *)
+  public static func run(on link: any iWearable.IWearable, jsonBytes: Foundation.Data, stopOnDefaultCardStatusWords: Swift.Bool = false, deleteScript: Swift.Bool = false) async throws -> Swift.Bool
+  public static func provisioningScriptJson(apduHexLines: [Swift.String]) -> Swift.String?
+  public static func provisioningRunSucceeded(responses: [SecoraWearableSDK.ApduResponse], expectedCount: Swift.Int) -> Swift.Bool
+  @available(iOS 15.0, *)
+  public static func runInstall(on link: any iWearable.IWearable, jsonBytes: Foundation.Data) async throws -> SecoraWearableSDK.WearableInstallScriptResult
+  public static func normalizedScript(fromText text: Swift.String) -> Foundation.Data?
+  public static func normalizedScript(_ data: Foundation.Data) -> Foundation.Data?
+  @available(iOS 15.0, *)
+  public static func setDefaultCard(on link: any iWearable.IWearable, appletInstanceAid: Swift.String, cardType: Swift.String, otherCardAppletInstanceAids: [Swift.String] = []) async throws -> Swift.Bool
+  @available(iOS 15.0, *)
+  public static func setDefaultCard(on link: any iWearable.IWearable, ppseFileName: Swift.String) async throws -> Swift.Bool
+  @available(iOS 15.0, *)
+  public static func clearDefaultCard(on link: any iWearable.IWearable) async -> Swift.Bool
+  @available(iOS 15.0, *)
+  public static func demoteCard(on link: any iWearable.IWearable, ppseFileName: Swift.String) async -> Swift.Bool
+}
+public protocol WearableCvmStatusSource : AnyObject, Swift.Sendable {
+  func queryCvmStatus() async throws -> Foundation.Data
+  var cvmStatusCacheIds: [Foundation.UUID] { get }
+}
+public struct CASDCertificateEntry : Swift.Sendable {
+  public let index: Swift.Int
+  public let certificateHex: Swift.String
+  public let isECC: Swift.Bool
+  public let caIdentifier: Swift.String?
+  public let byteLength: Swift.Int
+}
+public struct CASDCertificateFetchResult : Swift.Sendable {
+  public let commandHex: Swift.String
+  public let rawResponseHex: Swift.String
+  public let statusWordHex: Swift.String
+  public let certificates: [SecoraWearableSDK.CASDCertificateEntry]
+  public let visaCertificateHex: Swift.String?
+  public let mdesCertificateHex: Swift.String?
+  public let executionLogLines: [Swift.String]
+}
+public enum CASDCertificateStoreParser {
+  public static let casdGetDataPlainCommandHex: Swift.String
+}
+@objc @_hasMissingDesignatedInitializers final public class ECCertificate : ObjectiveC.NSObject {
+  public struct InitParameters {
+  }
+  public enum KeyUsage {
+    case digitalSignatureVerification
+    case keyAgreement
+    public static func == (a: SecoraWearableSDK.ECCertificate.KeyUsage, b: SecoraWearableSDK.ECCertificate.KeyUsage) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public static func fromTLV(_ tlv: SecoraWearableSDK.TLV) throws -> SecoraWearableSDK.ECCertificate
+  public static func decode(_ encoded: [Swift.UInt8]) throws -> SecoraWearableSDK.ECCertificate
+  final public func getEncoded() -> [Swift.UInt8]
+  final public func toTLV() -> SecoraWearableSDK.TLV
+  final public func verify(with ca: Security.SecKey) throws
+  final public func getSerialNumber() -> [Swift.UInt8]
+  final public func getCaIdentifier() -> [Swift.UInt8]
+  final public func getSubjectIdentifier() -> [Swift.UInt8]
+  final public func getKeyUsage() -> SecoraWearableSDK.ECCertificate.KeyUsage
+  final public func getEffectiveDate() -> Foundation.Date?
+  final public func getExpirationDate() -> Foundation.Date
+  final public func getImageNumber() -> [Swift.UInt8]?
+  final public func getSignatureData() -> [Swift.UInt8]
+  final public func getSignature() throws -> [Swift.UInt8]
+  final public func checkValidity() throws
+  final public func isValid() -> Swift.Bool
+  @objc deinit
+}
+public enum ECCryptography {
+  public static func sign(privateKey: Security.SecKey, message: Foundation.Data) throws -> Foundation.Data
+  public static func verify(publicKey: Security.SecKey, message: Foundation.Data, signature: Foundation.Data) throws -> Swift.Bool
+  public static func ecdh(privateKey: Security.SecKey, peerPublicKey: Security.SecKey) throws -> Foundation.Data
+  public static func ecdhP256X(privateKey: Security.SecKey, peerPublicKey: Security.SecKey) throws -> Foundation.Data
+  public static func uncompressedP256Point(_ bytes: Foundation.Data) throws -> Foundation.Data
+  public static func p256XCoordinate(_ data: Foundation.Data) throws -> Foundation.Data
+}
+public struct ECPrivateKeyWrapper {
+  public init(s: Foundation.Data)
+  public init(s: Foundation.Data, parameterSpec: SecoraWearableSDK.P256ParameterSpec)
+  public func getS() -> Foundation.Data
+  public func getAlgorithm() -> Swift.String
+  public func getFormat() -> Swift.String
+  public func getParams() -> SecoraWearableSDK.P256ParameterSpec
+  public func getEncoded() throws -> Foundation.Data
+  public static func getEncoded(_ privateKey: SecoraWearableSDK.ECPrivateKeyWrapper) throws -> Foundation.Data
+}
+public enum ECPublicKeyWrapperError : Swift.Error {
+  case invalidTag
+  case missingPublicKeyPoint
+  case missingKeyParameterReference
+  case invalidKeyParameterReference
+  case invalidUncompressedPoint
+  case parseError(Swift.String)
+}
+public struct ECPublicKeyWrapper {
+  public init(publicKey: CryptoKit.P256.Signing.PublicKey)
+  public init?(uncompressedData: Foundation.Data)
+  public static func fromTLV(_ tlv: SecoraWearableSDK.TLV) throws -> SecoraWearableSDK.ECPublicKeyWrapper
+  public func uncompressed() -> Foundation.Data
+  public func getECPoint() -> (x: Foundation.Data, y: Foundation.Data)
+  public func getEncoded() -> Foundation.Data
+  public static func getEncoded(_ wrapper: SecoraWearableSDK.ECPublicKeyWrapper) throws -> Foundation.Data
+}
+extension SecoraWearableSDK.ECPublicKeyWrapper {
+  public static func getEncoded(_ secKey: Security.SecKey) throws -> Foundation.Data
+}
+public enum P256ParameterSpec {
+  case instance
+  public init()
+  public static let gx: Foundation.Data
+  public static let gy: Foundation.Data
+  public static let p: Foundation.Data
+  public static let a: Foundation.Data
+  public static let b: Foundation.Data
+  public static let n: Foundation.Data
+  public static let h: Swift.Int
+  public static var generator: (Foundation.Data, Foundation.Data) {
+    get
+  }
+  public static var curveCoefficients: (Foundation.Data, Foundation.Data, Foundation.Data) {
+    get
+  }
+  public static func isP256() -> Swift.Bool
+  public static func isP256(p otherP: Foundation.Data, a otherA: Foundation.Data, b otherB: Foundation.Data, gx otherGX: Foundation.Data, gy otherGY: Foundation.Data, n otherN: Foundation.Data, h otherH: Swift.Int) -> Swift.Bool
+  public static func description() -> Swift.String
+  public static func == (a: SecoraWearableSDK.P256ParameterSpec, b: SecoraWearableSDK.P256ParameterSpec) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public class SCP11CertificateStore : @unchecked Swift.Sendable {
+  public init(certEcka: SecoraWearableSDK.ECCertificate) throws
+  public init(certEcka: SecoraWearableSDK.ECCertificate, certKaEcdsa: SecoraWearableSDK.ECCertificate?) throws
+  public static func fromTLV(_ tlv: SecoraWearableSDK.TLV) throws -> SecoraWearableSDK.SCP11CertificateStore
+  public static func decode(_ encoded: [Swift.UInt8]) throws -> SecoraWearableSDK.SCP11CertificateStore
+  public func getEncoded() throws -> [Swift.UInt8]
+  public func toTLV() throws -> SecoraWearableSDK.TLV
+  public func getCertEcka() -> SecoraWearableSDK.ECCertificate
+  public func getCertKaEcdsa() -> SecoraWearableSDK.ECCertificate?
+  public func verify(ca: Security.SecKey) throws
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class ResponseAPDU {
+  @objc deinit
+}
+public struct ApduCommand {
+  public let request: Foundation.Data
+  public struct Response {
+    public let data: Foundation.Data
+    public let sw1: Swift.UInt8
+    public let sw2: Swift.UInt8
+    public var statusWord: Swift.UInt16 {
+      get
+    }
+    public init(fullResponse: Foundation.Data)
+  }
+  public init(request: Foundation.Data)
+  public func parseResponse(_ response: Foundation.Data) -> SecoraWearableSDK.ApduCommand.Response
+}
+public protocol Command {
+  associatedtype Response
+  func execute(with wearable: any iWearable.IWearable) async throws -> Self.Response
+}
+public class ScriptRunner {
+  public struct CPLCData : Swift.Codable, Swift.Sendable {
+    public let seId: Swift.String
+    public let cplcIcTypeIdAndSeGroupId: Swift.String
+    public let oemId: Swift.String
+    public let icType: Swift.String
+    public let wearableModelId: Swift.String
+    public var apiFieldMap: [Swift.String : Swift.String] {
+      get
+    }
+    public func encode(to encoder: any Swift.Encoder) throws
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  public init(jsonScriptLoader: SecoraWearableSDK.JsonScriptLoader? = nil)
+  public func execute(with wearable: any iWearable.IWearable, policy: SecoraWearableSDK.JsonScriptLoader.StatusPolicy = .standard) async throws -> [SecoraWearableSDK.ApduResponse]
+  public func executeInstallScript(with wearable: any iWearable.IWearable) async throws -> [SecoraWearableSDK.ApduResponse]
+  public func fetchCASDCertificates(using wearable: any iWearable.IWearable) async throws -> SecoraWearableSDK.CASDCertificateFetchResult
+  @objc deinit
+}
+extension SecoraWearableSDK.ScriptRunner {
+  public func fetchSEID(using wearable: any iWearable.IWearable) async throws -> Swift.String
+  @available(iOS 15.0, *)
+  public func fetchCPLCData(adapter wearable: any iWearable.IWearable) async throws -> Swift.String
+  public func fetchCPLCData(using wearable: any iWearable.IWearable) async throws -> Swift.String
+  public static func cachedCPLCData(seId: Swift.String) -> SecoraWearableSDK.ScriptRunner.CPLCData?
+}
+extension SecoraWearableSDK.ScriptRunner {
+  @available(iOS 15.0, *)
+  public func executeScript(adapter wearable: any iWearable.IWearable, jsonBytes: Foundation.Data) async throws -> Swift.Bool
+  public func executeScript(with wearable: any iWearable.IWearable, jsonBytes: Foundation.Data, deleteScript: Swift.Bool = false) async throws -> Swift.Bool
+}
+extension SecoraWearableSDK.ScriptRunner {
+  public static func getPPSEPutTemplateApduHex(ppseFileName: Swift.String) -> Swift.String?
+}
+public struct NonNullVoid {
+}
+public class JsonScriptLoader : SecoraWearableSDK.Command {
+  public typealias Response = [SecoraWearableSDK.ApduResponse]
+  final public let apduList: [SecoraWearableSDK.JsonScriptLoader.CommandEntry]
+  public init(apduList: [SecoraWearableSDK.JsonScriptLoader.CommandEntry])
+  public static func fromStream(_ data: Foundation.Data) throws -> SecoraWearableSDK.JsonScriptLoader
+  public enum StatusPolicy {
+    case standard
+    case delete
+    public static func == (a: SecoraWearableSDK.JsonScriptLoader.StatusPolicy, b: SecoraWearableSDK.JsonScriptLoader.StatusPolicy) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public func execute(with wearable: any iWearable.IWearable) async throws -> [SecoraWearableSDK.ApduResponse]
+  public func execute(with wearable: any iWearable.IWearable, stoppingOnStatusWords: Swift.Set<Swift.UInt16>, allowPPSE6985Exceptions: Swift.Bool = false, policy: SecoraWearableSDK.JsonScriptLoader.StatusPolicy = .standard) async throws -> [SecoraWearableSDK.ApduResponse]
+  public struct StatusWordError : Swift.Error, Swift.CustomStringConvertible {
+    public let statusWord: Swift.Int
+    public let sequenceNumber: Swift.Int
+    public var description: Swift.String {
+      get
+    }
+  }
+  public struct CommandEntry : Swift.Decodable {
+    public let apdu: SecoraWearableSDK.Apdu
+    public let rawApduBytes: Foundation.Data
+    public let sequenceNumber: Swift.Int
+    public let description: Swift.String
+    public var instructionByte: Swift.UInt8 {
+      get
+    }
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  public struct ApduList : Swift.Decodable {
+    public let commands: [SecoraWearableSDK.JsonScriptLoader.CommandEntry]
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  @objc deinit
+}
+final public class ScriptHandler {
+  public init(callbacks: (any SecoraWearableSDK.ScriptHandler.Callbacks)? = nil)
+  public protocol Callbacks {
+    func showLoading(show: Swift.Bool, msg: Swift.String)
+    func showToast(message: Swift.String)
+    func updateLogs(message: Swift.String)
+  }
+  final public func setBleProtocol(_ wearable: any iWearable.IWearable)
+  @available(iOS 15.0, *)
+  final public func executeScript(jsonBytes: Foundation.Data?) async throws -> Swift.Bool
+  @available(iOS 15.0, *)
+  final public func fetchSEId() async throws -> Swift.String
+  @available(iOS 15.0, *)
+  final public func fetchCPLCFields() async throws -> SecoraWearableSDK.ScriptRunner.CPLCData
+  @available(iOS 15.0, *)
+  final public func fetchCASDCertificates() async throws -> SecoraWearableSDK.CASDCertificateFetchResult
+  @available(iOS 15.0, *)
+  final public func executeProvisioningApdus() async throws -> Swift.Bool
+  @objc deinit
+}
+public struct PpseEntry {
+  public var aidHex: Swift.String
+  public var labelHex: Swift.String
+  public var labelText: Swift.String
+  public var labelBytes: [Swift.UInt8]
+  public var priority: Swift.UInt8
+  public init(aidHex: Swift.String = "", labelHex: Swift.String = "", labelText: Swift.String = "", labelBytes: [Swift.UInt8] = [], priority: Swift.UInt8 = 0x01)
+}
+public enum SetDefaultCardGenerator {
+  public static let defaultPpseAidHex: Swift.String
+  public static func parsePpseResponse(_ responseHex: Swift.String) -> SecoraWearableSDK.PpseEntry?
+  public static func entryFromPutTemplateApdu(_ putTemplateApduHex: Swift.String) -> SecoraWearableSDK.PpseEntry?
+  public static func entryFromAidAndLabel(aidHex: Swift.String, label: Swift.String, priority: Swift.UInt8 = 0x01) -> SecoraWearableSDK.PpseEntry
+  public static func generateSetDefaultScript(entry: SecoraWearableSDK.PpseEntry, ppseAidHex: Swift.String? = nil) -> [Foundation.Data]
+  public static func generateSetDefaultScriptJson(entry: SecoraWearableSDK.PpseEntry, ppseAidHex: Swift.String? = nil) -> Foundation.Data?
+  public static func selectPpseApdu(ppseAidHex: Swift.String? = nil) -> Foundation.Data
+  public static func buildBf0cAddDataHex(aidHex: Swift.String, label: Swift.String, priority: Swift.UInt8 = 0x01, relatedAidHexes: [Swift.String] = []) -> Swift.String?
+  public static func extractAidHexesFromBf0cDirectory(_ hex: Swift.String) -> [Swift.String]
+  public static func isValidPpsePutTemplateAddDataHex(_ hex: Swift.String) -> Swift.Bool
+  public static func isValidPpsePutTemplateAddDataHex(_ hex: Swift.String, expectedAidHex: Swift.String?) -> Swift.Bool
+  public static func generatePutDataSetDefaultScriptJson(appletInstanceAid: Swift.String, cardType: Swift.String) -> Foundation.Data?
+  public static func generateClearDefaultCardScriptJson() -> Foundation.Data?
+  public static func buildCrsAndGetStatusScriptJson(appletInstanceAid: Swift.String) -> Foundation.Data?
+  public static func buildSetDefaultScriptSecondPhaseJson(appletInstanceAid: Swift.String, addData: Swift.String, otherCardAppletInstanceAids: [Swift.String]) -> Foundation.Data?
+}
+public struct ApduRoundTripLogEntry {
+  public let transport: Swift.String
+  public let startedAt: Foundation.Date
+  public let endedAt: Foundation.Date
+  public let apduByteCount: Swift.Int
+  public let responseByteCount: Swift.Int?
+  public let apduPrefixHex: Swift.String
+  public let statusWordHex: Swift.String?
+  public let error: (any Swift.Error)?
+  public init(transport: Swift.String, timing: SecoraWearableSDK.ApduRoundTripTiming, apduPrefixHex: Swift.String, statusWordHex: Swift.String? = nil, error: (any Swift.Error)? = nil)
+}
+public struct ApduRoundTripTiming {
+  public let startedAt: Foundation.Date
+  public let endedAt: Foundation.Date
+  public let apduByteCount: Swift.Int
+  public let responseByteCount: Swift.Int?
+  public init(startedAt: Foundation.Date, endedAt: Foundation.Date, apduByteCount: Swift.Int, responseByteCount: Swift.Int? = nil)
+}
+public enum ApduRoundTripLogger {
+  public static func log(_ entry: SecoraWearableSDK.ApduRoundTripLogEntry)
+}
+public enum ByteArrayMerger {
+  public static func merge(_ arrays: [Swift.UInt8]...) -> [Swift.UInt8]
+  public static func merge(_ arrays: [[Swift.UInt8]]) -> [Swift.UInt8]
+}
+public struct TLV {
+  public init(tag: Swift.Int, value: [Swift.UInt8])
+  public init(tag: Swift.Int, value: Swift.UInt8)
+  public init(tag: Swift.Int, data: Foundation.Data)
+  public init(tag: Swift.Int, bytes: some Sequence<UInt8>)
+  public func tag() -> Swift.Int
+  public func length() -> Swift.Int
+  public func value() -> [Swift.UInt8]
+  public func ber() throws -> [Swift.UInt8]
+  public func dgi() throws -> [Swift.UInt8]
+  public static func dgi(from bytes: inout [Swift.UInt8]) throws -> SecoraWearableSDK.TLV
+}
+@_hasMissingDesignatedInitializers public class WearableLogger {
+  public static let shared: SecoraWearableSDK.WearableLogger
+  public func log(ofType type: os.OSLogType, message: Swift.String, file: Swift.String = #file, function _: Swift.String = #function, line _: Swift.Int = #line)
+  public func info(_ message: Swift.String, file: Swift.String = #file, function: Swift.String = #function, line: Swift.Int = #line)
+  public func debug(_ message: Swift.String, file: Swift.String = #file, function: Swift.String = #function, line: Swift.Int = #line)
+  public func error(_ message: Swift.String, file: Swift.String = #file, function: Swift.String = #function, line: Swift.Int = #line)
+  @objc deinit
+}
+public enum WearableSdkConstants {
+  public static let bleDeviceUuidMismatchErrorCode: Swift.Int
+  public static let deviceNotBelongsToOemFormat: Swift.String
+  public static let bleDomain: Swift.String
+  public static let secoraWearableSDKDomain: Swift.String
+  public static let noKnownPeripheralToConnect: Swift.String
+  public static let deviceSelectionRequired: Swift.String
+  public static let noResponseFromDevice: Swift.String
+  public static let newWriteCancelledPreviousWrite: Swift.String
+  public static let newRequestCancelledPreviousRequest: Swift.String
+  public static let responseTimeout: Swift.String
+  public static let statusError: Swift.String
+  public static let failedToConnect: Swift.String
+  public static let noConnectedDevice: Swift.String
+  public static let peripheralNotConnected: Swift.String
+  public static let characteristicDiscoveryTimeout: Swift.String
+  public static let connectionTimedOut: Swift.String
+  public static let nfcDefaultSheetMessage: Swift.String
+  public static let nfcKeepPhoneCloseMessage: Swift.String
+  public static let connectionTimeoutInterval: Swift.Double
+  public static let preConnectDelayForSingleCentral: Swift.Double
+  public static let exclusiveClaimTakerWindow: Swift.Double
+  public static let exclusiveClaimPhoneInstanceIdKey: Swift.String
+  public static let doNotAutoReconnectPeripheralUUIDsKey: Swift.String
+  public static let advertisedWearableNamePrefix: Swift.String
+  public enum CDCVM {
+    public static let appletInstanceAID: [Swift.UInt8]
+    public static let defaultCvmId: Swift.UInt8
+    public static let defaultPasscodeRetryLimit: Swift.Int
+    public enum INS : Swift.UInt8 {
+      case select
+      case getData
+      case getResponse
+      case performSecurityOperation
+      case mutualAuthenticate
+      case initializeCvm
+      case setChallenge
+      case setPasscode
+      case deleteCvm
+      case changePasscode
+      case unblockPasscode
+      case verifyPasscode
+      case resetCvm
+      case resetAllCvm
+      case setResetConsent
+      case getCvmState
+      public init?(rawValue: Swift.UInt8)
+      public typealias RawValue = Swift.UInt8
+      public var rawValue: Swift.UInt8 {
+        get
+      }
+    }
+    public static let sdEckaKeyIdentifier: Swift.UInt8
+    public static let caKlocKeyIdentifier: Swift.UInt8
+    public static let caKlocKeyVersion: Swift.UInt8
+    public static let sdEckaKeyVersion: Swift.UInt8
+    public static let defaultPAPollIntervalSeconds: Swift.Double
+    public static let assumedPAWindowSeconds: Swift.Double
+    public static let backgroundCdcvmApduQuietSeconds: Swift.Double
+    public static let offBodyClearHoldSampleThreshold: Swift.Int
+    public static let addPaymentCardPAPollIntervalSeconds: Swift.Double
+    public static let bodyPresencePollIntervalSeconds: Swift.Double
+    public static let foregroundBodyPresencePollIntervalSeconds: Swift.Double
+    public static let cdcvmPollLoopTickSeconds: Swift.Double
+    public static let passcodePromptEvaluationCooldownSeconds: Swift.Double
+    public static let cvmStateRefreshCooldownSeconds: Swift.Double
+    public static let registrationBleExclusiveGraceSeconds: Swift.Double
+    public static let clearWearableReconnectPromptCooldownSeconds: Swift.Double
+    public static let clearWearableAutoResumeWaitSeconds: Swift.Double
+    public static let clearWearableSeHangRetrySettleNanoseconds: Swift.UInt64
+    public static let clearWearableSeHangMaxSilentRetries: Swift.Int
+    public static let clearWearableWalletTimeoutNanoseconds: Swift.UInt64
+    public static let bleSettleAfterStatusTlvNanoseconds: Swift.UInt64
+    public static let bleSettleBeforeGetCvmStateRetryNanoseconds: Swift.UInt64
+    public static let bleSettleAfterClearWearableReconnectNanoseconds: Swift.UInt64
+    public static let bleSettleAfterClearWearableDisconnectNanoseconds: Swift.UInt64
+    public static let clearWearableNavigateToUnlockDelayNanoseconds: Swift.UInt64
+    public static let bleSettleAfterFailedVerifyNanoseconds: Swift.UInt64
+    public static var bodyOnCharacteristicUUID: Swift.String?
+  }
+}
+public typealias CdcvmConstants = SecoraWearableSDK.WearableSdkConstants.CDCVM
+public typealias CDCVMConstants = SecoraWearableSDK.WearableSdkConstants.CDCVM
+extension Foundation.NSNotification.Name {
+  public static let cdcvmBodyOnStateChanged: Foundation.Notification.Name
+}
+@_hasMissingDesignatedInitializers public class WearableSdkKeychainHelper {
+  public static let shared: SecoraWearableSDK.WearableSdkKeychainHelper
+  public func save(_ value: Swift.String, forKey key: Swift.String) -> Swift.Bool
+  public func update(_ value: Swift.String, forKey key: Swift.String) -> Swift.Bool
+  public func retrieve(forKey key: Swift.String) -> Swift.String?
+  public func delete(forKey key: Swift.String)
+  @objc deinit
+}
+public enum WearableSecurityError : Swift.Error, Foundation.LocalizedError, Swift.Equatable {
+  case invalidArgument(Swift.String)
+  case invalidTLV(Swift.String)
+  case keyCreationFailed(Swift.String)
+  case encodingFailed(Swift.String)
+  public var errorDescription: Swift.String? {
+    get
+  }
+  public static func == (a: SecoraWearableSDK.WearableSecurityError, b: SecoraWearableSDK.WearableSecurityError) -> Swift.Bool
+}
+extension SecoraWearableSDK.CvmVerificationStatus : Swift.Equatable {}
+extension SecoraWearableSDK.CvmVerificationStatus : Swift.Hashable {}
+extension SecoraWearableSDK.CvmVerificationStatus : Swift.RawRepresentable {}
+extension SecoraWearableSDK.CvmConsentStatus : Swift.Equatable {}
+extension SecoraWearableSDK.CvmConsentStatus : Swift.Hashable {}
+extension SecoraWearableSDK.CvmConsentStatus : Swift.RawRepresentable {}
+extension SecoraWearableSDK.ECCertificate.KeyUsage : Swift.Equatable {}
+extension SecoraWearableSDK.ECCertificate.KeyUsage : Swift.Hashable {}
+extension SecoraWearableSDK.P256ParameterSpec : Swift.Equatable {}
+extension SecoraWearableSDK.P256ParameterSpec : Swift.Hashable {}
+extension SecoraWearableSDK.JsonScriptLoader.StatusPolicy : Swift.Equatable {}
+extension SecoraWearableSDK.JsonScriptLoader.StatusPolicy : Swift.Hashable {}
+extension SecoraWearableSDK.WearableSdkConstants.CDCVM.INS : Swift.Equatable {}
+extension SecoraWearableSDK.WearableSdkConstants.CDCVM.INS : Swift.Hashable {}
+extension SecoraWearableSDK.WearableSdkConstants.CDCVM.INS : Swift.RawRepresentable {}

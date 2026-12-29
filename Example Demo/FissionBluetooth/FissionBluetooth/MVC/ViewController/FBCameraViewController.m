@@ -73,7 +73,7 @@
     }
    
     self.previewLayer = [[AVCaptureVideoPreviewLayer alloc] initWithSession:self.session];
-    self.previewLayer.frame = CGRectMake(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+    self.previewLayer.frame = self.view.bounds;
     self.previewLayer.videoGravity = AVLayerVideoGravityResizeAspectFill;
     [self.view.layer insertSublayer:self.previewLayer atIndex:0];
     
@@ -83,21 +83,31 @@
     UIView *itemView = UIView.new;
     itemView.backgroundColor = COLOR_HEX(0x000000, 0.5);
     [self.view addSubview:itemView];
-    itemView.sd_layout.leftEqualToView(self.view).rightEqualToView(self.view).bottomEqualToView(self.view).heightIs(120);
+    [itemView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(self.view);
+        make.height.mas_equalTo(120);
+    }];
     
     UIView *borderView = UIView.new;
     borderView.backgroundColor = UIColorClear;
-    borderView.sd_cornerRadius = @(40);
+    borderView.layer.cornerRadius = 40;
     borderView.layer.borderWidth = 2;
     borderView.layer.borderColor = UIColorWhite.CGColor;
     [itemView addSubview:borderView];
-    borderView.sd_layout.centerXEqualToView(itemView).centerYEqualToView(itemView).widthIs(80).heightIs(80);
+    [borderView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.center.equalTo(itemView);
+        make.width.height.mas_equalTo(80);
+    }];
     
     UIButton *take = [UIButton buttonWithType:UIButtonTypeCustom];
     take.backgroundColor = UIColorWhite;
-    take.sd_cornerRadius = @(32);
+    take.layer.cornerRadius = 32;
+    take.layer.masksToBounds = YES;
     [itemView addSubview:take];
-    take.sd_layout.centerXEqualToView(itemView).centerYEqualToView(itemView).widthIs(64).heightIs(64);
+    [take mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.center.equalTo(itemView);
+        make.width.height.mas_equalTo(64);
+    }];
     [take addTarget:self action:@selector(takePhoto) forControlEvents:UIControlEventTouchUpInside];
     
     UIImageView *imageView = UIImageView.new;
@@ -105,8 +115,17 @@
     imageView.clipsToBounds = YES;
     imageView.backgroundColor = UIColorClear;
     [itemView addSubview:imageView];
-    imageView.sd_layout.leftSpaceToView(itemView, 15).centerYEqualToView(itemView).widthIs(90).heightIs(90);
+    [imageView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(15);
+        make.centerY.equalTo(itemView);
+        make.width.height.mas_equalTo(90);
+    }];
     self.imageView = imageView;
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    self.previewLayer.frame = self.view.bounds;
 }
 
 // 捕获设备

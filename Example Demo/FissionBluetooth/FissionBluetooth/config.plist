@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BASE_URL</key>
+	<string>https://secorawallet-perf.infineon.com</string>
+	<key>OEM_COMMON_NAME</key>
+	<string>TITANLINWEAR</string>
+	<key>OEM_ID</key>
+	<string>3502</string>
+	<key>GROUP_ID</key>
+	<string>DE81-3502</string>
+	<key>WEARABLE_MODEL_ID</key>
+	<string>35123512</string>
+	<key>OIDC_SERVICE_PATH</key>
+	<string>/ifx/userservice/rest/v2/user/</string>
+	<key>TOKEN_SERVICE_PATH</key>
+	<string>/ifx/tokenconnectorservice/rest/v1/</string>
+	<key>USER_SERVICE_PATH</key>
+	<string>/ifx/userservice/rest/v1/user/1/0/</string>
+</dict>
+</plist>

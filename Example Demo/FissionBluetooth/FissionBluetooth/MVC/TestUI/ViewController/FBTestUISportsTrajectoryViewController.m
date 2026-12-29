@@ -107,7 +107,7 @@
     countingView.backgroundColor = UIColorClear;
     [self.view addSubview:countingView];
     [countingView mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.mas_equalTo(NavigationContentTop);
+        make.top.mas_equalTo(FBNavigationBarHeight);
         make.leading.mas_equalTo(30);
         make.trailing.mas_equalTo(-30);
         make.height.mas_equalTo(90);
@@ -199,7 +199,7 @@
         self.mapView.optimization = swi.on; // 设置地图参数，关系到轨迹平滑优化
     }
     
-    [self.mapView addMapTrack:self.sportsModel.locations edgePadding:UIEdgeInsetsMake(40+NavigationContentTop, 30, 30+Overview_Height+30, 30)];
+    [self.mapView addMapTrack:self.sportsModel.locations edgePadding:UIEdgeInsetsMake(40+FBNavigationBarHeight, 30, 30+Overview_Height+30, 30)];
 }
 
 #pragma mark - 播放轨迹回放

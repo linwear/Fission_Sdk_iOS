@@ -36,20 +36,32 @@
         UIView *bgView = UIView.new;
         bgView.backgroundColor = UIColorWhite;
         [self.contentView addSubview:bgView];
-        bgView.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 10, 0, 10));
+        [bgView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(self.contentView).insets(UIEdgeInsetsMake(0, 10, 0, 10));
+        }];
         self.bgView = bgView;
         
         UILabel *titleLab = [[UILabel alloc] qmui_initWithFont:[UIFont systemFontOfSize:16] textColor:UIColorBlack];
         titleLab.numberOfLines = 0;
         [bgView addSubview:titleLab];
-        titleLab.sd_layout.leftSpaceToView(bgView, 20).topEqualToView(bgView).rightSpaceToView(bgView, 60).heightIs(60);
+        [titleLab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.mas_equalTo(20);
+            make.top.equalTo(bgView);
+            make.right.mas_equalTo(-60);
+            make.height.mas_equalTo(60);
+        }];
         self.titleLab = titleLab;
         
         UIButton *morebut = [UIButton buttonWithType:UIButtonTypeCustom];
         [morebut setImage:UIImageMake(@"ic_list_bot") forState:UIControlStateNormal];
         [morebut setImage:UIImageMake(@"ic_list_top") forState:UIControlStateSelected];
         [bgView addSubview:morebut];
-        morebut.sd_layout.leftSpaceToView(titleLab, 0).topEqualToView(titleLab).rightEqualToView(bgView).heightIs(60);
+        [morebut mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.equalTo(titleLab.mas_right);
+            make.top.equalTo(titleLab);
+            make.right.equalTo(bgView);
+            make.height.mas_equalTo(60);
+        }];
         self.morebut = morebut;
         [self.morebut addTarget:self action:@selector(morebutClick) forControlEvents:UIControlEventTouchUpInside];
 
@@ -60,13 +72,21 @@
             }
         }];
         [bgView addSubview:collectionView];
-        collectionView.sd_layout.leftEqualToView(bgView).rightEqualToView(bgView).topSpaceToView(titleLab, 0).bottomEqualToView(bgView);
+        [collectionView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.right.bottom.equalTo(bgView);
+            make.top.equalTo(titleLab.mas_bottom);
+        }];
         self.collectionView = collectionView;
 
         UIView *line = UIView.new;
         line.backgroundColor = UIColorGrayLighten;
         [bgView addSubview:line];
-        line.sd_layout.leftSpaceToView(bgView, 20).rightSpaceToView(bgView, 20).bottomEqualToView(bgView).heightIs(1);
+        [line mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.mas_equalTo(20);
+            make.right.mas_equalTo(-20);
+            make.bottom.equalTo(bgView);
+            make.height.mas_equalTo(1);
+        }];
         self.line = line;
     }
     return self;

@@ -75,29 +75,44 @@
     NSArray *items = @[model_1, model_2, model_3, model_4, model_5];
 
     // scrollView
-    UIScrollView *scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, SCREEN_HEIGHT-NavigationContentTop)];
+    UIScrollView *scrollView = UIScrollView.new;
     scrollView.backgroundColor = UIColorBlack;
     scrollView.pagingEnabled = YES;
     scrollView.delegate = self;
-    scrollView.contentSize = CGSizeMake(scrollView.width * items.count, scrollView.height);
     [self.view addSubview:scrollView];
+    [scrollView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight);
+    }];
     self.scrollView = scrollView;
     
     self.currentPage = 0;
-    
+    UIScrollView *previousPage = nil;
     for (int k = 0; k < items.count; k++) {
         FBTutorialItemModel *model = items[k];
         
-        UIScrollView *scroll = [[UIScrollView alloc] initWithFrame:CGRectMake(k*scrollView.width, 0, scrollView.width, scrollView.height)];
+        UIScrollView *scroll = UIScrollView.new;
         scroll.backgroundColor = UIColorClear;
         scroll.delegate = self;
-        scroll.contentSize = CGSizeMake(scrollView.width, scrollView.height);
         scroll.minimumZoomScale = 1.0;
         scroll.maximumZoomScale = 2.0;
         [scrollView addSubview:scroll];
+        [scroll mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.top.bottom.equalTo(scrollView);
+            make.width.height.equalTo(scrollView);
+            if (previousPage) {
+                make.left.equalTo(previousPage.mas_right);
+            } else {
+                make.left.equalTo(scrollView);
+            }
+            if (k == items.count - 1) {
+                make.right.equalTo(scrollView);
+            }
+        }];
+        previousPage = scroll;
         
         
-        UIImageView *imageView = [[UIImageView alloc] initWithFrame:scroll.bounds];
+        UIImageView *imageView = UIImageView.new;
         imageView.image = UIImageMake(model.imageName);
         imageView.contentMode = UIViewContentModeScaleAspectFit;
         [scroll addSubview:imageView];
@@ -107,7 +122,11 @@
         titleLab.numberOfLines = 0;
         titleLab.text = model.title;
         [scroll addSubview:titleLab];
-        titleLab.sd_layout.leftSpaceToView(scroll, 10).rightSpaceToView(scroll, 10).topSpaceToView(scroll, 5).autoHeightRatio(0);
+        [titleLab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.mas_equalTo(10);
+            make.right.mas_equalTo(-10);
+            make.top.mas_equalTo(5);
+        }];
         
         if ([model.title containsString:@"https://www.i4.cn/"]) {
             [Tools setUILabel:titleLab setDataArr:@[@"https://www.i4.cn/"] setColorArr:@[UIColorRed] setFontArr:@[FONT(15)]];
@@ -115,13 +134,18 @@
     }
     
     // page
-    CHIPageControlFresno *pageControl = [[CHIPageControlFresno alloc] initWithFrame:CGRectMake(0, SCREEN_HEIGHT-30-20, SCREEN_WIDTH, 30)];
+    CHIPageControlFresno *pageControl = [[CHIPageControlFresno alloc] initWithFrame:CGRectZero];
     pageControl.numberOfPages = items.count;
     pageControl.radius = 6;
     pageControl.borderWidth = 1;
     pageControl.currentPageTintColor = BlueColor;
     pageControl.tintColor = GreenColor;
     [self.view addSubview:pageControl];
+    [pageControl mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.bottom.mas_equalTo(-20);
+        make.height.mas_equalTo(30);
+    }];
     self.pageControl = pageControl;
 }
 
@@ -162,6 +186,21 @@
                 }
             }
         }
+    }
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    for (UIView *page in self.scrollView.subviews) {
+        if (![page isKindOfClass:UIScrollView.class] || page == self.scrollView) continue;
+        UIScrollView *scroll = (UIScrollView *)page;
+        if (scroll.zoomScale != 1.0) continue;
+        for (UIView *subview in scroll.subviews) {
+            if ([subview isKindOfClass:UIImageView.class]) {
+                subview.frame = scroll.bounds;
+            }
+        }
+        scroll.contentSize = scroll.bounds.size;
     }
 }
 

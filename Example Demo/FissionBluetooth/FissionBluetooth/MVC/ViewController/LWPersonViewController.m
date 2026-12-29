@@ -46,6 +46,11 @@
     // Do any additional setup after loading the view.
         
     [self.view addSubview:self.tableView];
+    [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight);
+        make.bottom.mas_equalTo(-ToolH);
+    }];
     
     self.dataAry = NSMutableArray.array;
         
@@ -53,9 +58,13 @@
     
     self.isEditing = YES;
     
-    UIView *toolView = [[UIView alloc] initWithFrame:CGRectMake(0, SCREEN_HEIGHT-ToolH, SCREEN_WIDTH, ToolH)];
+    UIView *toolView = UIView.new;
     toolView.backgroundColor = self.view.backgroundColor;
     [self.view addSubview:toolView];
+    [toolView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(self.view);
+        make.height.mas_equalTo(ToolH);
+    }];
 
     
     NSArray *ima = @[@"ic_person_add", @"ic_person_selectall", @"ic_person_delete"];
@@ -65,7 +74,12 @@
         QMUIButton *but = [self createBut:ima[j] title:tit[j]];
         but.tag = 10000+j;
         [toolView addSubview:but];
-        but.frame = CGRectMake((SCREEN_WIDTH - SCREEN_WIDTH/3)/2, 10, (SCREEN_WIDTH/3), 70);
+        [but mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.top.mas_equalTo(10);
+            make.height.mas_equalTo(70);
+            make.width.mas_equalTo(SCREEN_WIDTH/3.0);
+            make.centerX.equalTo(toolView);
+        }];
         if (j==0) {
             self.addBut = but;
         } else if (j==1) {
@@ -86,7 +100,12 @@
     lab.numberOfLines = 0;
     lab.text = LWLocalizbleString(@"The contacts you set will be automatically synced to the device.");
     [toolView addSubview:lab];
-    lab.sd_layout.leftSpaceToView(toolView, 10).rightSpaceToView(toolView, 10).topSpaceToView(self.deleteBut, 0).bottomEqualToView(toolView);
+    [lab mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(10);
+        make.right.mas_equalTo(-10);
+        make.top.equalTo(self.deleteBut.mas_bottom);
+        make.bottom.equalTo(toolView);
+    }];
     
     [self getFavContactsList];
 }
@@ -179,7 +198,7 @@
 
 - (UITableView *)tableView {
     if (!_tableView) {
-        _tableView = [[UITableView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, SCREEN_HEIGHT-NavigationContentTop-ToolH) style:UITableViewStylePlain];
+        _tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
         _tableView.delegate = self;
         _tableView.dataSource = self;
         [_tableView registerNib:[UINib nibWithNibName:@"LWPersonCell" bundle:nil] forCellReuseIdentifier:@"LWPersonCell"];
@@ -398,7 +417,13 @@
         weakSelf.deleteBut.alpha = 0;
         weakSelf.selectAllBut.alpha = 0;
         weakSelf.addBut.alpha = 1;
-        weakSelf.deleteBut.centerX = weakSelf.selectAllBut.centerX = weakSelf.addBut.centerX;
+        [weakSelf.deleteBut mas_updateConstraints:^(MASConstraintMaker *make) {
+            make.centerX.equalTo(weakSelf.deleteBut.superview);
+        }];
+        [weakSelf.selectAllBut mas_updateConstraints:^(MASConstraintMaker *make) {
+            make.centerX.equalTo(weakSelf.selectAllBut.superview);
+        }];
+        [weakSelf.deleteBut.superview layoutIfNeeded];
     } completion:nil];
 }
 
@@ -414,8 +439,13 @@
         weakSelf.addBut.alpha = 0;
     } completion:^(BOOL finished) {
         [UIView animateWithDuration:0.5 delay:0 usingSpringWithDamping:0.4 initialSpringVelocity:20 options:0 animations:^{
-            weakSelf.deleteBut.frame = CGRectMake(SCREEN_WIDTH/2-weakSelf.deleteBut.width, weakSelf.deleteBut.origin.y, weakSelf.deleteBut.width, weakSelf.deleteBut.height);
-            weakSelf.selectAllBut.frame = CGRectMake(SCREEN_WIDTH/2, weakSelf.deleteBut.origin.y, weakSelf.deleteBut.width, weakSelf.deleteBut.height);
+            [weakSelf.deleteBut mas_updateConstraints:^(MASConstraintMaker *make) {
+                make.centerX.equalTo(weakSelf.deleteBut.superview).offset(-SCREEN_WIDTH/6.0);
+            }];
+            [weakSelf.selectAllBut mas_updateConstraints:^(MASConstraintMaker *make) {
+                make.centerX.equalTo(weakSelf.selectAllBut.superview).offset(SCREEN_WIDTH/6.0);
+            }];
+            [weakSelf.deleteBut.superview layoutIfNeeded];
         } completion:nil];
     }];
 }

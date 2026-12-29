@@ -1,0 +1,177 @@
+/* 
+  Localizable.strings
+  Fission_Sdk_iOS
+
+  Created by 裂变智能 on 2021/4/1.
+  
+*/
+
+//****************************** 🇩🇰丹麦语 ******************************
+
+/**
+ FBAtCommand
+ */
+"蓝牙未打开或不支持" = "Bluetooth er slået fra eller understøttes ikke";
+"尚未连接到设备" = "Ingen enhed er forbundet";
+"设备尚未初始化完成" = "Initialiseringen af enheden er ikke fuldført";
+"写指令失败，或缺少连接参数" = "Kommandoen kunne ikke sendes, eller der mangler forbindelsesparametre";
+"应答超时" = "Der opstod timeout, mens der blev ventet på svar";
+"AT指令异常，无效指令/无效参数" = "Fejl i AT-kommando: ugyldig kommando eller parameter";
+"参数错误，UTC时间设置不能为0" = "Parameterfejl: UTC-tiden må ikke være 0";
+"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Parameterfejl: Tidszonen skal være mellem -1440 og +1440";
+"数据长度错误" = "Forkert datalængde";
+"设备连接超时" = "Der opstod timeout under oprettelse af forbindelse til enheden";
+"数据写入失败" = "Dataene kunne ikke skrives";
+
+"执行失败，低压无法执行" = "Mislykkedes: Urets batteriniveau er for lavt";
+"指令状态错误" = "Forkert kommandotilstand";
+"常规运动中，请先停止当前运动" = "En træning er i gang. Stop den først";
+"正在通话中，无法执行此指令" = "Denne kommando er ikke tilgængelig under et opkald";
+"手表取消开启运动" = "Start af træningen blev annulleret på uret";
+"本地无此运动信息" = "Denne træning blev ikke fundet på enheden";
+"当前设备不支持此功能" = "Denne enhed understøtter ikke denne funktion";
+
+/**
+ FBBgCommand
+ */
+"参数错误，开始查询时间不能大于结束查询时间" = "Parameterfejl: Forespørgslens starttidspunkt må ikke være senere end sluttidspunktet";
+
+"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Parameterfejl: Bruger-ID skal være større end 0 og mindre end 0xFFFFFFFF (4294967295)";
+"参数错误，用户昵称设置长度需小于32字节" = "Parameterfejl: Kaldenavnet skal være kortere end 32 byte";
+"参数错误，用户身高设置需大于100cm，小于250cm" = "Parameterfejl: Højden skal være over 100 cm og under 250 cm";
+"参数错误，用户体重设置需大于30kg，小于250kg" = "Parameterfejl: Vægten skal være over 30 kg og under 250 kg";
+"参数错误，用户年龄设置需大于5岁，小于130岁" = "Parameterfejl: Alderen skal være over 5 og under 130 år";
+"参数错误，用户步幅设置需大于40，小于90" = "Parameterfejl: Skridtlængden skal være større end 40 og mindre end 90";
+
+"参数错误，序号ID设置需大于等于0，小于等于%d" = "Parameterfejl: ID skal være mellem 0 og %d";
+"参数错误，描述内容设置长度需小于24字节" = "Parameterfejl: Beskrivelsen skal være kortere end 24 byte";
+"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Parameterfejl: Dato og klokkeslæt må ikke være tomme. Format: YYYY-MM-dd HH:mm";
+"参数错误，时间设置不能为空，格式：HH:mm" = "Parameterfejl: Klokkeslættet må ikke være tomt. Format: HH:mm";
+"参数错误，星期未选择" = "Parameterfejl: Der er ikke valgt nogen ugedag";
+"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Parameterfejl: Vælg mindst én ugedag (søndag, mandag, tirsdag, onsdag, torsdag, fredag, lørdag)";
+
+"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Parameterfejl: Starttidspunktet skal angives i minutter fra midnat (0 til 1440)";
+"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Parameterfejl: Sluttidspunktet skal angives i minutter fra midnat (0 til 1440)";
+"参数错误，起始时间需小于结束时间" = "Parameterfejl: Starttidspunktet skal være tidligere end sluttidspunktet";
+"参数错误，检测时间需大于0" = "Parameterfejl: Registreringsvarigheden skal være større end 0";
+"参数错误，目标步数需大于0" = "Parameterfejl: Skridtmålet skal være større end 0";
+
+"参数错误，目标卡路里消耗需大于0" = "Parameterfejl: Kaloriemålet skal være større end 0";
+"参数错误，目标里程数需大于0" = "Parameterfejl: Distancemålet skal være større end 0";
+"参数错误，目标运动时间需大于0" = "Parameterfejl: Målet for træningstid skal være større end 0";
+
+"参数错误，天气数据推送至少一天，最多%d天" = "Parameterfejl: Vejrdataene skal dække mindst 1 dag og højst %d dage";
+"参数错误，序号设置值范围0-%d" = "Parameterfejl: Indekset skal være i intervallet 0-%d";
+
+"参数错误，提前提醒天数，范围为1-3天" = "Parameterfejl: Påmindelsen skal være 1-3 dage i forvejen";
+"参数错误，经期天数，范围为3-15天" = "Parameterfejl: Menstruationens længde skal være 3-15 dage";
+"参数错误，经期周期天数，范围为17-60天" = "Parameterfejl: Menstruationscyklussens længde skal være 17-60 dage";
+"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "Parameterfejl: Ugyldig dato for seneste menstruation. Året skal være sidste år eller i år, måneden 1-12 og dagen 1-31";
+"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Parameterfejl: Ugyldigt påmindelsestidspunkt. Timen skal være 0-23 og minuttet 0-59";
+
+"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Parameterfejl: Den øvre grænse for pulsadvarsler skal være mellem 30 og 200";
+"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Parameterfejl: Den nedre grænse for pulsadvarsler skal være mellem 30 og 200";
+"参数错误，心率提醒下限值需小于心率提醒上限值" = "Parameterfejl: Den nedre grænse for pulsadvarsler skal være lavere end den øvre grænse";
+"参数错误，心率值连续超标次数不能小于1" = "Parameterfejl: Antallet af pulsmålinger i træk uden for grænserne må ikke være mindre end 1";
+
+"参数错误，联系人最多不能超过%d个" = "Parameterfejl: Der må højst være %d kontakter";
+
+"空间不足" = "Der er ikke nok lagerplads";
+"执行失败" = "Handlingen mislykkedes";
+"失败，数据校验未通过" = "Mislykkedes: Dataene kunne ikke valideres";
+"数据无效(格式错误)" = "Ugyldige data (forkert format)";
+"通信中(系统忙)" = "Kommunikation i gang (systemet er optaget)";
+"无效指令" = "Ugyldig kommando";
+"协议版本不符" = "Protokolversionerne stemmer ikke overens";
+"收到正确的结果" = "Korrekt resultat modtaget";
+"数据错误" = "Datafejl";
+"接收超时" = "Der opstod timeout under modtagelse";
+"内存超出" = "Der er ikke mere hukommelse";
+"校验和错误" = "Kontrolsumfejl";
+"参数错误" = "Parameterfejl";
+"数据长度错误" = "Forkert datalængde";
+"未知的错误" = "Ukendt fejl";
+
+"没有卡片" = "Ingen kort";
+"无激活的卡片" = "Intet aktivt kort";
+"已有相同 ID 的卡片" = "Der findes allerede et kort med dette ID";
+"没有此 ID 的卡片" = "Intet kort med dette ID";
+"创建卡片失败" = "Kortet kunne ikke oprettes";
+"删除卡片失败" = "Kortet kunne ikke slettes";
+"卡片已满" = "Det maksimale antal kort er nået";
+
+/**
+ FBBluetoothOTA
+ */
+"参数错误，bin文件错误" = "Parameterfejl: Ugyldig bin-fil";
+"当前连接的设备OTA升级不可用" = "OTA-opdatering er ikke tilgængelig for den forbundne enhed";
+"OTA升级失败，切换到OTA mode失败" = "OTA-opdateringen mislykkedes: Der kunne ikke skiftes til OTA-tilstand";
+"OTA升级失败，不支持普通升级" = "OTA-opdateringen mislykkedes: Normal opdatering understøttes ikke";
+"OTA升级失败，不支持静默升级" = "OTA-opdateringen mislykkedes: Opdatering i baggrunden understøttes ikke";
+"手表电量低于30%" = "Urets batteriniveau er under 30%";
+
+"正在同步数据，请稍后重试..." = "Synkroniserer data. Prøv igen senere...";
+"空间不足禁止推送文件" = "Der er ikke nok lagerplads til at sende filen";
+"适配号错误禁止升级" = "Opdatering er ikke tilladt: Enhedens kompatibilitetsnummer stemmer ikke overens";
+"设备处于禁止OTA状态，请稍后重试..." = "OTA-opdatering er ikke tilladt på enheden i øjeblikket. Prøv igen senere...";
+"设备处于运动中，请结束运动后重试..." = "En træning er i gang på enheden. Afslut den, og prøv igen...";
+"参数错误，未找到文件信息" = "Parameterfejl: Filoplysningerne blev ikke fundet";
+
+"网络错误，请检查你的网络" = "Netværksfejl. Kontrollér din internetforbindelse";
+
+/* Payment card */
+"PIN须为4位数字" = "PIN-koden skal bestå af 4 cifre";
+"手表保存PIN失败" = "Uret kunne ikke gemme PIN-koden";
+"找不到该槽位的卡" = "Der blev ikke fundet noget kort på denne plads";
+"支付IC上电失败" = "Betalingschippen kunne ikke tændes";
+"指令编码失败" = "Kommandoen kunne ikke kodes";
+"卡片字段不合法" = "Ugyldige kortoplysninger";
+"卡片不能超过6张" = "Du kan tilføje op til 6 kort";
+"脱敏卡号不合法" = "Ugyldigt maskeret kortnummer";
+"有效期不合法" = "Ugyldig udløbsdato";
+"槽位或卡号重复" = "Pladsen eller kortnummeret er allerede i brug";
+"默认卡不能超过一张" = "Kun ét standardkort er tilladt";
+"支付卡片同步失败" = "Betalingskortene kunne ikke synkroniseres";
+"未集成支付模块" = "Betalingsmodulet er ikke integreret";
+"支付模块失败" = "Fejl i betalingsmodulet";
+"找不到该卡号的卡" = "Der blev ikke fundet noget kort med dette kortnummer";
+"未配置支付云端环境" = "Cloudmiljøet til betaling er ikke konfigureret";
+"缺少FCM推送令牌" = "FCM-pushtoken mangler";
+"Firebase未就绪" = "Firebase er ikke klar";
+"身份令牌格式无效" = "Brug OIDC-id_token fra Infineon (JWT i tre dele). Brug ikke et access token eller et Bearer-præfiks.";
+"未连接手表" = "Intet ur er forbundet";
+"请先设置支付密码" = "Indstil først en PIN-kode til betaling";
+"支付密码已锁定" = "PIN-koden til betaling er låst";
+"请先登录支付账号" = "Log først ind på din betalingskonto";
+"手表已被挂起，不能添卡" = "Dette ur er spærret for betalinger. Der kan ikke tilføjes kort";
+"请先将手表戴在手腕上" = "Tag først uret på håndleddet";
+"需要额外验证" = "Yderligere verificering er påkrævet";
+"这张卡不需要继续验证" = "Dette kort kræver ikke yderligere verificering";
+"找不到这张卡的验证方式，请删除后重新添加" = "Der blev ikke fundet nogen verificeringsmetode til dette kort. Slet kortet, og tilføj det igen";
+"不支持这种验证方式" = "Denne verificeringsmetode understøttes ikke";
+"银行应用验证超时" = "Der opstod timeout under verificering i bankappen";
+"银行应用验证没有通过" = "Verificering i bankappen mislykkedes";
+"录卡界面配置不完整" = "Konfigurationen af skærmen til kortindtastning er ufuldstændig";
+"设置默认卡失败" = "Standardkortet kunne ikke indstilles";
+"没有匹配到可取消关联的设备" = "Der blev ikke fundet nogen matchende enhed at ophæve tilknytningen til";
+"注册结果里没有支付实例号" = "Registreringsresultatet indeholder ikke et ID for betalingsinstansen";
+"准备安全单元没有返回安装脚本" = "Klargøringen af Secure Element returnerede ikke et installationsscript";
+"安装脚本无法解析" = "Installationsscriptet kunne ikke fortolkes";
+"安装脚本没有完整执行" = "Installationsscriptet blev ikke kørt til ende";
+"安全单元准备没有返回结果，设备 SEID 未缓存或卡号摘要失败" = "Klargøringen af Secure Element returnerede ikke et resultat. Enhedens SEID er ikke gemt i cachen, eller hashing af kortnummeret mislykkedes";
+"开通指令无法组包" = "Kommandoerne til kortaktivering kunne ikke sammensættes";
+"开通指令没有完整执行" = "Kommandoerne til kortaktivering blev ikke kørt til ende";
+"没有读到 Mastercard CASD 证书" = "CASD-certifikatet fra Mastercard kunne ikke læses";
+"没有读到 Visa CASD 证书" = "CASD-certifikatet fra Visa kunne ikke læses";
+"没有读到 RuPay CASD 证书" = "CASD-certifikatet fra RuPay kunne ikke læses";
+"删除脚本执行失败" = "Slettescriptet kunne ikke køres";
+"手表尚未注册支付" = "Dette ur er ikke registreret til betaling";
+"没有拿到卡片列表" = "Kortlisten kunne ikke hentes";
+"支付模块设置PIN失败" = "Betalingsmodulet kunne ikke indstille PIN-koden";
+"手表已断开" = "Forbindelsen til uret er afbrudt";
+"手表未连接" = "Uret er ikke forbundet";
+"支付蓝牙已释放" = "Bluetooth-forbindelsen til betaling er frigivet";
+"支付写入失败" = "Betalingsdataene kunne ikke sendes til uret";
+"支付写入超时" = "Der opstod timeout under afsendelse af betalingsdata til uret";
+"没有支付写入特征" = "Bluetooth-karakteristikken til skrivning af betalingsdata blev ikke fundet";
+"未集成 Fission_Sdk_iOS/RTK，无法使用瑞昱原厂 OTA" = "Fission_Sdk_iOS/RTK er ikke integreret. Realtek OTA er ikke tilgængelig";

@@ -29,9 +29,12 @@
     sb.qmui_usedAsTableHeaderView = YES;
     sb.qmui_fixMaskViewLayoutBugAutomatically = YES;
     sb.placeholder = LWLocalizbleString(@"Search Contacts");
-    sb.sd_cornerRadius = @(5);
+    sb.layer.cornerRadius = 5;
+    sb.layer.masksToBounds = YES;
     [self.contentView addSubview:sb];
-    sb.sd_resetLayout.spaceToSuperView(UIEdgeInsetsMake(15, 20, 15, 20));
+    [sb mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(self.contentView).insets(UIEdgeInsetsMake(15, 20, 15, 20));
+    }];
     self.searchBar = sb;
 }
 

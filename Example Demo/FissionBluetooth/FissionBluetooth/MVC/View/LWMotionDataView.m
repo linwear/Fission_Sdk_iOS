@@ -100,11 +100,18 @@
     _steps = [self text:@"0" textFont:[NSObject BahnschriftFont:24] textColor:UIColorBlack];
     _stepsLabel = [self text:LWLocalizbleString(@"Step") textFont:FONT(15) textColor:UIColorGrayLighten];
     [self addSubview:self.stateTitle];
-    self.stateTitle.sd_layout.leftEqualToView(self).topEqualToView(self).rightEqualToView(self).heightIs(30);
+    [self.stateTitle mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.top.right.equalTo(self);
+        make.height.mas_equalTo(30);
+    }];
     self.stateTitle.hidden = YES;
     
     [self addSubview:self.distance];
-    self.distance.sd_layout.leftEqualToView(self).topSpaceToView(self.stateTitle, 0).rightEqualToView(self).heightIs(65);
+    [self.distance mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self);
+        make.top.equalTo(self.stateTitle.mas_bottom);
+        make.height.mas_equalTo(65);
+    }];
     
     
     CGFloat h1 = 30;
@@ -121,20 +128,64 @@
     [self addSubview:self.steps];
     [self addSubview:self.stepsLabel];
     
-    self.sportTime.sd_layout.leftEqualToView(self).topSpaceToView(self.distance, 20).rightSpaceToView(self, SCREEN_WIDTH/2).heightIs(h1);
-    self.sportTimeLabel.sd_layout.leftEqualToView(self.sportTime).topSpaceToView(self.sportTime, 0).rightEqualToView(self.sportTime).heightIs(h2);
+    [self.sportTime mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(self);
+        make.top.equalTo(self.distance.mas_bottom).offset(20);
+        make.right.equalTo(self.mas_centerX);
+        make.height.mas_equalTo(h1);
+    }];
+    [self.sportTimeLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.sportTime);
+        make.top.equalTo(self.sportTime.mas_bottom);
+        make.height.mas_equalTo(h2);
+    }];
     
-    self.calorie.sd_layout.leftSpaceToView(self.sportTime, 0).topEqualToView(self.sportTime).rightEqualToView(self).heightIs(h1);
-    self.calorieLabel.sd_layout.leftSpaceToView(self.sportTimeLabel, 0).topEqualToView(self.sportTimeLabel).rightEqualToView(self).heightIs(h2);
+    [self.calorie mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(self.sportTime.mas_right);
+        make.top.equalTo(self.sportTime);
+        make.right.equalTo(self);
+        make.height.mas_equalTo(h1);
+    }];
+    [self.calorieLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(self.sportTimeLabel.mas_right);
+        make.top.equalTo(self.sportTimeLabel);
+        make.right.equalTo(self);
+        make.height.mas_equalTo(h2);
+    }];
     
-    self.avgPace.sd_layout.leftEqualToView(self.sportTime).topSpaceToView(self.sportTimeLabel, 12).rightEqualToView(self.sportTime).heightIs(h1);
-    self.avgPaceLabel.sd_layout.leftEqualToView(self.avgPace).topSpaceToView(self.avgPace, 0).rightEqualToView(self.avgPace).heightIs(h2);
+    [self.avgPace mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.sportTime);
+        make.top.equalTo(self.sportTimeLabel.mas_bottom).offset(12);
+        make.height.mas_equalTo(h1);
+    }];
+    [self.avgPaceLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.avgPace);
+        make.top.equalTo(self.avgPace.mas_bottom);
+        make.height.mas_equalTo(h2);
+    }];
     
-    self.heartRate.sd_layout.leftSpaceToView(self.avgPace, 0).topEqualToView(self.avgPace).rightEqualToView(self).heightIs(h1);
-    self.heartRateLabel.sd_layout.leftEqualToView(self.heartRate).topEqualToView(self.avgPaceLabel).rightEqualToView(self.heartRate).heightIs(h2);
+    [self.heartRate mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(self.avgPace.mas_right);
+        make.top.equalTo(self.avgPace);
+        make.right.equalTo(self);
+        make.height.mas_equalTo(h1);
+    }];
+    [self.heartRateLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.heartRate);
+        make.top.equalTo(self.avgPaceLabel);
+        make.height.mas_equalTo(h2);
+    }];
     
-    self.steps.sd_layout.leftEqualToView(self.avgPace).topSpaceToView(self.avgPaceLabel, 12).rightEqualToView(self.avgPace).heightIs(h1);
-    self.stepsLabel.sd_layout.leftEqualToView(self.steps).topSpaceToView(self.steps, 0).rightEqualToView(self.steps).heightIs(h2);
+    [self.steps mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.avgPace);
+        make.top.equalTo(self.avgPaceLabel.mas_bottom).offset(12);
+        make.height.mas_equalTo(h1);
+    }];
+    [self.stepsLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.steps);
+        make.top.equalTo(self.steps.mas_bottom);
+        make.height.mas_equalTo(h2);
+    }];
 
     
     [self richTextDisplay];

@@ -61,17 +61,21 @@
     UIBarButtonItem *scanningCode = [[UIBarButtonItem alloc] initWithImage:IMAGE_NAME(@"ic_linear_scan") style:UIBarButtonItemStylePlain target:self action:@selector(scanningCode)];
     self.navigationItem.rightBarButtonItems = @[reloadScan, scanningCode];
     
-    UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, SCREEN_HEIGHT-NavigationContentTop) style:UITableViewStylePlain];
+    UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     tableView.delegate = self;
     tableView.dataSource = self;
     tableView.rowHeight = 64;
     tableView.tableHeaderView = [UIView new];
     [self.view addSubview:tableView];
+    [tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight);
+    }];
     [tableView registerClass:LWDeviceListCell.class forCellReuseIdentifier:@"LWDeviceListCell"];
     [tableView registerClass:UITableViewHeaderFooterView.class forHeaderFooterViewReuseIdentifier:@"UITableViewHeaderFooterView"];
     self.tableView = tableView;
     
-    self.radarView = [[FBRadarView alloc] initWithFrame:tableView.bounds];
+    self.radarView = [[FBRadarView alloc] initWithFrame:CGRectZero];
     self.tableView.backgroundView = self.radarView;
 }
 
@@ -161,7 +165,9 @@
         searchBar.delegate = self;
         searchBar.returnKeyType = UIReturnKeyDone;
         [headerView addSubview:searchBar];
-        searchBar.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+        [searchBar mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(headerView);
+        }];
         self.searchBar = searchBar;
     }
     

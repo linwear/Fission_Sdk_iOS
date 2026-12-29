@@ -1,59 +1,107 @@
 {
   "name": "Fission_Sdk_iOS",
-  "version": "3.3.6",
+  "version": "4.0.0",
   "summary": "Fission智能手表SDK for iOS",
-  "description": "Fission 智能手表的 iOS 框架，负责与智能手表设备通信等功能的封装｜Framework Function: iOS framework for Fission smart watch, which is responsible for the communication with the watch.",
-  "homepage": "https://github.com/linwear/Fission_Sdk_iOS/tree/3.3.6/Fission_Sdk_iOS",
+  "description": "Fission 智能手表 iOS 框架，负责与手表设备通信等功能的封装｜iOS framework for Fission smart watch communication.",
+  "homepage": "https://github.com/linwear/Fission_Sdk_iOS/tree/4.0.0",
   "license": "MIT",
   "authors": {
-    "WSR": "921903719@qq.com"
+    "wsr1949": "921903719@qq.com"
   },
-  "social_media_url": "https://www.linwear.com",
   "platforms": {
-    "ios": "13.0"
+    "ios": "16.0"
   },
   "source": {
     "git": "https://github.com/linwear/Fission_Sdk_iOS.git",
-    "tag": "3.3.6"
+    "tag": "4.0.0"
   },
-  "documentation_url": "https://github.com/linwear/Fission_Sdk_iOS/blob/main/README.md",
-  "requires_arc": true,
-  "frameworks": [
-    "Foundation",
-    "CoreBluetooth"
+  "default_subspecs": [
+    "Core",
+    "RTK",
+    "HS"
   ],
-  "vendored_frameworks": "SDK/Fission_Sdk_iOS.framework",
-  "dependencies": {
-    "Protobuf": []
-  },
   "pod_target_xcconfig": {
-    "OTHER_LDFLAGS": "-lObjC"
+    "OTHER_LDFLAGS": "$(inherited) -ObjC"
   },
   "subspecs": [
     {
-      "name": "Headers",
-      "source_files": "SDK/Fission_Sdk_iOS.framework/Headers/*.{h,m}",
-      "public_header_files": "SDK/Fission_Sdk_iOS.framework/Headers/*.{h,m}"
+      "name": "Core",
+      "frameworks": [
+        "Foundation",
+        "CoreBluetooth"
+      ],
+      "vendored_frameworks": "SDK/core/Fission_Sdk_iOS.framework",
+      "dependencies": {
+        "Protobuf": [
+          "~> 3.29"
+        ]
+      }
     },
     {
-      "name": "AllDependencys",
+      "name": "RTK",
+      "dependencies": {
+        "Fission_Sdk_iOS/Core": [
+
+        ],
+        "Fission_Sdk_iOS/RTK_libs": [
+
+        ]
+      }
+    },
+    {
+      "name": "HS",
+      "dependencies": {
+        "Fission_Sdk_iOS/Core": [
+
+        ],
+        "Fission_Sdk_iOS/HS_libs": [
+
+        ]
+      }
+    },
+    {
+      "name": "Pay",
+      "dependencies": {
+        "Fission_Sdk_iOS/Core": [
+
+        ],
+        "Fission_Sdk_iOS/Pay_libs": [
+
+        ]
+      }
+    },
+    {
+      "name": "RTK_libs",
       "vendored_frameworks": [
-        "SDK/RTKOTASDK.xcframework",
-        "SDK/RTKLEFoundation.xcframework",
-        "SDK/SCompressLib.framework",
-        "SDK/RTKRealChatConnection.xcframework",
-        "SDK/RTKAudioStreaming.xcframework",
-        "SDK/libRTKCompression.xcframework",
-        "SDK/opus.framework",
-        "SDK/FFmpeg/ffmpegkit.xcframework",
-        "SDK/FFmpeg/libavfilter.xcframework",
-        "SDK/FFmpeg/libswscale.xcframework",
-        "SDK/FFmpeg/libswresample.xcframework",
-        "SDK/FFmpeg/libavcodec.xcframework",
-        "SDK/FFmpeg/libavutil.xcframework",
-        "SDK/FFmpeg/libavformat.xcframework",
-        "SDK/FFmpeg/libavdevice.xcframework",
-        "SDK/slm_remote_iOS.framework"
+        "SDK/rtk/RTKOTASDK.xcframework",
+        "SDK/rtk/RTKLEFoundation.xcframework",
+        "SDK/rtk/RTKRealChatConnection.xcframework",
+        "SDK/rtk/RTKAudioStreaming.xcframework",
+        "SDK/rtk/libRTKCompression.xcframework"
+      ]
+    },
+    {
+      "name": "HS_libs",
+      "vendored_frameworks": [
+        "SDK/hs/SCompressLib.framework",
+        "SDK/hs/opus.framework",
+        "SDK/hs/FFmpeg/libavutil.xcframework",
+        "SDK/hs/FFmpeg/libswresample.xcframework",
+        "SDK/hs/FFmpeg/libswscale.xcframework",
+        "SDK/hs/FFmpeg/libavcodec.xcframework",
+        "SDK/hs/FFmpeg/libavformat.xcframework",
+        "SDK/hs/FFmpeg/libavfilter.xcframework",
+        "SDK/hs/FFmpeg/libavdevice.xcframework",
+        "SDK/hs/FFmpeg/ffmpegkit.xcframework",
+        "SDK/hs/slm_remote_iOS.framework"
+      ]
+    },
+    {
+      "name": "Pay_libs",
+      "vendored_frameworks": [
+        "SDK/pay/SecoraWalletSDK.framework",
+        "SDK/pay/SecoraWearableSDK.framework",
+        "SDK/pay/iWearable.framework"
       ]
     }
   ]

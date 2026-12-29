@@ -17,7 +17,9 @@
         textLabel.backgroundColor = UIColorClear;
         [self addSubview:textLabel];
         self.textLabel = textLabel;
-        textLabel.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 10, 0, 10));
+        [textLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(self).insets(UIEdgeInsetsMake(0, 10, 0, 10));
+        }];
     }
     return self;
 }

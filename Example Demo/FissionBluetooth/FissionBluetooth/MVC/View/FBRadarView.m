@@ -38,14 +38,19 @@
 */
 - (void)UI {
     self.avatarWrapView = UIView.new;
-    self.avatarWrapView.frame = CGRectMake(CGFloatGetCenter(CGRectGetWidth(self.bounds), RippleAnimationAvatarSize.width), CGFloatGetCenter(CGRectGetWidth(self.bounds), RippleAnimationAvatarSize.height), RippleAnimationAvatarSize.width, RippleAnimationAvatarSize.height);
     [self addSubview:self.avatarWrapView];
+    [self.avatarWrapView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.center.equalTo(self);
+        make.size.mas_equalTo(RippleAnimationAvatarSize);
+    }];
     
     self.avatarImageView = [[UIImageView alloc] initWithImage:UIImageMake(@"ic_color_radar")];
     self.avatarImageView.contentMode = UIViewContentModeScaleAspectFill;
     self.avatarImageView.clipsToBounds = YES;
-    self.avatarImageView.frame = self.avatarWrapView.bounds;
     [self.avatarWrapView addSubview:self.avatarImageView];
+    [self.avatarImageView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(self.avatarWrapView);
+    }];
     
     self.avatarImageView.layer.cornerRadius = RippleAnimationAvatarSize.height / 2;
     

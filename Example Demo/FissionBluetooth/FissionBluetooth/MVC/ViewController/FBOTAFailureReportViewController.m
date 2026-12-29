@@ -22,7 +22,7 @@ static NSString *UITableViewHeaderFooterViewID = @"UITableViewHeaderFooterView";
     // Do any additional setup after loading the view.
     self.navigationItem.title = [NSString stringWithFormat:@"%@(%ld)", LWLocalizbleString(@"Fail"), self.failureSource.count];
     
-    UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, SCREEN_HEIGHT-NavigationContentTop) style:UITableViewStylePlain];
+    UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     tableView.dataSource = self;
     tableView.delegate = self;
@@ -30,6 +30,10 @@ static NSString *UITableViewHeaderFooterViewID = @"UITableViewHeaderFooterView";
     [tableView registerNib:[UINib nibWithNibName:FBOTAFailureReportCellID bundle:nil] forCellReuseIdentifier:FBOTAFailureReportCellID];
     [tableView registerClass:UITableViewHeaderFooterView.class forHeaderFooterViewReuseIdentifier:UITableViewHeaderFooterViewID];
     [self.view addSubview:tableView];
+    [tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight);
+    }];
 }
 
 /*

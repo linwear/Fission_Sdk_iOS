@@ -59,7 +59,7 @@
     UIBarButtonItem *rightBar = [[UIBarButtonItem alloc] initWithImage:UIImageMake(@"ic_linear_refresh") style:UIBarButtonItemStylePlain target:self action:@selector(resetting)];
     [self.navigationItem setRightBarButtonItem:rightBar animated:YES];
 
-    UIScrollView *scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, SCREEN_HEIGHT-NavigationContentTop-100)];
+    UIScrollView *scrollView = UIScrollView.new;
     scrollView.backgroundColor = UIColorClear;
     [self.view addSubview:scrollView];
     self.scrollView = scrollView;
@@ -67,7 +67,15 @@
     UIView *tool = UIView.new;
     tool.backgroundColor = UIColorClear;
     [self.view addSubview:tool];
-    tool.sd_layout.leftEqualToView(self.view).rightEqualToView(self.view).bottomEqualToView(self.view).heightIs(100);
+    [tool mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(self.view);
+        make.height.mas_equalTo(100);
+    }];
+    [scrollView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight);
+        make.bottom.equalTo(tool.mas_top);
+    }];
     
     // 同步
     QMUIButton *mainButton = [QMUIButton buttonWithType:UIButtonTypeCustom];
@@ -78,13 +86,22 @@
     mainButton.cornerRadius = 24;
     [tool addSubview:mainButton];
     [mainButton addTarget:self action:@selector(butClick) forControlEvents:UIControlEventTouchUpInside];
-    mainButton.sd_layout.leftSpaceToView(tool, 60).rightSpaceToView(tool, 60).heightIs(48).centerYEqualToView(tool);
+    [mainButton mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(60);
+        make.right.mas_equalTo(-60);
+        make.height.mas_equalTo(48);
+        make.centerY.equalTo(tool);
+    }];
     
     
     // 预览图
-    FBCustomDialHeadView *customDialHeadView = [[FBCustomDialHeadView alloc] initWithFrame:CGRectMake(0, 0, SCREEN_WIDTH, 0.0)]; // 内自算高度
+    FBCustomDialHeadView *customDialHeadView = [[FBCustomDialHeadView alloc] initWithFrame:CGRectZero];
     customDialHeadView.backgroundColor = self.view.backgroundColor;
     [scrollView addSubview:customDialHeadView];
+    [customDialHeadView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.left.right.equalTo(scrollView);
+        make.width.equalTo(scrollView);
+    }];
     self.customDialHeadView = customDialHeadView;
         
     self.selectSoures = NSMutableArray.array;
@@ -107,7 +124,7 @@
     }
     
 
-    JXCategoryTitleView *categoryView = [[JXCategoryTitleView alloc] initWithFrame:CGRectMake(0, CGRectGetMaxY(customDialHeadView.frame), SCREEN_WIDTH, 60)];
+    JXCategoryTitleView *categoryView = [[JXCategoryTitleView alloc] initWithFrame:CGRectZero];
     categoryView.backgroundColor = self.view.backgroundColor;
     categoryView.titleLabelZoomEnabled = YES;
     categoryView.titles = titleArray;
@@ -120,16 +137,26 @@
     categoryView.averageCellSpacingEnabled = NO;
     categoryView.delegate = self;
     [scrollView addSubview:categoryView];
+    [categoryView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(customDialHeadView.mas_bottom);
+        make.left.right.equalTo(scrollView);
+        make.width.equalTo(scrollView);
+        make.height.mas_equalTo(60);
+    }];
 
     JXCategoryListContainerView *listContainerView = [[JXCategoryListContainerView alloc] initWithType:JXCategoryListContainerType_CollectionView delegate:self];
-    listContainerView.frame = CGRectMake(0, CGRectGetMaxY(categoryView.frame), SCREEN_WIDTH, 200);
     [scrollView addSubview:listContainerView];
+    [listContainerView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(categoryView.mas_bottom);
+        make.left.right.bottom.equalTo(scrollView);
+        make.width.equalTo(scrollView);
+        make.height.mas_equalTo(200);
+    }];
     self.listContainerView = listContainerView;
     //关联到categoryView
     categoryView.listContainer = listContainerView;
     
     // scrollView区域自适应
-    [scrollView setupAutoContentSizeWithBottomView:listContainerView bottomMargin:0];
 }
 
 #pragma mark - 是否恢复默认
@@ -274,8 +301,9 @@
         if (weakSelf.selectListType != listType || updateHeight <= 0) return;
         
         // 更新scrollView内容高度
-        weakSelf.listContainerView.height = updateHeight;
-        [weakSelf.scrollView setupAutoContentSizeWithBottomView:weakSelf.listContainerView bottomMargin:0.0];
+        [weakSelf.listContainerView mas_updateConstraints:^(MASConstraintMaker *make) {
+            make.height.mas_equalTo(updateHeight);
+        }];
     } dynamicSelectionBlock:^(FBCustomDialDynamicSelection dynamicSelection, FBCustomDialSoures * _Nonnull item) {
         
         // 刷新空间占用数量

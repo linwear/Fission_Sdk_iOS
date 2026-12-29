@@ -13,6 +13,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view.
     
+    FBBaseNavigationHeight.sharedInstance.height = self.navigationBar.height;
 }
 
 /*
@@ -24,5 +25,21 @@
  // Pass the selected object to the new view controller.
  }
  */
+
+@end
+
+
+@implementation FBBaseNavigationHeight
+
++ (instancetype)sharedInstance
+{
+    static FBBaseNavigationHeight *instance = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        instance = [FBBaseNavigationHeight new];
+    });
+
+    return instance;
+}
 
 @end

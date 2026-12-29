@@ -49,7 +49,7 @@
     
     [self setNaviRigBar];
     
-    UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, SCREEN_HEIGHT-NavigationContentTop-100) style:UITableViewStylePlain];
+    UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     tableView.delegate = self;
     tableView.dataSource = self;
     [tableView registerNib:[UINib nibWithNibName:@"LWPersonCell" bundle:nil] forCellReuseIdentifier:@"LWPersonCell"];
@@ -61,6 +61,11 @@
         tableView.sectionHeaderTopPadding = 0;
     }
     [self.view addSubview:tableView];
+    [tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight);
+        make.bottom.mas_equalTo(-100);
+    }];
     self.tableView = tableView;
     
     // 完成
@@ -72,7 +77,12 @@
     doneBut.cornerRadius = 24;
     [self.view addSubview:doneBut];
     [doneBut addTarget:self action:@selector(doneButClick) forControlEvents:UIControlEventTouchUpInside];
-    doneBut.sd_layout.leftSpaceToView(self.view, 60).rightSpaceToView(self.view, 60).bottomSpaceToView(self.view, 34).heightIs(48);
+    [doneBut mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(60);
+        make.right.mas_equalTo(-60);
+        make.bottom.mas_equalTo(-34);
+        make.height.mas_equalTo(48);
+    }];
     
     // 数据源加载
     [self getContacts];

@@ -16,7 +16,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface UIAlertObject : NSObject
 
-+ (void)presentAlertTitle:(nullable NSString *)title message:(nullable NSString *)message cancel:(nullable NSString *)cancel sure:(nullable NSString *)sure block:(void (^)(AlertClickType clickType))block;
++ (void)presentAlertTitle:(nullable NSString *)title message:(nullable NSString *)message cancel:(nullable NSString *)cancel sure:(nullable NSString *)sure block:(void (^_Nullable)(AlertClickType clickType))block;
 
 @end
 

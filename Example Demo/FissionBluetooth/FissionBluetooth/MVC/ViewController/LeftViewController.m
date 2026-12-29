@@ -26,23 +26,31 @@
     // Do any additional setup after loading the view.
     self.view.backgroundColor = UIColorClear;
     
-    UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectMake(0, 0, SCREEN_WIDTH*0.75, SCREEN_HEIGHT) style:UITableViewStylePlain];
+    UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     tableView.backgroundColor = UIColorClear;
     tableView.delegate = self;
     tableView.dataSource = self;
     tableView.rowHeight = 52;
     tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     [self.view addSubview:tableView];
+    [tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.top.bottom.equalTo(self.view);
+        make.width.equalTo(self.view).multipliedBy(0.75);
+    }];
     [tableView registerClass:UITableViewCell.class forCellReuseIdentifier:@"LeftViewControllerCell"];
     self.tableView = tableView;
     
-    UIView *headView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.width, tableView.width-NavigationContentTop)];
+    UIView *headView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, SCREEN_WIDTH*0.75, SCREEN_WIDTH*0.75-FBNavigationBarHeight)];
     headView.backgroundColor = UIColorClear;
     
     UIImageView *headImage = [[UIImageView alloc] initWithImage:Tools.appIcon];
+    headImage.layer.cornerRadius = 8;
+    headImage.layer.masksToBounds = YES;
     [headView addSubview:headImage];
-    headImage.sd_layout.centerXEqualToView(headView).centerYEqualToView(headView).widthIs(80).heightIs(80);
-    headImage.sd_cornerRadius = @(8);
+    [headImage mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.center.equalTo(headView);
+        make.width.height.mas_equalTo(80);
+    }];
     headImage.layer.borderWidth = 2;
     headImage.layer.borderColor = UIColorWhite.CGColor;
     self.tableView.tableHeaderView = headView;
@@ -105,7 +113,6 @@
             if (clickType == AlertClickType_Sure) {
                 
                 [NSObject showLoading:LWLocalizbleString(@"Loading...")];
-                
                 [FBAtCommand.sharedInstance fbUnbindDeviceRequest:nil withBlock:^(NSError * _Nullable error) {
                     
                     [NSObject dismiss];

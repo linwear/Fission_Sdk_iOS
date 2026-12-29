@@ -18,11 +18,6 @@
 #import "BRDatePickerView+BR.h"
 #import "BRDatePickerView.h"
 #import "NSDate+BRPickerView.h"
-#import "BRAddressModel.h"
-#import "BRAddressPickerView.h"
-#import "BRBaseView.h"
-#import "BRResultModel.h"
-#import "BRStringPickerView.h"
 #import "BRTextModel.h"
 #import "BRTextPickerView.h"
 

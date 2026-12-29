@@ -1,5 +1,5 @@
 PODS:
-  - AAChartKit (9.2.0)
+  - AAChartKit (10.0.0)
   - AFNetworking (4.0.1):
     - AFNetworking/NSURLSession (= 4.0.1)
     - AFNetworking/Reachability (= 4.0.1)
@@ -15,46 +15,130 @@ PODS:
   - AFNetworking/Serialization (4.0.1)
   - AFNetworking/UIKit (4.0.1):
     - AFNetworking/NSURLSession
-  - BRPickerView (2.9.1):
-    - BRPickerView/All (= 2.9.1)
-  - BRPickerView/All (2.9.1):
-    - BRPickerView/Default
-    - BRPickerView/Deprecated
-  - BRPickerView/Core (2.9.1)
-  - BRPickerView/DatePicker (2.9.1):
+  - BRPickerView (3.0.0):
+    - BRPickerView/Default (= 3.0.0)
+  - BRPickerView/Core (3.0.0)
+  - BRPickerView/DatePicker (3.0.0):
     - BRPickerView/Core
-  - BRPickerView/Default (2.9.1):
+  - BRPickerView/Default (3.0.0):
     - BRPickerView/DatePicker
     - BRPickerView/TextPicker
-  - BRPickerView/Deprecated (2.9.1):
-    - BRPickerView/Core
-    - BRPickerView/Deprecated/AddressPickerView (= 2.9.1)
-    - BRPickerView/Deprecated/Base (= 2.9.1)
-    - BRPickerView/Deprecated/StringPickerView (= 2.9.1)
-  - BRPickerView/Deprecated/AddressPickerView (2.9.1):
-    - BRPickerView/Core
-    - BRPickerView/Deprecated/Base
-  - BRPickerView/Deprecated/Base (2.9.1):
-    - BRPickerView/Core
-  - BRPickerView/Deprecated/StringPickerView (2.9.1):
-    - BRPickerView/Core
-    - BRPickerView/Deprecated/Base
-  - BRPickerView/TextPicker (2.9.1):
+  - BRPickerView/TextPicker (3.0.0):
     - BRPickerView/Core
   - CHIPageControl/Fresno (0.2)
-  - CocoaLumberjack (3.8.5):
-    - CocoaLumberjack/Core (= 3.8.5)
-  - CocoaLumberjack/Core (3.8.5)
+  - CocoaLumberjack (3.10.0):
+    - CocoaLumberjack/Core (= 3.10.0)
+  - CocoaLumberjack/Core (3.10.0)
   - CWLateralSlide (1.6.5)
-  - Fission_Sdk_iOS (3.3.6):
-    - Fission_Sdk_iOS/AllDependencys (= 3.3.6)
-    - Fission_Sdk_iOS/Headers (= 3.3.6)
-    - Protobuf
-  - Fission_Sdk_iOS/AllDependencys (3.3.6):
-    - Protobuf
-  - Fission_Sdk_iOS/Headers (3.3.6):
-    - Protobuf
+  - Firebase/Core (10.29.0):
+    - Firebase/CoreOnly
+    - FirebaseAnalytics (~> 10.29.0)
+  - Firebase/CoreOnly (10.29.0):
+    - FirebaseCore (= 10.29.0)
+  - Firebase/Messaging (10.29.0):
+    - Firebase/CoreOnly
+    - FirebaseMessaging (~> 10.29.0)
+  - FirebaseAnalytics (10.29.0):
+    - FirebaseAnalytics/AdIdSupport (= 10.29.0)
+    - FirebaseCore (~> 10.0)
+    - FirebaseInstallations (~> 10.0)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.11)
+    - GoogleUtilities/MethodSwizzler (~> 7.11)
+    - GoogleUtilities/Network (~> 7.11)
+    - "GoogleUtilities/NSData+zlib (~> 7.11)"
+    - nanopb (< 2.30911.0, >= 2.30908.0)
+  - FirebaseAnalytics/AdIdSupport (10.29.0):
+    - FirebaseCore (~> 10.0)
+    - FirebaseInstallations (~> 10.0)
+    - GoogleAppMeasurement (= 10.29.0)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.11)
+    - GoogleUtilities/MethodSwizzler (~> 7.11)
+    - GoogleUtilities/Network (~> 7.11)
+    - "GoogleUtilities/NSData+zlib (~> 7.11)"
+    - nanopb (< 2.30911.0, >= 2.30908.0)
+  - FirebaseCore (10.29.0):
+    - FirebaseCoreInternal (~> 10.0)
+    - GoogleUtilities/Environment (~> 7.12)
+    - GoogleUtilities/Logger (~> 7.12)
+  - FirebaseCoreInternal (10.29.0):
+    - "GoogleUtilities/NSData+zlib (~> 7.8)"
+  - FirebaseInstallations (10.29.0):
+    - FirebaseCore (~> 10.0)
+    - GoogleUtilities/Environment (~> 7.8)
+    - GoogleUtilities/UserDefaults (~> 7.8)
+    - PromisesObjC (~> 2.1)
+  - FirebaseMessaging (10.29.0):
+    - FirebaseCore (~> 10.0)
+    - FirebaseInstallations (~> 10.0)
+    - GoogleDataTransport (~> 9.3)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.8)
+    - GoogleUtilities/Environment (~> 7.8)
+    - GoogleUtilities/Reachability (~> 7.8)
+    - GoogleUtilities/UserDefaults (~> 7.8)
+    - nanopb (< 2.30911.0, >= 2.30908.0)
+  - Fission_Sdk_iOS/Core (4.0.0):
+    - Protobuf (~> 3.29)
+  - Fission_Sdk_iOS/Pay (4.0.0):
+    - Fission_Sdk_iOS/Core
+    - Fission_Sdk_iOS/Pay_libs
+  - Fission_Sdk_iOS/Pay_libs (4.0.0)
+  - Fission_Sdk_iOS/RTK (4.0.0):
+    - Fission_Sdk_iOS/Core
+    - Fission_Sdk_iOS/RTK_libs
+  - Fission_Sdk_iOS/RTK_libs (4.0.0)
   - FSCalendar (2.8.4)
+  - GoogleAppMeasurement (10.29.0):
+    - GoogleAppMeasurement/AdIdSupport (= 10.29.0)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.11)
+    - GoogleUtilities/MethodSwizzler (~> 7.11)
+    - GoogleUtilities/Network (~> 7.11)
+    - "GoogleUtilities/NSData+zlib (~> 7.11)"
+    - nanopb (< 2.30911.0, >= 2.30908.0)
+  - GoogleAppMeasurement/AdIdSupport (10.29.0):
+    - GoogleAppMeasurement/WithoutAdIdSupport (= 10.29.0)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.11)
+    - GoogleUtilities/MethodSwizzler (~> 7.11)
+    - GoogleUtilities/Network (~> 7.11)
+    - "GoogleUtilities/NSData+zlib (~> 7.11)"
+    - nanopb (< 2.30911.0, >= 2.30908.0)
+  - GoogleAppMeasurement/WithoutAdIdSupport (10.29.0):
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.11)
+    - GoogleUtilities/MethodSwizzler (~> 7.11)
+    - GoogleUtilities/Network (~> 7.11)
+    - "GoogleUtilities/NSData+zlib (~> 7.11)"
+    - nanopb (< 2.30911.0, >= 2.30908.0)
+  - GoogleDataTransport (9.4.1):
+    - GoogleUtilities/Environment (~> 7.7)
+    - nanopb (< 2.30911.0, >= 2.30908.0)
+    - PromisesObjC (< 3.0, >= 1.2)
+  - GoogleUtilities/AppDelegateSwizzler (7.13.3):
+    - GoogleUtilities/Environment
+    - GoogleUtilities/Logger
+    - GoogleUtilities/Network
+    - GoogleUtilities/Privacy
+  - GoogleUtilities/Environment (7.13.3):
+    - GoogleUtilities/Privacy
+    - PromisesObjC (< 3.0, >= 1.2)
+  - GoogleUtilities/Logger (7.13.3):
+    - GoogleUtilities/Environment
+    - GoogleUtilities/Privacy
+  - GoogleUtilities/MethodSwizzler (7.13.3):
+    - GoogleUtilities/Logger
+    - GoogleUtilities/Privacy
+  - GoogleUtilities/Network (7.13.3):
+    - GoogleUtilities/Logger
+    - "GoogleUtilities/NSData+zlib"
+    - GoogleUtilities/Privacy
+    - GoogleUtilities/Reachability
+  - "GoogleUtilities/NSData+zlib (7.13.3)":
+    - GoogleUtilities/Privacy
+  - GoogleUtilities/Privacy (7.13.3)
+  - GoogleUtilities/Reachability (7.13.3):
+    - GoogleUtilities/Logger
+    - GoogleUtilities/Privacy
+  - GoogleUtilities/UserDefaults (7.13.3):
+    - GoogleUtilities/Logger
+    - GoogleUtilities/Privacy
   - IQKeyboardManager (6.5.19)
   - JJException (0.2.13):
     - JJException/All (= 0.2.13)
@@ -78,7 +162,13 @@ PODS:
   - Masonry (1.1.0)
   - MJExtension (3.4.2)
   - MJRefresh (3.7.9)
-  - Protobuf (3.29.5)
+  - nanopb (2.30910.0):
+    - nanopb/decode (= 2.30910.0)
+    - nanopb/encode (= 2.30910.0)
+  - nanopb/decode (2.30910.0)
+  - nanopb/encode (2.30910.0)
+  - PromisesObjC (2.4.1)
+  - Protobuf (3.29.6)
   - QMUIKit (4.8.0):
     - QMUIKit/QMUIComponents (= 4.8.0)
     - QMUIKit/QMUICore (= 4.8.0)
@@ -395,23 +485,22 @@ PODS:
     - QMUIKit/QMUILog
   - QMUIKit/QMUIResources (4.8.0)
   - QMUIKit/QMUIWeakObjectContainer (4.8.0)
-  - Realm (20.0.1):
-    - Realm/Headers (= 20.0.1)
-  - Realm/Headers (20.0.1)
-  - SDAutoLayout (2.2.1)
-  - SDWebImage (5.20.0):
-    - SDWebImage/Core (= 5.20.0)
-  - SDWebImage/Core (5.20.0)
+  - Realm (20.0.6):
+    - Realm/Headers (= 20.0.6)
+  - Realm/Headers (20.0.6)
+  - SDWebImage (5.21.7):
+    - SDWebImage/Core (= 5.21.7)
+  - SDWebImage/Core (5.21.7)
   - SGQRCode (4.1.0)
-  - SSZipArchive (2.4.3)
+  - SSZipArchive (2.6.0)
   - SVProgressHUD (2.3.1):
     - SVProgressHUD/Core (= 2.3.1)
   - SVProgressHUD/Core (2.3.1)
-  - TZImagePickerController (3.8.8):
-    - TZImagePickerController/Basic (= 3.8.8)
-    - TZImagePickerController/Location (= 3.8.8)
-  - TZImagePickerController/Basic (3.8.8)
-  - TZImagePickerController/Location (3.8.8)
+  - TZImagePickerController (3.8.12):
+    - TZImagePickerController/Basic (= 3.8.12)
+    - TZImagePickerController/Location (= 3.8.12)
+  - TZImagePickerController/Basic (3.8.12)
+  - TZImagePickerController/Location (3.8.12)
   - UICountingLabel (1.4.1)
   - ZLCollectionViewFlowLayout (1.4.9)
 
@@ -422,7 +511,10 @@ DEPENDENCIES:
   - CHIPageControl/Fresno
   - CocoaLumberjack
   - CWLateralSlide
-  - Fission_Sdk_iOS (from `https://github.com/linwear/Fission_Sdk_iOS.git`)
+  - Firebase/Core
+  - Firebase/Messaging
+  - Fission_Sdk_iOS/Pay (from `../../`)
+  - Fission_Sdk_iOS/RTK (from `../../`)
   - FSCalendar
   - IQKeyboardManager
   - JJException
@@ -430,9 +522,8 @@ DEPENDENCIES:
   - Masonry
   - MJExtension
   - MJRefresh
-  - QMUIKit (from `https://github.com/wsr1949/QMUI_iOS.git`)
+  - QMUIKit (from `https://github.com/CloudlessMoon/QMUI_iOS.git`)
   - Realm
-  - SDAutoLayout
   - SDWebImage
   - SGQRCode
   - SSZipArchive
@@ -442,22 +533,32 @@ DEPENDENCIES:
   - ZLCollectionViewFlowLayout
 
 SPEC REPOS:
-  https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git:
+  trunk:
     - AFNetworking
     - BRPickerView
     - CHIPageControl
     - CocoaLumberjack
     - CWLateralSlide
+    - Firebase
+    - FirebaseAnalytics
+    - FirebaseCore
+    - FirebaseCoreInternal
+    - FirebaseInstallations
+    - FirebaseMessaging
     - FSCalendar
+    - GoogleAppMeasurement
+    - GoogleDataTransport
+    - GoogleUtilities
     - IQKeyboardManager
     - JJException
     - JXCategoryView
     - Masonry
     - MJExtension
     - MJRefresh
+    - nanopb
+    - PromisesObjC
     - Protobuf
     - Realm
-    - SDAutoLayout
     - SDWebImage
     - SGQRCode
     - SSZipArchive
@@ -470,48 +571,55 @@ EXTERNAL SOURCES:
   AAChartKit:
     :git: https://github.com/AAChartModel/AAChartKit.git
   Fission_Sdk_iOS:
-    :git: https://github.com/linwear/Fission_Sdk_iOS.git
+    :path: "../../"
   QMUIKit:
-    :git: https://github.com/wsr1949/QMUI_iOS.git
+    :git: https://github.com/CloudlessMoon/QMUI_iOS.git
 
 CHECKOUT OPTIONS:
   AAChartKit:
-    :commit: a0e79474d7428e2617e16310a0ad4584f561f081
+    :commit: 20da20e0d61864625de3203cdfdbea32b1d06c22
     :git: https://github.com/AAChartModel/AAChartKit.git
-  Fission_Sdk_iOS:
-    :commit: 7a868c4e4ceb5b2d4a81bbf23ec90abfe3d48b1c
-    :git: https://github.com/linwear/Fission_Sdk_iOS.git
   QMUIKit:
-    :commit: 0de42863214dfc0c9dd63ae3ba2bd323006d0b97
-    :git: https://github.com/wsr1949/QMUI_iOS.git
+    :commit: 6c2a91921d24e8fce03db137f726774187da00a3
+    :git: https://github.com/CloudlessMoon/QMUI_iOS.git
 
 SPEC CHECKSUMS:
-  AAChartKit: e3384633481b9e9727a10859649bef7782467ec2
+  AAChartKit: bc5f4cd72b9e2b15d338e0576408cfbe5744294a
   AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
-  BRPickerView: 6dd69ea2c48e0a0abf1d197a705050e13143ee63
+  BRPickerView: cd2e0e3aa87af062bc7a1b6f78d3dfd5f04f04bb
   CHIPageControl: a787bf7205c9b7e7fbfc412be36c5e8636b68f86
-  CocoaLumberjack: 6a459bc897d6d80bd1b8c78482ec7ad05dffc3f0
+  CocoaLumberjack: 12545b2899dcaeec69b82c27b174042259c1ec27
   CWLateralSlide: 8939c8dea91a24e40d0793553118cb57cd67f64b
-  Fission_Sdk_iOS: 8cc034150443cc3bd928400f3f15ed4805f78c5d
+  Firebase: cec914dab6fd7b1bd8ab56ea07ce4e03dd251c2d
+  FirebaseAnalytics: 23717de130b779aa506e757edb9713d24b6ffeda
+  FirebaseCore: 30e9c1cbe3d38f5f5e75f48bfcea87d7c358ec16
+  FirebaseCoreInternal: df84dd300b561c27d5571684f389bf60b0a5c934
+  FirebaseInstallations: 913cf60d0400ebd5d6b63a28b290372ab44590dd
+  FirebaseMessaging: 7b5d8033e183ab59eb5b852a53201559e976d366
+  Fission_Sdk_iOS: 2055c578170135b7e5a8ab7fe8f771b64fc48862
   FSCalendar: 2d1d0d9398f12d439f55c1fe0f01525b151b8260
+  GoogleAppMeasurement: f9de05ee17401e3355f68e8fc8b5064d429f5918
+  GoogleDataTransport: 6c09b596d841063d76d4288cc2d2f42cc36e1e2a
+  GoogleUtilities: ea963c370a38a8069cc5f7ba4ca849a60b6d7d15
   IQKeyboardManager: c8665b3396bd0b79402b4c573eac345a31c7d485
   JJException: fce490b5c046078709283d38de73fe2f624bc14c
   JXCategoryView: 262d503acea0b1278c79a1c25b7332ffaef4d518
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJExtension: e97d164cb411aa9795cf576093a1fa208b4a8dd8
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
-  Protobuf: 164aea2ae380c3951abdc3e195220c01d17400e0
-  QMUIKit: 525d066263f3b99eed6eca3ecdc0b0ab60df6a66
-  Realm: 9572204903ef28caeb3c03bb30c1147f354ee3e7
-  SDAutoLayout: 8bf6b3bbc8b01f775d4defbb4fda2ace805461be
-  SDWebImage: 73c6079366fea25fa4bb9640d5fb58f0893facd8
+  nanopb: 438bc412db1928dac798aa6fd75726007be04262
+  PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
+  Protobuf: 8d5596f7468be5400861a6bbfb2dfe9d0d1cde34
+  QMUIKit: 3c622fe3c55c0dccfad750634bd9ee5e7ade9a53
+  Realm: e63b3586386f7ab655dc890a9d0878870ebb1837
+  SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
   SGQRCode: 6ad664d63f38f2842503bc5087812c5a3136d924
-  SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
+  SSZipArchive: 8a6ee5677c8e304bebc109e39cf0da91ccef22ea
   SVProgressHUD: 4837c74bdfe2e51e8821c397825996a8d7de6e22
-  TZImagePickerController: d084a7b97c82d387e7669dd86dc9a9057500aacf
+  TZImagePickerController: 3751b9b850d00802e9f4f7bd8e1365ee5c4f0990
   UICountingLabel: faf890b505d96312e324a86718f031fafffb0ccb
   ZLCollectionViewFlowLayout: c99024652ce9f0c57d33ab53052c9b85e4a936b7
 
-PODFILE CHECKSUM: 94bf3e20b5c218fd3e7df755e6bff56761f9b928
+PODFILE CHECKSUM: 3128fe0c8e13475f9ab420f80b591ebe53a5a540
 
 COCOAPODS: 1.16.2

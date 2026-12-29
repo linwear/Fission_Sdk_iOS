@@ -1,0 +1,195 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "iWearable",
+    "printedName": "iWearable",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "iWearable",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "IWearable",
+        "printedName": "IWearable",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "connect",
+            "printedName": "connect()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:9iWearable9IWearableP7connectyyYaKF",
+            "mangledName": "$s9iWearable9IWearableP7connectyyYaKF",
+            "moduleName": "iWearable",
+            "genericSig": "<τ_0_0 where τ_0_0 : iWearable.IWearable>",
+            "sugared_genericSig": "<Self where Self : iWearable.IWearable>",
+            "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "transceive",
+            "printedName": "transceive(apdu:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:9iWearable9IWearableP10transceive4apdu10Foundation4DataVAH_tYaKF",
+            "mangledName": "$s9iWearable9IWearableP10transceive4apdu10Foundation4DataVAH_tYaKF",
+            "moduleName": "iWearable",
+            "genericSig": "<τ_0_0 where τ_0_0 : iWearable.IWearable>",
+            "sugared_genericSig": "<Self where Self : iWearable.IWearable>",
+            "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "disconnect",
+            "printedName": "disconnect()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:9iWearable9IWearableP10disconnectyyYaKF",
+            "mangledName": "$s9iWearable9IWearableP10disconnectyyYaKF",
+            "moduleName": "iWearable",
+            "genericSig": "<τ_0_0 where τ_0_0 : iWearable.IWearable>",
+            "sugared_genericSig": "<Self where Self : iWearable.IWearable>",
+            "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "isConnected",
+            "printedName": "isConnected",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:9iWearable9IWearableP11isConnectedSbvp",
+            "mangledName": "$s9iWearable9IWearableP11isConnectedSbvp",
+            "moduleName": "iWearable",
+            "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:9iWearable9IWearableP11isConnectedSbvg",
+                "mangledName": "$s9iWearable9IWearableP11isConnectedSbvg",
+                "moduleName": "iWearable",
+                "genericSig": "<τ_0_0 where τ_0_0 : iWearable.IWearable>",
+                "sugared_genericSig": "<Self where Self : iWearable.IWearable>",
+                "protocolReq": true,
+                "reqNewWitnessTableEntry": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:9iWearable9IWearableP",
+        "mangledName": "$s9iWearable9IWearableP",
+        "moduleName": "iWearable",
+        "genericSig": "<τ_0_0 : AnyObject, τ_0_0 : Swift.Sendable>",
+        "sugared_genericSig": "<Self : AnyObject, Self : Swift.Sendable>",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": []
+}

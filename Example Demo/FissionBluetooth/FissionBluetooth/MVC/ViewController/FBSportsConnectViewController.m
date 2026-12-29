@@ -41,8 +41,13 @@
     WeakSelf(self);
     
     // 可视数据
-    LWMotionDataView *motionDataView = [[LWMotionDataView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, 300)];
+    LWMotionDataView *motionDataView = [[LWMotionDataView alloc] initWithFrame:CGRectZero];
     [self.view addSubview:motionDataView];
+    [motionDataView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.top.mas_equalTo(FBNavigationBarHeight);
+        make.height.mas_equalTo(300);
+    }];
     self.motionDataView = motionDataView;
     
     //左边按钮
@@ -51,9 +56,12 @@
         [weakSelf continueBtnClick:YES];
         
     }];
-    _leftBtn.left = SCREEN_WIDTH / 6;
-    _leftBtn.bottom = SCREEN_HEIGHT - 60;
     [self.view addSubview:_leftBtn];
+    [_leftBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.size.mas_equalTo(CGSizeMake(85, 85));
+        make.bottom.mas_equalTo(-60);
+        make.centerX.equalTo(self.view);
+    }];
     
     
     //右边按钮
@@ -61,9 +69,12 @@
         //点击事件
         [weakSelf endBtnClick:YES];
     }];
-    _rightBtn.right = SCREEN_WIDTH - SCREEN_WIDTH / 6;
-    _rightBtn.bottom = SCREEN_HEIGHT - 60;
     [self.view addSubview:_rightBtn];
+    [_rightBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.size.mas_equalTo(CGSizeMake(85, 85));
+        make.bottom.mas_equalTo(-60);
+        make.centerX.equalTo(self.view);
+    }];
     
     
     //暂停按钮
@@ -71,15 +82,17 @@
         //点击事件
         [weakSelf pauseBtnClick:YES];
     }];
-    _pauseBtn.centerX = self.view.centerX;
-    _pauseBtn.bottom = SCREEN_HEIGHT - 60;
     _pauseBtn.alpha = 0 ;
     _pauseBtn.transform = CGAffineTransformMakeScale(0.3,0.3);
     [self.view addSubview:_pauseBtn];
+    [_pauseBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.size.mas_equalTo(CGSizeMake(85, 85));
+        make.bottom.mas_equalTo(-60);
+        make.centerX.equalTo(self.view);
+    }];
     
     
     // 初始化按钮状态
-    weakSelf.leftBtn.centerX = weakSelf.rightBtn.centerX = weakSelf.view.centerX;
     weakSelf.leftBtn.alpha = weakSelf.rightBtn.alpha = 0;
     weakSelf.pauseBtn.alpha = 1;
     weakSelf.pauseBtn.transform = CGAffineTransformIdentity;
@@ -227,8 +240,14 @@
 #pragma mark ————— 继续按钮点击 —————
 -(void)continueBtnClick:(BOOL)isAPPClick {
     WeakSelf(self);
-    [UIView animateWithDuration:0.2 delay:0 usingSpringWithDamping:0.9 initialSpringVelocity:10 options:0 animations:^{
-        weakSelf.leftBtn.centerX = weakSelf.rightBtn.centerX = weakSelf.view.centerX;
+        [UIView animateWithDuration:0.2 delay:0 usingSpringWithDamping:0.9 initialSpringVelocity:10 options:0 animations:^{
+        [weakSelf.leftBtn mas_updateConstraints:^(MASConstraintMaker *make) {
+            make.centerX.equalTo(weakSelf.view);
+        }];
+        [weakSelf.rightBtn mas_updateConstraints:^(MASConstraintMaker *make) {
+            make.centerX.equalTo(weakSelf.view);
+        }];
+        [weakSelf.view layoutIfNeeded];
         weakSelf.leftBtn.alpha = weakSelf.rightBtn.alpha = 0;
     } completion:^(BOOL finished) {
         [UIView animateWithDuration:0.3 animations:^{
@@ -257,8 +276,13 @@
         weakSelf.pauseBtn.transform = CGAffineTransformMakeScale(0.3,0.3);
         [UIView animateWithDuration:0.5 delay:0 usingSpringWithDamping:0.4 initialSpringVelocity:20 options:0 animations:^{
             weakSelf.leftBtn.alpha = weakSelf.rightBtn.alpha = 1;
-            weakSelf.leftBtn.left = SCREEN_WIDTH / 6;
-            weakSelf.rightBtn.right = SCREEN_WIDTH - SCREEN_WIDTH / 6;
+            [weakSelf.leftBtn mas_updateConstraints:^(MASConstraintMaker *make) {
+                make.centerX.equalTo(weakSelf.view).offset(SCREEN_WIDTH / 6.0 + 42.5 - SCREEN_WIDTH / 2.0);
+            }];
+            [weakSelf.rightBtn mas_updateConstraints:^(MASConstraintMaker *make) {
+                make.centerX.equalTo(weakSelf.view).offset((SCREEN_WIDTH - SCREEN_WIDTH / 6.0 - 42.5) - SCREEN_WIDTH / 2.0);
+            }];
+            [weakSelf.view layoutIfNeeded];
         } completion:nil];
     }];
     

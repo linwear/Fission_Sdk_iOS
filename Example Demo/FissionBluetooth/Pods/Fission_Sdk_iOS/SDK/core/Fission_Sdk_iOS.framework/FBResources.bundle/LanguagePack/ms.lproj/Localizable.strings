@@ -1,0 +1,177 @@
+/* 
+  Localizable.strings
+  Fission_Sdk_iOS
+
+  Created by 裂变智能 on 2021/4/1.
+  
+*/
+
+//****************************** 🇲🇾马来西亚语 ******************************
+
+/**
+ FBAtCommand
+ */
+"蓝牙未打开或不支持" = "Bluetooth dimatikan atau tidak disokong";
+"尚未连接到设备" = "Tiada peranti disambungkan";
+"设备尚未初始化完成" = "Peranti belum selesai dimulakan";
+"写指令失败，或缺少连接参数" = "Gagal menghantar arahan, atau parameter sambungan tiada";
+"应答超时" = "Respons tamat masa";
+"AT指令异常，无效指令/无效参数" = "Ralat arahan AT: arahan atau parameter tidak sah";
+"参数错误，UTC时间设置不能为0" = "Ralat parameter: masa UTC tidak boleh 0";
+"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Ralat parameter: zon waktu mestilah dalam julat -1440 hingga +1440";
+"数据长度错误" = "Panjang data tidak betul";
+"设备连接超时" = "Sambungan peranti tamat masa";
+"数据写入失败" = "Gagal menulis data";
+
+"执行失败，低压无法执行" = "Gagal: bateri jam tangan terlalu lemah";
+"指令状态错误" = "Keadaan arahan tidak betul";
+"常规运动中，请先停止当前运动" = "Senaman sedang berlangsung. Hentikannya dahulu";
+"正在通话中，无法执行此指令" = "Arahan ini tidak tersedia semasa panggilan";
+"手表取消开启运动" = "Permulaan senaman dibatalkan pada jam tangan";
+"本地无此运动信息" = "Senaman ini tidak ditemui pada peranti";
+"当前设备不支持此功能" = "Peranti ini tidak menyokong ciri ini";
+
+/**
+ FBBgCommand
+ */
+"参数错误，开始查询时间不能大于结束查询时间" = "Ralat parameter: masa mula pertanyaan tidak boleh lebih lewat daripada masa tamat";
+
+"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Ralat parameter: ID pengguna mestilah lebih besar daripada 0 dan lebih kecil daripada 0xFFFFFFFF (4294967295)";
+"参数错误，用户昵称设置长度需小于32字节" = "Ralat parameter: nama panggilan mestilah lebih pendek daripada 32 bait";
+"参数错误，用户身高设置需大于100cm，小于250cm" = "Ralat parameter: ketinggian mestilah lebih daripada 100 cm dan kurang daripada 250 cm";
+"参数错误，用户体重设置需大于30kg，小于250kg" = "Ralat parameter: berat badan mestilah lebih daripada 30 kg dan kurang daripada 250 kg";
+"参数错误，用户年龄设置需大于5岁，小于130岁" = "Ralat parameter: umur mestilah lebih daripada 5 tahun dan kurang daripada 130 tahun";
+"参数错误，用户步幅设置需大于40，小于90" = "Ralat parameter: panjang langkah mestilah lebih daripada 40 dan kurang daripada 90";
+
+"参数错误，序号ID设置需大于等于0，小于等于%d" = "Ralat parameter: ID mestilah dalam julat 0 hingga %d";
+"参数错误，描述内容设置长度需小于24字节" = "Ralat parameter: penerangan mestilah lebih pendek daripada 24 bait";
+"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Ralat parameter: tarikh dan masa tidak boleh kosong. Format: YYYY-MM-dd HH:mm";
+"参数错误，时间设置不能为空，格式：HH:mm" = "Ralat parameter: masa tidak boleh kosong. Format: HH:mm";
+"参数错误，星期未选择" = "Ralat parameter: tiada hari dipilih";
+"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Ralat parameter: pilih sekurang-kurangnya satu hari (Ahad, Isnin, Selasa, Rabu, Khamis, Jumaat, Sabtu)";
+
+"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Ralat parameter: masa mula mestilah dinyatakan dalam minit dari tengah malam (0 hingga 1440)";
+"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Ralat parameter: masa tamat mestilah dinyatakan dalam minit dari tengah malam (0 hingga 1440)";
+"参数错误，起始时间需小于结束时间" = "Ralat parameter: masa mula mestilah lebih awal daripada masa tamat";
+"参数错误，检测时间需大于0" = "Ralat parameter: tempoh pengesanan mestilah lebih daripada 0";
+"参数错误，目标步数需大于0" = "Ralat parameter: sasaran langkah mestilah lebih daripada 0";
+
+"参数错误，目标卡路里消耗需大于0" = "Ralat parameter: sasaran kalori mestilah lebih daripada 0";
+"参数错误，目标里程数需大于0" = "Ralat parameter: sasaran jarak mestilah lebih daripada 0";
+"参数错误，目标运动时间需大于0" = "Ralat parameter: sasaran masa senaman mestilah lebih daripada 0";
+
+"参数错误，天气数据推送至少一天，最多%d天" = "Ralat parameter: data cuaca mestilah meliputi sekurang-kurangnya 1 hari dan selebih-lebihnya %d hari";
+"参数错误，序号设置值范围0-%d" = "Ralat parameter: indeks mestilah dalam julat 0-%d";
+
+"参数错误，提前提醒天数，范围为1-3天" = "Ralat parameter: peringatan awal mestilah 1-3 hari sebelumnya";
+"参数错误，经期天数，范围为3-15天" = "Ralat parameter: tempoh haid mestilah 3-15 hari";
+"参数错误，经期周期天数，范围为17-60天" = "Ralat parameter: panjang kitaran haid mestilah 17-60 hari";
+"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "Ralat parameter: tarikh haid terakhir tidak sah. Tahun mestilah tahun lepas atau tahun ini, bulan 1-12 dan hari 1-31";
+"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Ralat parameter: masa peringatan tidak sah. Jam mestilah 0-23 dan minit 0-59";
+
+"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Ralat parameter: had atas amaran kadar denyutan jantung mestilah dalam julat 30 hingga 200";
+"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Ralat parameter: had bawah amaran kadar denyutan jantung mestilah dalam julat 30 hingga 200";
+"参数错误，心率提醒下限值需小于心率提醒上限值" = "Ralat parameter: had bawah amaran kadar denyutan jantung mestilah lebih rendah daripada had atas";
+"参数错误，心率值连续超标次数不能小于1" = "Ralat parameter: bilangan bacaan kadar denyutan jantung di luar had secara berturut-turut tidak boleh kurang daripada 1";
+
+"参数错误，联系人最多不能超过%d个" = "Ralat parameter: bilangan kenalan tidak boleh melebihi %d";
+
+"空间不足" = "Ruang storan tidak mencukupi";
+"执行失败" = "Operasi gagal";
+"失败，数据校验未通过" = "Gagal: data tidak lulus pengesahan";
+"数据无效(格式错误)" = "Data tidak sah (format salah)";
+"通信中(系统忙)" = "Komunikasi sedang berlangsung (sistem sibuk)";
+"无效指令" = "Arahan tidak sah";
+"协议版本不符" = "Versi protokol tidak sepadan";
+"收到正确的结果" = "Hasil yang betul telah diterima";
+"数据错误" = "Ralat data";
+"接收超时" = "Penerimaan tamat masa";
+"内存超出" = "Memori tidak mencukupi";
+"校验和错误" = "Ralat hasil tambah semak";
+"参数错误" = "Ralat parameter";
+"数据长度错误" = "Panjang data tidak betul";
+"未知的错误" = "Ralat tidak diketahui";
+
+"没有卡片" = "Tiada kad";
+"无激活的卡片" = "Tiada kad aktif";
+"已有相同 ID 的卡片" = "Kad dengan ID ini sudah wujud";
+"没有此 ID 的卡片" = "Tiada kad dengan ID ini";
+"创建卡片失败" = "Gagal mencipta kad";
+"删除卡片失败" = "Gagal memadamkan kad";
+"卡片已满" = "Bilangan maksimum kad telah dicapai";
+
+/**
+ FBBluetoothOTA
+ */
+"参数错误，bin文件错误" = "Ralat parameter: fail bin tidak sah";
+"当前连接的设备OTA升级不可用" = "Kemas kini OTA tidak tersedia untuk peranti yang disambungkan";
+"OTA升级失败，切换到OTA mode失败" = "Kemas kini OTA gagal: tidak dapat beralih ke mod OTA";
+"OTA升级失败，不支持普通升级" = "Kemas kini OTA gagal: kemas kini biasa tidak disokong";
+"OTA升级失败，不支持静默升级" = "Kemas kini OTA gagal: kemas kini di latar belakang tidak disokong";
+"手表电量低于30%" = "Bateri jam tangan di bawah 30%";
+
+"正在同步数据，请稍后重试..." = "Data sedang disegerakkan. Sila cuba lagi nanti...";
+"空间不足禁止推送文件" = "Ruang storan tidak mencukupi untuk menghantar fail";
+"适配号错误禁止升级" = "Kemas kini tidak dibenarkan: nombor keserasian peranti tidak sepadan";
+"设备处于禁止OTA状态，请稍后重试..." = "Kemas kini OTA tidak dibenarkan pada peranti buat masa ini. Sila cuba lagi nanti...";
+"设备处于运动中，请结束运动后重试..." = "Senaman sedang berlangsung pada peranti. Tamatkannya dan cuba lagi...";
+"参数错误，未找到文件信息" = "Ralat parameter: maklumat fail tidak ditemui";
+
+"网络错误，请检查你的网络" = "Ralat rangkaian. Sila semak sambungan anda";
+
+/* Payment card */
+"PIN须为4位数字" = "PIN mestilah 4 digit";
+"手表保存PIN失败" = "Jam tangan gagal menyimpan PIN";
+"找不到该槽位的卡" = "Tiada kad ditemui dalam slot ini";
+"支付IC上电失败" = "Gagal menghidupkan cip pembayaran";
+"指令编码失败" = "Gagal mengekod arahan";
+"卡片字段不合法" = "Butiran kad tidak sah";
+"卡片不能超过6张" = "Anda boleh menambah hingga 6 kad";
+"脱敏卡号不合法" = "Nombor kad yang disembunyikan sebahagiannya tidak sah";
+"有效期不合法" = "Tarikh tamat tempoh tidak sah";
+"槽位或卡号重复" = "Slot atau nombor kad bertindih";
+"默认卡不能超过一张" = "Hanya satu kad lalai dibenarkan";
+"支付卡片同步失败" = "Gagal menyegerakkan kad pembayaran";
+"未集成支付模块" = "Modul pembayaran belum disepadukan";
+"支付模块失败" = "Ralat modul pembayaran";
+"找不到该卡号的卡" = "Tiada kad ditemui dengan nombor kad ini";
+"未配置支付云端环境" = "Persekitaran awan pembayaran belum dikonfigurasikan";
+"缺少FCM推送令牌" = "Token tolak FCM tiada";
+"Firebase未就绪" = "Firebase belum sedia";
+"身份令牌格式无效" = "Gunakan id_token OIDC Infineon (JWT tiga bahagian). Jangan gunakan access token atau awalan Bearer.";
+"未连接手表" = "Tiada jam tangan disambungkan";
+"请先设置支付密码" = "Tetapkan PIN pembayaran dahulu";
+"支付密码已锁定" = "PIN pembayaran dikunci";
+"请先登录支付账号" = "Log masuk ke akaun pembayaran anda dahulu";
+"手表已被挂起，不能添卡" = "Jam tangan ini digantung. Kad tidak boleh ditambah";
+"请先将手表戴在手腕上" = "Pakai jam tangan pada pergelangan tangan anda dahulu";
+"需要额外验证" = "Pengesahan tambahan diperlukan";
+"这张卡不需要继续验证" = "Kad ini tidak memerlukan pengesahan lanjut";
+"找不到这张卡的验证方式，请删除后重新添加" = "Tiada kaedah pengesahan ditemui untuk kad ini. Padamkan kad dan tambahkannya semula";
+"不支持这种验证方式" = "Kaedah pengesahan ini tidak disokong";
+"银行应用验证超时" = "Pengesahan dalam aplikasi bank tamat masa";
+"银行应用验证没有通过" = "Pengesahan dalam aplikasi bank gagal";
+"录卡界面配置不完整" = "Konfigurasi skrin kemasukan kad tidak lengkap";
+"设置默认卡失败" = "Gagal menetapkan kad lalai";
+"没有匹配到可取消关联的设备" = "Tiada peranti sepadan ditemui untuk dinyahpaut";
+"注册结果里没有支付实例号" = "Hasil pendaftaran tidak mengandungi ID tika pembayaran";
+"准备安全单元没有返回安装脚本" = "Penyediaan elemen selamat tidak mengembalikan skrip pemasangan";
+"安装脚本无法解析" = "Skrip pemasangan tidak dapat dihuraikan";
+"安装脚本没有完整执行" = "Skrip pemasangan tidak dilaksanakan hingga selesai";
+"安全单元准备没有返回结果，设备 SEID 未缓存或卡号摘要失败" = "Penyediaan elemen selamat tidak mengembalikan hasil. SEID peranti tiada dalam cache, atau pencincangan nombor kad gagal";
+"开通指令无法组包" = "Arahan pengaktifan kad tidak dapat disusun";
+"开通指令没有完整执行" = "Arahan pengaktifan kad tidak dilaksanakan hingga selesai";
+"没有读到 Mastercard CASD 证书" = "Tidak dapat membaca sijil CASD Mastercard";
+"没有读到 Visa CASD 证书" = "Tidak dapat membaca sijil CASD Visa";
+"没有读到 RuPay CASD 证书" = "Tidak dapat membaca sijil CASD RuPay";
+"删除脚本执行失败" = "Gagal melaksanakan skrip pemadaman";
+"手表尚未注册支付" = "Jam tangan ini belum didaftarkan untuk pembayaran";
+"没有拿到卡片列表" = "Tidak dapat memperoleh senarai kad";
+"支付模块设置PIN失败" = "Modul pembayaran gagal menetapkan PIN";
+"手表已断开" = "Sambungan jam tangan terputus";
+"手表未连接" = "Jam tangan tidak disambungkan";
+"支付蓝牙已释放" = "Sambungan Bluetooth untuk pembayaran telah dilepaskan";
+"支付写入失败" = "Gagal menghantar data pembayaran ke jam tangan";
+"支付写入超时" = "Penghantaran data pembayaran ke jam tangan tamat masa";
+"没有支付写入特征" = "Ciri tulis pembayaran tidak ditemui";
+"未集成 Fission_Sdk_iOS/RTK，无法使用瑞昱原厂 OTA" = "Fission_Sdk_iOS/RTK belum disepadukan. Realtek OTA tidak tersedia";

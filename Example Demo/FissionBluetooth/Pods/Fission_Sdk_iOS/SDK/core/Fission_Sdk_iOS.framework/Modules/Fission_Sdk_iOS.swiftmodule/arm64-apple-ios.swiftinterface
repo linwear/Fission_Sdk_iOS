@@ -1,0 +1,105 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-ios16.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -O -enable-experimental-feature DebugDescriptionMacro -module-name Fission_Sdk_iOS
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import CoreBluetooth
+import CryptoKit
+import Darwin
+@_exported import Fission_Sdk_iOS
+import Foundation
+import Security
+import Swift
+import SwiftUI
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public typealias RTKChatObjectAudioTransmissionStartHandler = @convention(block) () -> Swift::Void
+public typealias RTKChatObjectAudioTransmissionDataHandler = @convention(block) (Foundation::URL?) -> Swift::Void
+public typealias RTKChatObjectAudioTransmissionEndHandler = (_ result: Swift::Int) -> Swift::Void
+public typealias RTKChatObjectOnRecognizedHandler = (_ result: Swift::String) -> Swift::Void
+public typealias RTKChatObjectOnReplyTextHandler = (_ result: Swift::String) -> Swift::Void
+public typealias RTKChatObjectOnReplySpeechHandler = (_ result: Foundation::URL) -> Swift::Void
+@_inheritsConvenienceInitializers @objc public class RTKAudioStreamObject : ObjectiveC::NSObject {
+  @objc public func rtkConnected(peripheral: CoreBluetooth::CBPeripheral)
+  @objc public func rtkDisconnect()
+  @objc override dynamic public init()
+  @objc override dynamic public func observeValue(forKeyPath keyPath: Swift::String?, of object: Any?, change: [Foundation::NSKeyValueChangeKey : Any]?, context: Swift::UnsafeMutableRawPointer?)
+  @objc public func setAudioTransmissionStartHandler(block: @escaping Fission_Sdk_iOS::RTKChatObjectAudioTransmissionStartHandler)
+  @objc public func setAudioTransmissionDataHandler(block: @escaping Fission_Sdk_iOS::RTKChatObjectAudioTransmissionDataHandler)
+  @objc public func setAudioTransmissionEndHandler(block: @escaping Fission_Sdk_iOS::RTKChatObjectAudioTransmissionEndHandler)
+  @objc public var rtkOnRecognizedHandler: Fission_Sdk_iOS::RTKChatObjectOnRecognizedHandler?
+  @objc public var rtkOnReplyTextHandle: Fission_Sdk_iOS::RTKChatObjectOnReplyTextHandler?
+  @objc public var rtkOnReplySpeechHandler: Fission_Sdk_iOS::RTKChatObjectOnReplySpeechHandler?
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class FBPaySecoraBridge : ObjectiveC::NSObject {
+  @objc public static let paySecoraErrorDomain: Swift::String
+  @objc public static let stepUpRequiredCode: Swift::Int
+  @objc public static let passcodeRequiredCode: Swift::Int
+  @objc public static let passcodeBlockedCode: Swift::Int
+  @objc public static let walletSessionRequiredCode: Swift::Int
+  @objc public static let wearableOffBodyCode: Swift::Int
+  @objc public static let deviceLinkedToOtherUserCode: Swift::Int
+  @objc public static func isCloudConfigured() -> Swift::Bool
+  @objc(handleRemoteNotificationUserInfo:) public static func handleRemoteNotification(_ userInfo: Foundation::NSDictionary)
+  @objc public static func pushTopics() -> [Swift::String]
+  @objc(remoteLogoutFromUserInfo:) public static func remoteLogout(_ userInfo: Foundation::NSDictionary) -> [Swift::String : Swift::String]?
+  @objc(remoteNotificationConcernsThisPhone:) public static func remoteNotificationConcernsThisPhone(_ userInfo: Foundation::NSDictionary) -> Swift::Bool
+  @objc(remoteNotificationTargetsConnectedWatch:) public static func remoteNotificationTargetsConnectedWatch(_ userInfo: Foundation::NSDictionary) -> Swift::Bool
+  @objc(applyRemotePayNotificationUserInfo:onWatch:completion:) public static func applyRemotePayNotification(_ userInfo: Foundation::NSDictionary, onWatch: Swift::Bool, completion: @escaping (Foundation::NSString?, Swift::Bool, Foundation::NSError?) -> Swift::Void)
+  @objc(hasWalletSession) public static func hasWalletSession() -> Swift::Bool
+  @objc public static func replaceCardNicknames(_ cards: [[Swift::String : Any]], deviceName: Swift::String)
+  @objc public static func localCards() -> [[Swift::String : Any]]
+  @objc(refreshCardsWithDeviceName:runPending:completion:) public static func refreshCards(deviceName: Swift::String, runPending: Swift::Bool, completion: @escaping (Foundation::NSArray?, Foundation::NSError?) -> Swift::Void)
+  @objc(ensurePaymentDeviceRegisteredWithDeviceName:completion:) public static func ensurePaymentDeviceRegistered(deviceName: Swift::String, completion: @escaping (Foundation::NSError?) -> Swift::Void)
+  @objc(prepareAddCardTermsWithScheme:deviceName:completion:) public static func prepareAddCardTerms(scheme: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSString?, Foundation::NSError?) -> Swift::Void)
+  @objc(continueAddCardAfterTermsWithCompletion:) public static func continueAddCardAfterTerms(completion: @escaping (Foundation::NSString?, Foundation::NSError?) -> Swift::Void)
+  @objc(fetchAttestationChallengeWithCompletion:) public static func fetchAttestationChallenge(completion: @escaping (Foundation::NSString?, Foundation::NSError?) -> Swift::Void)
+  @objc(oidcNonceForChallenge:) public static func oidcNonce(forChallenge challenge: Swift::String) -> Swift::String
+  @objc(loginWithIdToken:fcmToken:email:completion:) public static func login(idToken: Swift::String, fcmToken: Swift::String, email: Swift::String, completion: @escaping (Foundation::NSError?) -> Swift::Void)
+  @objc public static func logout(completion: @escaping (Foundation::NSError?) -> Swift::Void)
+  @objc(captureCardFrom:configuration:completion:) public static func captureCard(from viewController: UIKit::UIViewController, configuration: Foundation::NSDictionary?, completion: @escaping (Foundation::NSDictionary?, Foundation::NSError?) -> Swift::Void)
+  @objc public static func deleteCard(reference: Swift::String, scheme: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc(transferPaymentDeviceWithDeviceName:completion:) public static func transferPaymentDevice(deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc(unlinkPaymentDeviceWithDeviceName:completion:) public static func unlinkPaymentDevice(deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc public static func setDefaultCard(reference: Swift::String, pan: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc(ensurePasscodeReadyForAddCardWithDeviceName:completion:) public static func ensurePasscodeReadyForAddCard(deviceName: Swift::String, completion: @escaping (Foundation::NSError?) -> Swift::Void)
+  @objc public static func setupPin(_ pin: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc(expiryWithReference:deviceName:completion:) public static func expiry(reference: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc(deletePinWithDeviceName:completion:) public static func deletePin(deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc(verifyPin:deviceName:completion:) public static func verifyPin(_ pin: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc(fetchTransactionsWithReference:scheme:deviceName:completion:) public static func fetchTransactions(reference: Swift::String, scheme: Swift::String, deviceName: Swift::String, completion: @escaping (Foundation::NSArray?, Foundation::NSError?) -> Swift::Void)
+  @objc public static func clearCards(deviceName: Swift::String, completion: @escaping (Foundation::NSNumber?, Foundation::NSError?) -> Swift::Void)
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension Fission_Sdk_iOS::FBPaySecoraBridge {
+  @objc(confirmAuthenticationWithCode:completion:) public static func confirmAuthentication(code: Swift::String?, completion: @escaping (Foundation::NSError?) -> Swift::Void)
+  @objc(finishPendingProvisionWithCompletion:) public static func finishPendingProvision(completion: @escaping (Foundation::NSString?, Foundation::NSError?) -> Swift::Void)
+  @objc public static func cancelPendingProvision()
+  @objc public static func pendingAuthenticationMethods() -> [[Swift::String : Swift::String]]
+  @objc(hasStoredAuthenticationMethodsWithReference:) public static func hasStoredAuthenticationMethods(reference: Swift::String) -> Swift::Bool
+  @objc(resumePendingAuthenticationWithReference:scheme:deviceName:) public static func resumePendingAuthentication(reference: Swift::String, scheme: Swift::String, deviceName: Swift::String) -> [[Swift::String : Swift::String]]
+  @objc(selectAuthenticationMethod:completion:) public static func selectAuthenticationMethod(_ method: Foundation::NSDictionary, completion: @escaping (Foundation::NSDictionary?, Foundation::NSError?) -> Swift::Void)
+  @objc(handleIssuerCallbackURL:) public static func handleIssuerCallbackURL(_ url: Foundation::URL) -> Swift::Bool
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(FBPayTransitStation) public class FBPayTransitStation : ObjectiveC::NSObject, @unchecked Swift::Sendable {
+  @objc public static let sharedInstance: Fission_Sdk_iOS::FBPayTransitStation
+  @objc(forwardIndicate:error:) public func forwardIndicate(_ data: Foundation::Data?, error: (any Swift::Error)?)
+  @objc(forwardWrite:) public func forwardWrite(_ error: (any Swift::Error)?)
+  @objc(forwardDisconnect:) public func forwardDisconnect(_ peripheral: CoreBluetooth::CBPeripheral)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class FBHaiSiCompress : ObjectiveC::NSObject {
+  @objc public static var isHSCompressAvailable: Swift::Bool {
+    @objc get
+  }
+  @objc public func hsCompress(img image: UIKit::UIImage, imgId: ObjectiveC::NSInteger) -> Foundation::NSData?
+  @objc public func hsDeCompress(path filePath: Swift::String, imgId: Swift::UInt32) -> UIKit::UIImage?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc extension UIKit::UIImage {
+  @objc dynamic public func hsScaleAndCropImage(toSize size: CoreFoundation::CGSize, cornerRadius: CoreFoundation::CGFloat) -> UIKit::UIImage?
+}

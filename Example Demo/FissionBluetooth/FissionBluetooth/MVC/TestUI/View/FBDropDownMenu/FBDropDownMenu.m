@@ -16,7 +16,7 @@
     dropDownMenuView.cellClassName = @"FBDropDownMenuCell";
     dropDownMenuView.menuWidth = menuWidth;
     dropDownMenuView.eachMenuItemHeight = itemHeight;
-    dropDownMenuView.triangleY = NavigationContentTop;
+    dropDownMenuView.triangleY = FBNavigationBarHeight;
     dropDownMenuView.animateDuration = 0.3;
     dropDownMenuView.bgColorEndAlpha = 0.5;
     dropDownMenuView.ifShouldScroll = YES;

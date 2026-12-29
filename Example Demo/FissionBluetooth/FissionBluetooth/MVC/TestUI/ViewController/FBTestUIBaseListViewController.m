@@ -76,7 +76,7 @@ static NSString *FBTestUIBaseListCellID = @"FBTestUIBaseListCell";
         [FBDropDownMenu showDropDownMenuWithModel:@[model] menuWidth:200 itemHeight:50 menuBlock:nil];
     }
     
-    self.calendarTopConstraint.constant = NavigationContentTop;
+    self.calendarTopConstraint.constant = FBNavigationBarHeight;
     
     UIPanGestureRecognizer *panGesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.calendar action:@selector(handleScopeGesture:)];
     panGesture.delegate = self;
@@ -288,7 +288,8 @@ static NSString *FBTestUIBaseListCellID = @"FBTestUIBaseListCell";
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     
     if (self.dataType == FBTestUIDataType_Sports) {
-        return [self cellHeightForIndexPath:indexPath cellContentViewWidth:SCREEN_WIDTH tableView:tableView];
+        self.tableView.estimatedRowHeight = 80;
+        return UITableViewAutomaticDimension;
     }
     
     if (indexPath.section==0) {

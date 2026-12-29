@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2025 Infineon Technologies AG
+//
+// SPDX-License-Identifier: MIT
+//
+// Description: Public key certificate file used for cryptographic operations and secure communication in the SecoraWalletSDK. Contains X.509 certificate data for authentication and encryption.
+//
+-----BEGIN CERTIFICATE-----
+MIIC2jCCAcKgAwIBAgIGAZOGKiUGMA0GCSqGSIb3DQEBCwUAMC8xEDAOBgNVBAMM
+B1Rlc3QgQ0ExDjAMBgNVBAoMBU15T3JnMQswCQYDVQQGEwJVUzAeFw0yNDEyMDIw
+NjU4NDlaFw0yNjEyMDIwNjU4NDlaMC0xDjAMBgNVBAMMBU15QXBwMQ4wDAYDVQQK
+DAVNeU9yZzELMAkGA1UEBhMCVVMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+AoIBAQCfQc3GW+pQWjPSYw7ex3kg7tAFna61Dw41k2812AEzdfdsbL3s3L14Lnfe
+Tib6dAsu5gruQ3TGkMqWBBUFfYdhwhExQGEpKWtAWNUUqcvHbby7T/OuxtpI2jwf
+767ffXPtkEYyZI3OFnaTCQJGeCQCgkAXirVJ2JuhvYPIh+txK1/fNNFoYwjsiYfq
+VjdkzeY1wGx2eoRzd1Iw4nuqe39M2ZXdu4550ExUryNrMRwqnxq2Hw2fgtf90WbD
+jdb0zlYJhLmBtLERGrjeDLISCM3+9JHTWU8uoHqk5Q13ukaUaUteheBdMTJhWSVH
+9Ii2UzAlznwARasr7i+5nB8mSr0dAgMBAAEwDQYJKoZIhvcNAQELBQADggEBABV1
+k89WQqrOoRqwvKuyDSEtjljmzpIpfIaav3REDzYUWTzlg512qSFZsvWUlAm+iGUj
+Vsx+tpP0VIfbscAMSKLGyVqhVhf3ok/BIGjH2uddOYruphkLaF/vRdr5u1/N2kBn
+9/5U/UkShfrTf9KYGRVkvlF2smeTRsOehCjresrxH003xHi/GfFATkQ+Nhsv8YFE
+so5sDdq31t5kRT69hs3qg4kLUnDRe/fXnc0MIM3EktTI+JiJ3HEQ3fLXhRMrgTIH
+iGmHuXMvVUF5KFrmVM8sTPW3mhQZ7/W7l0Q0F+1/7LBuYSHAnHyWcZn0y0J/e0fB
+X5x6NL43D/zL6dfOCf0=
+-----END CERTIFICATE-----

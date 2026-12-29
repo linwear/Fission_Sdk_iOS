@@ -21,6 +21,17 @@ typedef NS_OPTIONS(NSUInteger, LWCorner) {
 
 @interface UIView (Expand)
 
+@property (nonatomic, assign) CGFloat left;
+@property (nonatomic, assign) CGFloat top;
+@property (nonatomic, assign) CGFloat right;
+@property (nonatomic, assign) CGFloat bottom;
+@property (nonatomic, assign) CGFloat centerX;
+@property (nonatomic, assign) CGFloat centerY;
+@property (nonatomic, assign) CGFloat width;
+@property (nonatomic, assign) CGFloat height;
+@property (nonatomic, assign) CGPoint origin;
+@property (nonatomic, assign) CGSize size;
+
 - (void)cornerRadius:(CGFloat)r;
 
 /// 设置指定圆角

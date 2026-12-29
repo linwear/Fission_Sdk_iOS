@@ -15,16 +15,21 @@
     [super awakeFromNib];
     // Initialization code
     
-    [self.bgView updateLayout];
+    [self.bgView layoutIfNeeded];
     
     WeakSelf(self);
-    FBColorPickerView *colorPickerView = [[FBColorPickerView alloc] initWithFrame:CGRectMake(15, 0, SCREEN_WIDTH-30, self.bgView.height) block:^(UIColor * _Nonnull color) {
+    FBColorPickerView *colorPickerView = [[FBColorPickerView alloc] initWithFrame:CGRectZero block:^(UIColor * _Nonnull color) {
         
         if (weakSelf.didSelectColorBlock) {
             weakSelf.didSelectColorBlock(color);
         }
     }];
     [self.bgView addSubview:colorPickerView];
+    [colorPickerView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(15);
+        make.right.mas_equalTo(-15);
+        make.top.bottom.equalTo(self.bgView);
+    }];
     
     self.titleLabel.textColor = [UIColor blackColor];
     self.titleLabel.font = [NSObject BahnschriftFont:16];

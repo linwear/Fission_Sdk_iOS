@@ -10,14 +10,13 @@
 #import "BRTextPickerView.h"
 
 @interface BRTextPickerView ()<UIPickerViewDelegate, UIPickerViewDataSource>
+{
+    BOOL _isSyncingRollingSelection; // 滚动未结束时批量同步，抑制 change 回调
+}
 /** 选择器 */
 @property (nonatomic, strong) UIPickerView *pickerView;
 /** 当前显示的数据源 */
 @property (nonatomic, copy) NSArray *dataList;
-
-// 记录滚动中的位置
-@property(nonatomic, assign) NSInteger rollingComponent;
-@property(nonatomic, assign) NSInteger rollingRow;
 
 @end
 
@@ -116,7 +115,7 @@
             NSInteger row = 0;
             if (self.selectIndexs.count > 0 && component < self.selectIndexs.count) {
                 NSInteger index = [self.selectIndexs[component] integerValue];
-                row = ((index > 0 && index < itemArr.count) ? index : 0);
+                row = (index >= 0 && index < itemArr.count) ? index : 0;
             }
             [selectIndexs addObject:@(row)];
         }
@@ -130,19 +129,23 @@
         NSInteger i = 0;
         NSInteger selectIndex = self.selectIndexs.count > 0 && i < self.selectIndexs.count ? [self.selectIndexs[i] integerValue] : 0;
         [selectIndexs addObject:@(selectIndex)];
-        BRTextModel *selectModel = self.dataSourceArr[selectIndex];
-        while (hasNext) {
-            NSArray *nextArr = selectModel.children;
-            if (!nextArr || nextArr.count == 0) {
-                hasNext = NO;
-                break;
+        if (selectIndex >= 0 && selectIndex < self.dataSourceArr.count) {
+            BRTextModel *selectModel = self.dataSourceArr[selectIndex];
+            while (hasNext) {
+                NSArray *nextArr = selectModel.children;
+                if (!nextArr || nextArr.count == 0) {
+                    hasNext = NO;
+                    break;
+                }
+                [dataList addObject:nextArr];
+                
+                i++;
+                selectIndex = self.selectIndexs.count > 0 && i < self.selectIndexs.count ? [self.selectIndexs[i] integerValue] : 0;
+                [selectIndexs addObject:@(selectIndex)];
+                if (selectIndex < nextArr.count) {
+                    selectModel = nextArr[selectIndex];
+                }
             }
-            [dataList addObject:nextArr];
-            
-            i++;
-            selectIndex = self.selectIndexs.count > 0 && i < self.selectIndexs.count ? [self.selectIndexs[i] integerValue] : 0;
-            [selectIndexs addObject:@(selectIndex)];
-            selectModel = nextArr[selectIndex];
         }
         
         // 控制选择器固定显示的列数
@@ -216,8 +219,10 @@
                     component = component / 2;
                 }
             }
-            NSArray *itemArr = self.dataList[component];
-            return itemArr.count;
+            if (component < self.dataList.count) {
+                return [self.dataList[component] count];
+            }
+            return 0;
         }
             break;
             
@@ -246,19 +251,11 @@
     
     // 2.设置选择器中间选中行的样式
     [self.pickerStyle setupPickerSelectRowStyle:pickerView titleForRow:row forComponent:component];
-    
-    // 3.记录选择器滚动过程中选中的列和行
-    // 获取选择器组件滚动中选中的行
-    NSInteger selectRow = [pickerView selectedRowInComponent:component];
-    if (selectRow >= 0) {
-        self.rollingComponent = component;
-        self.rollingRow = selectRow;
-    }
 
     // 设置文本
     if (self.pickerMode == BRTextPickerComponentSingle) {
-        id item = self.dataList[row];
-        if ([item isKindOfClass:[BRTextModel class]]) {
+        id item = row < self.dataList.count ? self.dataList[row] : nil;
+        if (item && [item isKindOfClass:[BRTextModel class]]) {
             BRTextModel *model = (BRTextModel *)item;
             label.text = model.text;
         } else {
@@ -275,13 +272,15 @@
             }
         }
         
-        NSArray *itemArr = self.dataList[component];
-        id item = [itemArr objectAtIndex:row];
-        if ([item isKindOfClass:[BRTextModel class]]) {
-            BRTextModel *model = (BRTextModel *)item;
-            label.text = model.text;
-        } else {
-            label.text = item;
+        if (component < self.dataList.count) {
+            NSArray *itemArr = self.dataList[component];
+            id item = row < itemArr.count ? itemArr[row] : nil;
+            if (item && [item isKindOfClass:[BRTextModel class]]) {
+                BRTextModel *model = (BRTextModel *)item;
+                label.text = model.text;
+            } else {
+                label.text = item;
+            }
         }
     }
     
@@ -318,8 +317,10 @@
         case BRTextPickerComponentSingle:
         {
             self.selectIndex = row;
-            // 滚动选择时执行 singleChangeBlock
-            self.singleChangeBlock ? self.singleChangeBlock([self getSingleSelectModel], self.selectIndex): nil;
+            if (!_isSyncingRollingSelection) {
+                // 滚动选择时执行 singleChangeBlock
+                self.singleChangeBlock ? self.singleChangeBlock([self getSingleSelectModel], self.selectIndex): nil;
+            }
         }
             break;
         case BRTextPickerComponentMulti:
@@ -333,14 +334,17 @@
                 }
             }
             
-            if (component < self.selectIndexs.count) {
-                NSMutableArray *mutableArr = [self.selectIndexs mutableCopy];
-                [mutableArr replaceObjectAtIndex:component withObject:@(row)];
-                self.selectIndexs = [mutableArr copy];
+            NSMutableArray *mutableArr = [NSMutableArray arrayWithArray:self.selectIndexs ?: @[]];
+            while (mutableArr.count <= component) {
+                [mutableArr addObject:@(0)];
             }
+            [mutableArr replaceObjectAtIndex:component withObject:@(row)];
+            self.selectIndexs = [mutableArr copy];
             
-            // 滚动选择时执行 multiChangeBlock
-            self.multiChangeBlock ? self.multiChangeBlock([self getMultiSelectModels], self.selectIndexs): nil;
+            if (!_isSyncingRollingSelection) {
+                // 滚动选择时执行 multiChangeBlock
+                self.multiChangeBlock ? self.multiChangeBlock([self getMultiSelectModels], self.selectIndexs): nil;
+            }
         }
             break;
         case BRTextPickerComponentCascade:
@@ -368,11 +372,12 @@
                 self.selectIndexs = [selectIndexs copy];
             }
             
-            // 刷新选择器数据
-            [self reloadData];
-            
-            // 滚动选择时执行 multiChangeBlock
-            self.multiChangeBlock ? self.multiChangeBlock([self getMultiSelectModels], self.selectIndexs): nil;
+            if (!_isSyncingRollingSelection) {
+                // 刷新选择器数据
+                [self reloadData];
+                // 滚动选择时执行 multiChangeBlock
+                self.multiChangeBlock ? self.multiChangeBlock([self getMultiSelectModels], self.selectIndexs): nil;
+            }
         }
             break;
             
@@ -400,10 +405,10 @@
 - (NSArray *)getMultiSelectModels {
     NSMutableArray *modelArr = [[NSMutableArray alloc]init];
     for (NSInteger i = 0; i < self.dataList.count; i++) {
-        NSInteger index = [self.selectIndexs[i] integerValue];
-        NSArray *dataArr = self.dataList[i];
+        NSInteger index = i < self.selectIndexs.count ? [self.selectIndexs[i] integerValue] : 0;
+        NSArray *dataArr = i < self.dataList.count ? self.dataList[i] : @[];
+        id item = index >= 0 && index < dataArr.count ? dataArr[index] : nil;
         
-        id item = index < dataArr.count ? dataArr[index] : nil;
         if ([item isKindOfClass:[BRTextModel class]]) {
             BRTextModel *model = (BRTextModel *)item;
             model.index = index;
@@ -429,7 +434,7 @@
         return self.pickerStyle.columnSpacing;
     }
     NSInteger columnCount = [self numberOfComponentsInPickerView:pickerView];
-    CGFloat columnWidth = self.pickerView.bounds.size.width / columnCount;
+    CGFloat columnWidth = self.pickerView.bounds.size.width / columnCount - 5;
     if (self.pickerStyle.columnWidth > 0 && self.pickerStyle.columnWidth <= columnWidth) {
         return self.pickerStyle.columnWidth;
     }
@@ -444,15 +449,14 @@
     [self.pickerView reloadAllComponents];
     // 3.滚动到选择的值
     if (self.pickerMode == BRTextPickerComponentSingle) {
-        [self.pickerView selectRow:self.selectIndex inComponent:0 animated:self.selectRowAnimated];
+        if (self.selectIndex >= 0 && self.selectIndex < self.dataList.count) {
+            [self.pickerView selectRow:self.selectIndex inComponent:0 animated:self.selectRowAnimated];
+        }
     } else if (self.pickerMode == BRTextPickerComponentMulti || self.pickerMode == BRTextPickerComponentCascade) {
         for (NSInteger i = 0; i < self.selectIndexs.count; i++) {
-            NSNumber *row = [self.selectIndexs objectAtIndex:i];
-            NSInteger component = i;
-            if (self.pickerStyle.columnSpacing > 0) {
-                component = i * 2;
-            }
-            [self.pickerView selectRow:[row integerValue] inComponent:component animated:self.selectRowAnimated];
+            NSInteger component = self.pickerStyle.columnSpacing > 0 ? i * 2 : i;
+            NSInteger row = i < self.selectIndexs.count ? [self.selectIndexs[i] integerValue] : 0;
+            [self.pickerView selectRow:row inComponent:component animated:self.selectRowAnimated];
         }
     }
 }
@@ -488,11 +492,11 @@
     __weak typeof(self) weakSelf = self;
     // 点击确定按钮的回调：点击确定按钮后，执行这个block回调
     self.doneBlock = ^{
+        if (!weakSelf) {
+            return;
+        }
         if (weakSelf.isRolling) {
-            NSLog(@"选择器滚动还未结束");
-            // 问题：如果滚动选择器过快，然后在滚动过程中快速点击确定按钮，会导致 didSelectRow 代理方法还没有执行，出现没有选中的情况。
-            // 解决：这里手动处理一下，如果滚动还未结束，强制执行一次 didSelectRow 代理方法，选择当前滚动的行。
-            [weakSelf pickerView:weakSelf.pickerView didSelectRow:weakSelf.rollingRow inComponent:weakSelf.rollingComponent];
+            [weakSelf handleAutoSelectRollingRow];
         }
     
         // 点击确定，执行选择结果回调
@@ -504,6 +508,80 @@
     };
     
     [super addPickerToView:view];
+}
+
+#pragma mark - 获取指定列当前选中行（边界修正）
+- (NSInteger)clampedSelectedRowInComponent:(NSInteger)component {
+    NSInteger maxRow = [_pickerView numberOfRowsInComponent:component] - 1;
+    if (maxRow < 0) {
+        return NSNotFound;
+    }
+    NSInteger row = [_pickerView selectedRowInComponent:component];
+    return MAX(0, MIN(row, maxRow));
+}
+
+#pragma mark - 处理滚动未结束前自动选择行
+- (void)handleAutoSelectRollingRow {
+    if (!_pickerView) {
+        return;
+    }
+    NSInteger componentCount = [_pickerView numberOfComponents];
+    if (componentCount <= 0) {
+        return;
+    }
+    
+    if (self.pickerMode == BRTextPickerComponentCascade) {
+        NSInteger changedIndex = NSNotFound;
+        NSInteger changedRow = NSNotFound;
+        for (NSInteger component = 0; component < componentCount; component++) {
+            if (self.pickerStyle.columnSpacing > 0 && component % 2 == 1) {
+                continue;
+            }
+            NSInteger dataComponent = self.pickerStyle.columnSpacing > 0 ? component / 2 : component;
+            NSInteger row = [self clampedSelectedRowInComponent:component];
+            if (row == NSNotFound) {
+                continue;
+            }
+            NSInteger oldRow = dataComponent < self.selectIndexs.count ? [self.selectIndexs[dataComponent] integerValue] : 0;
+            if (row != oldRow) {
+                changedIndex = dataComponent;
+                changedRow = row;
+                break;
+            }
+        }
+        if (changedIndex != NSNotFound) {
+            NSMutableArray<NSNumber *> *selectIndexs = [NSMutableArray array];
+            for (NSInteger index = 0; index < self.selectIndexs.count; index++) {
+                if (index < changedIndex) {
+                    [selectIndexs addObject:self.selectIndexs[index]];
+                } else if (index == changedIndex) {
+                    [selectIndexs addObject:@(changedRow)];
+                } else {
+                    [selectIndexs addObject:@(0)];
+                }
+            }
+            self.selectIndexs = [selectIndexs copy];
+            [self reloadData];
+        }
+        return;
+    }
+    
+    _isSyncingRollingSelection = YES;
+    if (self.pickerMode == BRTextPickerComponentSingle) {
+        NSInteger row = [self clampedSelectedRowInComponent:0];
+        if (row != NSNotFound) {
+            [self pickerView:_pickerView didSelectRow:row inComponent:0];
+        }
+    } else {
+        for (NSInteger component = 0; component < componentCount; component++) {
+            NSInteger row = [self clampedSelectedRowInComponent:component];
+            if (row == NSNotFound) {
+                continue;
+            }
+            [self pickerView:_pickerView didSelectRow:row inComponent:component];
+        }
+    }
+    _isSyncingRollingSelection = NO;
 }
 
 #pragma mark - 重写父类方法

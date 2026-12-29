@@ -1,0 +1,25 @@
+//
+// SPDX-FileCopyrightText: 2025 Infineon Technologies AG
+//
+// SPDX-License-Identifier: MIT
+
+/**
+ * Description: the file use to clear the default status from Secure Element by following Commands
+ *
+ *
+ **/
+    
+{
+  "apdu_list":[
+    {
+      "apdu":"00 A4 04 00 0E 32 50 41 59 2E 53 59 53 2E 44 44 46 30 31 00",
+      "apdu_seq_num":1,
+      "command_description":"Select PPSE"
+    },
+    {
+      "apdu":"80 D2 05 00 01 00",
+      "apdu_seq_num":2,
+      "command_description":"Clear Default Card"
+    }
+  ]
+}

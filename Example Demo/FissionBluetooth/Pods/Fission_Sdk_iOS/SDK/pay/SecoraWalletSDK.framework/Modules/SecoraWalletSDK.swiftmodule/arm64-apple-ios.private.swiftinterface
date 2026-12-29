@@ -1,0 +1,1849 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.108 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-ios16 -enable-objc-interop -enable-library-evolution -swift-version 5 -Onone -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name SecoraWalletSDK
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.2
+import CommonCrypto
+import CoreText
+import CryptoKit
+import Darwin
+import DeveloperToolsSupport
+import DeviceCheck
+import Foundation
+import Network
+import SQLite3
+import Security
+import Swift
+import SwiftUI
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import os.log
+import os
+public enum SecoraKeychainStore {
+  @discardableResult
+  public static func add(_ attributes: CoreFoundation.CFDictionary, _ result: Swift.UnsafeMutablePointer<CoreFoundation.CFTypeRef?>?) -> Darwin.OSStatus
+}
+public enum DeviceTrustBinding {
+  public static func oidcNonce(from challenge: Swift.String) -> Swift.String
+  public static func clientDataHash(challenge: Swift.String, wrappingPublicKey: Foundation.Data) -> Foundation.Data
+  public static func clientData(challenge: Swift.String, wrappingPublicKey: Foundation.Data) -> Foundation.Data
+  public static func isValidChallengeString(_ challenge: Swift.String) -> Swift.Bool
+  public static func jwtContainsNonce(_ idToken: Swift.String) -> Swift.Bool
+  public static func jwtPayload(_ idToken: Swift.String) -> [Swift.String : Any]?
+}
+public enum DeviceTrustConfiguration {
+  public static let wrappingKeyTag: Swift.String
+  public static let appAttestKeyIdKey: Swift.String
+  public static var isAttestationEnabled: Swift.Bool {
+    get
+  }
+}
+public enum DeviceTrustError : Foundation.LocalizedError, Swift.Equatable {
+  case challengeUnavailable
+  case localNetworkProhibited
+  case invalidChallenge
+  case wrappingKeyFailed
+  case appAttestFailed(Swift.String)
+  case missingIdToken
+  case attestationDisabled
+  case appAttestUnsupported
+  public var errorDescription: Swift.String? {
+    get
+  }
+  public static func == (a: SecoraWalletSDK.DeviceTrustError, b: SecoraWalletSDK.DeviceTrustError) -> Swift.Bool
+}
+public enum DeviceWrappingKeyStore {
+  public static func generateOrLoad(tag: Swift.String = DeviceTrustConfiguration.wrappingKeyTag) throws -> (privateKey: Security.SecKey, publicKeyData: Foundation.Data)
+  public static func generateFresh(tag: Swift.String = DeviceTrustConfiguration.wrappingKeyTag) throws -> (privateKey: Security.SecKey, publicKeyData: Foundation.Data)
+  public static func loadPrivateKey(tag: Swift.String = DeviceTrustConfiguration.wrappingKeyTag) throws -> Security.SecKey?
+  public static func delete(tag: Swift.String = DeviceTrustConfiguration.wrappingKeyTag)
+  public static func publicKeyData(from privateKey: Security.SecKey) -> Foundation.Data?
+}
+public enum StableIdResolver {
+  public static let typeEmail: Swift.String
+  public static let typeMobile: Swift.String
+  public static func resolve(idToken: Swift.String?, fallbackEmail: Swift.String) -> SecoraWalletSDK.LoginConsumerMetadata
+  public static func normalizeEmail(_ raw: Swift.String?) -> Swift.String?
+  public static func normalizeMobile(_ raw: Swift.String?) -> Swift.String?
+}
+@_Concurrency.MainActor @preconcurrency public struct CaptureCardDetailsView : SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public let onSubmit: (SecoraWalletSDK.CaptureCardDetailsResponse) -> Swift.Void
+  @_Concurrency.MainActor @preconcurrency public let onCancel: () -> Swift.Void
+  @_Concurrency.MainActor @preconcurrency public init(screenConfiguration: SecoraWalletSDK.ScreenConfiguration? = nil, onSubmit: @escaping (SecoraWalletSDK.CaptureCardDetailsResponse) -> Swift.Void, onCancel: @escaping () -> Swift.Void)
+  @_Concurrency.MainActor @preconcurrency public init(onSubmit: @escaping (SecoraWalletSDK.CaptureCardDetailsResponse) -> Swift.Void, onCancel: @escaping () -> Swift.Void)
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s15SecoraWalletSDK22CaptureCardDetailsViewV4bodyQrvp", 0) __
+}
+public enum NoPasteTextFieldSupport {
+  public static let maxLength: Swift.Int
+  public static func allowsEditMenuAction(_ action: ObjectiveC.Selector) -> Swift.Bool
+  public static func shouldChangeCharacters(currentText: Swift.String, range: Foundation.NSRange, replacementString string: Swift.String, maxLength: Swift.Int = maxLength) -> Swift.Bool
+  public static func configureBaseTextField(_ textField: UIKit.UITextField, placeholder: Swift.String, keyboardType: UIKit.UIKeyboardType, text: Swift.String?, isSecure: Swift.Bool, placeholderColor: UIKit.UIColor = .gray)
+  public static func applyKeyboardFocusIfNeeded(_ textField: UIKit.UITextField, isFocused: Swift.Bool)
+}
+public enum HostedUIConstants {
+  public static let visaSchemeLabel: Swift.String
+  public static let mastercardSchemeLabel: Swift.String
+  public static let chevronDownSystemImageName: Swift.String
+  public static let defaultScreenBackground: SwiftUICore.Color
+  public static let defaultLabelTextColor: SwiftUICore.Color
+  public static let defaultTextFieldBackground: SwiftUICore.Color
+  public static let defaultTextFieldTextColor: SwiftUICore.Color
+  public static let defaultTextFieldBorderColor: SwiftUICore.Color
+}
+public struct ScreenConfiguration {
+  public var colorConfig: SecoraWalletSDK.ColorConfig?
+  public var inputFieldConfig: SecoraWalletSDK.InputFieldConfig?
+  public var errorPromptConfig: SecoraWalletSDK.ErrorPromptConfig?
+  public init(colorConfig: SecoraWalletSDK.ColorConfig? = nil, inputFieldConfig: SecoraWalletSDK.InputFieldConfig? = nil, errorPromptConfig: SecoraWalletSDK.ErrorPromptConfig? = nil)
+}
+public struct ColorConfig {
+  public var hostedUITextfieldBorderColor: UIKit.UIColor
+  public var hostedUITextfieldPlaceholderColor: UIKit.UIColor
+  public var hostedUIInputfieldLabelColor: UIKit.UIColor
+  public var hostedUIErrorColor: UIKit.UIColor
+  public var hostedUIBackgroundColor: UIKit.UIColor
+  public var hostedUIPrimaryBtnColor: UIKit.UIColor
+  public var hostedUIPrimaryBtnFontColor: UIKit.UIColor
+  public var hostedUIPrimaryBtnBorderColor: UIKit.UIColor
+  public var hostedUISecondaryBtnColor: UIKit.UIColor
+  public var hostedUISecondaryBtnFontColor: UIKit.UIColor
+  public var hostedUISecondaryBtnBorderColor: UIKit.UIColor
+  public init(fields: SecoraWalletSDK.HostedUIFieldColors, background: UIKit.UIColor, primaryButton: SecoraWalletSDK.HostedUIButtonColors, secondaryButton: SecoraWalletSDK.HostedUIButtonColors)
+}
+public struct HostedUIFieldColors {
+  public var border: UIKit.UIColor
+  public var placeholder: UIKit.UIColor
+  public var label: UIKit.UIColor
+  public var error: UIKit.UIColor
+  public init(border: UIKit.UIColor, placeholder: UIKit.UIColor, label: UIKit.UIColor, error: UIKit.UIColor)
+}
+public struct HostedUIButtonColors {
+  public var fill: UIKit.UIColor
+  public var title: UIKit.UIColor
+  public var border: UIKit.UIColor
+  public init(fill: UIKit.UIColor, title: UIKit.UIColor, border: UIKit.UIColor)
+}
+public struct InputFieldCardLabels {
+  public var cardNumberText: Swift.String
+  public var cardExpiryText: Swift.String
+  public var cardExpiryHint: Swift.String
+  public init(cardNumberText: Swift.String, cardExpiryText: Swift.String, cardExpiryHint: Swift.String)
+}
+public struct InputFieldActionLabels {
+  public var addCardButtonText: Swift.String
+  public var cancelButtonText: Swift.String
+  public init(addCardButtonText: Swift.String, cancelButtonText: Swift.String)
+}
+public struct InputFieldCvvLabels {
+  public var cvvText: Swift.String
+  public var cvvHint: Swift.String
+  public init(cvvText: Swift.String = "CVV", cvvHint: Swift.String = "***")
+}
+public struct InputFieldConfigValues {
+  public var card: SecoraWalletSDK.InputFieldCardLabels
+  public var actions: SecoraWalletSDK.InputFieldActionLabels
+  public var cvv: SecoraWalletSDK.InputFieldCvvLabels
+  public init(card: SecoraWalletSDK.InputFieldCardLabels, actions: SecoraWalletSDK.InputFieldActionLabels, cvv: SecoraWalletSDK.InputFieldCvvLabels = InputFieldCvvLabels())
+}
+public struct InputFieldConfig {
+  public var cardNumberText: Swift.String
+  public var cardExpiryText: Swift.String
+  public var cardExpiryHint: Swift.String
+  public var addCardButtonText: Swift.String
+  public var cancelButtonText: Swift.String
+  public var cvvText: Swift.String
+  public var cvvHint: Swift.String
+  public var screenTitle: Swift.String
+  public init(values: SecoraWalletSDK.InputFieldConfigValues, screenTitle: Swift.String? = nil)
+}
+public struct FieldValidationMessages {
+  public var cardNumberRequired: Swift.String
+  public var expiryDateRequired: Swift.String
+  public var cvvRequired: Swift.String
+  public var invalidCvv: Swift.String
+  public var invalidExpiry: Swift.String
+  public init(cardNumberRequired: Swift.String, expiryDateRequired: Swift.String, cvvRequired: Swift.String, invalidCvv: Swift.String, invalidExpiry: Swift.String)
+  public static var sdkDefaults: SecoraWalletSDK.FieldValidationMessages {
+    get
+  }
+}
+public struct ErrorPromptConfig {
+  public var promptTitle: Swift.String
+  public var promptLuhnCheckErrorMessage: Swift.String
+  public var promptCardSupportedErrorMessage: Swift.String
+  public var promptButtonText: Swift.String
+  public var fieldValidationMessages: SecoraWalletSDK.FieldValidationMessages?
+  public init(promptTitle: Swift.String, promptLuhnCheckErrorMessage: Swift.String, promptCardSupportedErrorMessage: Swift.String, promptButtonText: Swift.String, fieldValidationMessages: SecoraWalletSDK.FieldValidationMessages? = nil)
+}
+@_Concurrency.MainActor @preconcurrency public struct OutsideTapKeyboardDismissArea : SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public init(action: @escaping () -> Swift.Void)
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s15SecoraWalletSDK29OutsideTapKeyboardDismissAreaV4bodyQrvp", 0) __
+}
+extension SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public func dismissKeyboardOnBackgroundTap(perform action: @escaping () -> Swift.Void) -> some SwiftUICore.View
+  
+}
+public struct CardInput : Swift.Codable {
+  public var cardNumber: Swift.String?
+  public var cardExp: Swift.String?
+  public var cvv: Swift.String?
+  public init()
+  public init(cardNumber: Swift.String?, cardExp: Swift.String?, cvv: Swift.String?)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum CommonResponse : Swift.String, Swift.CaseIterable {
+  case success
+  case DSEMSScriptNotFound
+  case accessTokenExpired
+  public var response: Swift.String {
+    get
+  }
+  public init?(rawValue: Swift.String)
+  public typealias AllCases = [SecoraWalletSDK.CommonResponse]
+  public typealias RawValue = Swift.String
+  nonisolated public static var allCases: [SecoraWalletSDK.CommonResponse] {
+    get
+  }
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum SharedKeychainOperation {
+  case save(_: Swift.String, forKey: Swift.String)
+  case retrieve(forKey: Swift.String)
+  case delete(forKey: Swift.String)
+  case retrieveAll(withPrefix: Swift.String)
+}
+public enum SharedKeychainResult {
+  case saved(Swift.Bool)
+  case value(Swift.String?)
+  case deleted
+  case values([Swift.String : Swift.String])
+}
+@_hasMissingDesignatedInitializers final public class SharedKeychainBridge {
+  public static let shared: SecoraWalletSDK.SharedKeychainBridge
+  @discardableResult
+  final public func perform(_ operation: SecoraWalletSDK.SharedKeychainOperation) -> SecoraWalletSDK.SharedKeychainResult
+  @objc deinit
+}
+public protocol KeychainHelperProtocol {
+  func save(_ value: Swift.String, forKey key: Swift.String) -> Swift.Bool
+  func loadDeviceIdentifier(key: Swift.String) -> Foundation.Data?
+  func saveDeviceIdentifier(key: Swift.String, data: Foundation.Data) -> Swift.Bool
+  func delete(forKey key: Swift.String)
+  func readString(forKey key: Swift.String) -> Swift.String?
+}
+public enum SecoraKeychainCache {
+  public static func readGenericPassword(account: Swift.String) -> Foundation.Data?
+  public static func allGenericPasswordAccounts() -> [Swift.String]
+  public static func didWrite(_ data: Foundation.Data, account: Swift.String)
+  public static func didDelete(account: Swift.String)
+  public static func removeAll()
+}
+public enum SDKUtils {
+  public static func getDeviceDetails() -> [Swift.String : Any]
+  public static func hostDeviceModel() -> Swift.String
+}
+public struct URLConstants {
+  public static let shared: SecoraWalletSDK.URLConstants
+  public static let pathDelimiter: Swift.String
+  public static let attestationChallengeRelativePath: Swift.String
+  public static let baseURLConfigKey: Swift.String
+  public enum Environment : Swift.String {
+    case test
+    case cert
+    case uat
+    case prod
+    case local
+    case other
+    public var cardBINDigitCount: Swift.Int {
+      get
+    }
+    public init?(rawValue: Swift.String)
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public var baseURL: Swift.String {
+    get
+  }
+  public var environment: SecoraWalletSDK.URLConstants.Environment {
+    get
+  }
+  public var currentEnvironmentDisplayToken: Swift.String {
+    get
+  }
+  public func truncatedCardBIN(from stored: Swift.String?, fallback: Swift.String = "5186") -> Swift.String
+  public var omitsCurrentSequenceCounter: Swift.Bool {
+    get
+  }
+  public var currentSequenceCounterForAPI: Swift.Int? {
+    get
+  }
+  public var logoutAuthTokensLegacySegment: Swift.String {
+    get
+    nonmutating set
+  }
+  public var logoutAuthTokensLegacyReplacement: Swift.String {
+    get
+    nonmutating set
+  }
+  public var userServiceBaseURL: Swift.String {
+    get
+  }
+  public var logoutAuthTokensBaseURL: Swift.String {
+    get
+  }
+  public var tokenServiceBaseURL: Swift.String {
+    get
+  }
+  public var oidcServiceBaseURL: Swift.String {
+    get
+  }
+  public var oidcServiceV3BaseURL: Swift.String {
+    get
+  }
+  public var attestationChallengeBaseURL: Swift.String {
+    get
+  }
+}
+public struct SecoraUser : Swift.Codable, Swift.Equatable {
+  public var firstName: Swift.String?
+  public var lastName: Swift.String?
+  public var email: Swift.String?
+  public var phoneNumber: Swift.String?
+  public var password: Swift.String?
+  public var dob: Swift.String?
+  public var gender: Swift.String?
+  public var termsAndConditionAcceptedDateTime: Swift.String?
+  public var rnsInfo: [Swift.String : Any]?
+  public var seDetails: [Swift.String : Any]?
+  public var walletId: Swift.String?
+  public var promotionMessages: Swift.String?
+  public static func == (lhs: SecoraWalletSDK.SecoraUser, rhs: SecoraWalletSDK.SecoraUser) -> Swift.Bool
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public typealias NetworkCompletionResponse = (_ data: Foundation.Data?, _ response: Foundation.URLResponse?, _ error: SecoraWalletSDK.WalletAPIError?) -> Swift.Void
+public typealias WalletErrorPair = (message: Swift.String?, code: Swift.String?)
+public struct WalletAPIError : Swift.Error, Swift.Equatable {
+  public let message: Swift.String?
+  public let code: Swift.String?
+  public init(message: Swift.String?, code: Swift.String?)
+  public init?(_ pair: SecoraWalletSDK.WalletErrorPair?)
+  public var isServiceUnavailable: Swift.Bool {
+    get
+  }
+  public var pair: SecoraWalletSDK.WalletErrorPair {
+    get
+  }
+  public var normalizedMessage: Swift.String {
+    get
+  }
+  public var normalizedCode: Swift.String {
+    get
+  }
+  public func hasCode(_ value: Swift.String) -> Swift.Bool
+  public func codeContains(_ fragment: Swift.String) -> Swift.Bool
+  public func messageContains(_ fragment: Swift.String) -> Swift.Bool
+  public var isTokenStatusAlreadyUpdated: Swift.Bool {
+    get
+  }
+  public var isTokenStatusAlreadyUpdatedByOEM: Swift.Bool {
+    get
+  }
+  public var isWearableAppInstanceIdMissing: Swift.Bool {
+    get
+  }
+  public var isDeviceAlreadyRegistered: Swift.Bool {
+    get
+  }
+  public var isRegistrationTimeout: Swift.Bool {
+    get
+  }
+  public static func == (a: SecoraWalletSDK.WalletAPIError, b: SecoraWalletSDK.WalletAPIError) -> Swift.Bool
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class SecoraNetworkManager : ObjectiveC.NSObject, Foundation.URLSessionDelegate, Foundation.URLSessionDataDelegate, Foundation.URLSessionTaskDelegate {
+  public static var shared: SecoraWalletSDK.SecoraNetworkManager
+  public static let networkReachabilityDidChangeNotification: Foundation.Notification.Name
+  public var isNetworkReachable: Swift.Bool {
+    get
+  }
+  @objc public func urlSession(_: Foundation.URLSession, didReceive challenge: Foundation.URLAuthenticationChallenge, completionHandler: @escaping (Foundation.URLSession.AuthChallengeDisposition, Foundation.URLCredential?) -> Swift.Void)
+  @objc public func urlSession(_: Foundation.URLSession, dataTask: Foundation.URLSessionDataTask, didReceive data: Foundation.Data)
+  @objc public func urlSession(_: Foundation.URLSession, task: Foundation.URLSessionTask, didCompleteWithError error: (any Swift.Error)?)
+  @objc deinit
+}
+public enum SecoraWalletError : Swift.Error, Swift.Equatable {
+  case authenticationExpired
+  case network(message: Swift.String?)
+  case server(status: Swift.String?, code: Swift.String?, message: Swift.String?)
+  case validation(Swift.String)
+  case crypto(Swift.String)
+  case decoding(Swift.String)
+  case notFound(Swift.String)
+  case unknown(message: Swift.String?, code: Swift.String?)
+  public init(_ apiError: SecoraWalletSDK.WalletAPIError)
+  public var apiError: SecoraWalletSDK.WalletAPIError {
+    get
+  }
+  public var isServiceUnavailable: Swift.Bool {
+    get
+  }
+  public static func == (a: SecoraWalletSDK.SecoraWalletError, b: SecoraWalletSDK.SecoraWalletError) -> Swift.Bool
+}
+extension SecoraWalletSDK.SecoraWalletError : Foundation.LocalizedError {
+  public var errorDescription: Swift.String? {
+    get
+  }
+}
+extension SecoraWalletSDK.WalletAPIError {
+  public var typed: SecoraWalletSDK.SecoraWalletError {
+    get
+  }
+  public var isAuthenticationFailure: Swift.Bool {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers final public class PreferenceManager : ObjectiveC.NSObject {
+  public static let shared: SecoraWalletSDK.PreferenceManager
+  final public var walletAppInstanceId: Swift.String? {
+    get
+    set
+  }
+  final public func getPaymentAppInstanceID(identity: Swift.String?) -> Swift.String?
+  final public func setPaymentAppInstanceID(_ value: Swift.String?, identity: Swift.String?)
+  @objc deinit
+}
+public enum SDKPreferences {
+  public static var store: Foundation.UserDefaults
+  public static func object(forKey key: Swift.String) -> Any?
+  public static func string(forKey key: Swift.String) -> Swift.String?
+  public static func stringArray(forKey key: Swift.String) -> [Swift.String]?
+  public static func data(forKey key: Swift.String) -> Foundation.Data?
+  public static func bool(forKey key: Swift.String) -> Swift.Bool
+  public static func dictionary(forKey key: Swift.String) -> [Swift.String : Any]?
+  public static func set(_ value: Any?, forKey key: Swift.String)
+  public static func removeObject(forKey key: Swift.String)
+}
+public struct AuthenticationMethodSelection {
+  public let id: Swift.String
+  public let key: Swift.String
+  public let value: Swift.String
+  public init(id: Swift.String, key: Swift.String, value: Swift.String)
+}
+@_hasMissingDesignatedInitializers final public class CheckEligibilityRequest {
+  public static let shared: SecoraWalletSDK.CheckEligibilityRequest
+  @objc deinit
+}
+public struct CheckEligibilityParams {
+  public var wearableAppInstanceId: Swift.String
+  public var digitizationReferenceNumber: Swift.String
+  public var tlvA6: Swift.String?
+  public var tag85: Swift.String?
+  public var tag86: Swift.String?
+  public var casdPkCertificate: Swift.String?
+  public init(wearableAppInstanceId: Swift.String, digitizationReferenceNumber: Swift.String, tlvA6: Swift.String?, tag85: Swift.String?, tag86: Swift.String?, casdPkCertificate: Swift.String? = nil)
+}
+public enum ProvisionStatus {
+  public static let success: Swift.String
+  public static let error: Swift.String
+}
+@_hasMissingDesignatedInitializers final public class VerifyActivationCode {
+  public static let shared: SecoraWalletSDK.VerifyActivationCode
+  final public func verifyAuthenticationCode(digitizationReferenceNumber: Swift.String, wearableAppInstanceId: Swift.String, authenticationCode: Swift.String, completionHandler: @escaping (SecoraWalletSDK.VerifyAuthenticationCodeResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class ClearWearableDeviceCdcvm {
+  public static let shared: SecoraWalletSDK.ClearWearableDeviceCdcvm
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class GetPaymentDeviceList {
+  public static let shared: SecoraWalletSDK.GetPaymentDeviceList
+  final public func fetchPaymentDevices(completionHandler: @escaping (SecoraWalletSDK.PaymentDeviceListResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  final public func clearStoredDevicePaymentMap()
+  final public func getSavedDeviceNames() -> [Swift.String]
+  final public func getStoredDevicePaymentMap() -> [Swift.String : Swift.String]
+  final public func shouldAllowDeviceAccess(deviceName _: Swift.String) -> Swift.Bool
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class GetWearableModels {
+  public static let shared: SecoraWalletSDK.GetWearableModels
+  final public func fetchWearableModels(completionHandler: @escaping (SecoraWalletSDK.FetchWearableModelsResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public static func isModelAllowed(cplcWearableModelId: Swift.String, in models: [SecoraWalletSDK.WearableModel]) -> Swift.Bool
+  public static let genericWearableModelId: Swift.String
+  public static func isAdvertisedNameAllowed(_ advertisedName: Swift.String, in models: [SecoraWalletSDK.WearableModel]) -> Swift.Bool
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class WearableCDCVMChallenge {
+  public static let shared: SecoraWalletSDK.WearableCDCVMChallenge
+  public static func codeChallenge(fromCdcvmChallenge bytes: [Swift.UInt8]) -> Swift.String?
+  public static func decodedCdcvmChallenge(fromServerValue raw: Swift.String) -> [Swift.UInt8]?
+  @objc deinit
+}
+extension SecoraWalletSDK.SecoraWalletSDKService {
+  public func registerTDS(registrationCode: Swift.String, digitizationReferenceNumber: Swift.String)
+}
+public struct PaymentDeviceListResponseBody : Swift.Decodable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var paymentDeviceLists: [SecoraWalletSDK.PaymentDeviceList]
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PrepSEResponseBody {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var digitizationReferenceNumber: Swift.String?
+  public var script: [SecoraWalletSDK.scripts]?
+  public var pnoType: Swift.String?
+  public var tlva6: Swift.String?
+  public var appletInstanceAids: [Swift.String]?
+  public var apsdAid: Swift.String?
+  public var installInstanceAids: Swift.String?
+}
+public struct GetAssetsResponseBody {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var firstCardBackgroundImageBase64: Swift.String? {
+    get
+  }
+}
+public struct UserLoginResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+}
+public struct FetchAttestationChallengeResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var challenge: Swift.String?
+  public var expiresIn: Swift.Int?
+}
+public struct UserLogoutResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+}
+public struct FetchPaymentDevicesResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var paymentDeviceLists: [SecoraWalletSDK.PaymentDeviceList]
+}
+public struct RemovePaymentDeviceResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var responseId: Swift.String?
+  public var deleteScriptList: [SecoraWalletSDK.DeleteScript]?
+}
+public struct SaveChallengeResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+}
+public struct ResetWearableDeviceResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+}
+public struct PerformFactoryResetCleanupResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+}
+public struct CheckEligibilityResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var digitizationReferenceNumber: Swift.String?
+  public var termsAndConditionsAssetId: Swift.String?
+  public var pnoType: Swift.String?
+  public var mediaContents: [SecoraWalletSDK.MediaContent]?
+  public init(statusMessage: Swift.String? = nil, statusCode: Swift.String? = nil, digitizationReferenceNumber: Swift.String? = nil, termsAndConditionsAssetId: Swift.String? = nil, pnoType: Swift.String? = nil, mediaContents: [SecoraWalletSDK.MediaContent]? = nil)
+}
+public enum DigitizeCardResponse {
+  case vts(SecoraWalletSDK.DigitizeResponse)
+  case mdes(SecoraWalletSDK.DigitizeResponseMDES)
+  case rupay(SecoraWalletSDK.DigitizeResponseMDES)
+}
+public struct FetchProvisionedDataResponse {
+  public var apduCommands: [SecoraWalletSDK.ApduCommands]?
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public init(apduCommands: [SecoraWalletSDK.ApduCommands]?, statusMessage: Swift.String?, statusCode: Swift.String?)
+}
+public struct NotifyProvisionStatusResponse {
+  public var apduCommands: [SecoraWalletSDK.ApduCommands]?
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public init(apduCommands: [SecoraWalletSDK.ApduCommands]?, statusMessage: Swift.String?, statusCode: Swift.String?)
+}
+public struct UpdateCardStatusResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var responseId: Swift.String?
+  public var deleteScriptList: [SecoraWalletSDK.DeleteScript]?
+}
+public struct FetchSetupScriptsResponse : Swift.Decodable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var setupScripts: [SecoraWalletSDK.SetupScriptsSubResponse]
+  public init(statusMessage: Swift.String?, statusCode: Swift.String?, setupScripts: [SecoraWalletSDK.SetupScriptsSubResponse])
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PrepareSecureElementResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var digitizationReferenceNumber: Swift.String?
+  public var script: [SecoraWalletSDK.scripts]?
+  public var pnoType: Swift.String?
+  public var tlva6: Swift.String?
+  public var appletInstanceAids: [Swift.String]?
+  public var apsdAid: Swift.String?
+  public var installInstanceAids: Swift.String?
+}
+public struct FetchPrepSeScriptsResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var digitizationReferenceNumber: Swift.String?
+  public var script: [SecoraWalletSDK.scripts]?
+  public var pnoType: Swift.String?
+  public var tlva6: Swift.String?
+  public var appletInstanceAids: [Swift.String]?
+  public var apsdAid: Swift.String?
+  public var installInstanceAids: Swift.String?
+}
+public struct FetchProvisionedCardsResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var cardList: [SecoraWalletSDK.CardBody]?
+  public var apduCommandsIncluded: Swift.Bool?
+}
+public struct SetCardAsDefaultResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var responseId: Swift.String?
+}
+public struct FetchAssetResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var firstCardBackgroundImageBase64: Swift.String? {
+    get
+  }
+}
+public struct FetchPendingTasksResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var deleteScriptList: [SecoraWalletSDK.DeleteScript]?
+}
+public struct AcknowledgePendingTaskResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+}
+public struct DeLinkRegisterPaymentDeviceRequest : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct VerifyActivationCodeRequestBodyVTS : Swift.Encodable {
+  public var requestId: Swift.String
+  public var oemId: Swift.String
+  public var userId: Swift.String
+  public var walletAppInstanceId: Swift.String
+  public var wearableAppInstanceId: Swift.String
+  public var digitizationReferenceNumber: Swift.String
+  public var authenticationMethod: Swift.String
+  public var authenticationCode: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct VerifyActivationCodeRequestBodyMDES : Swift.Encodable {
+  public var requestId: Swift.String
+  public var oemId: Swift.String
+  public var userId: Swift.String
+  public var walletAppInstanceId: Swift.String
+  public var wearableAppInstanceId: Swift.String
+  public var digitizationReferenceNumber: Swift.String
+  public var authenticationCode: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct VerifyActivationCodeRequestBodyRUPAY : Swift.Encodable {
+  public var wearableAppInstanceId: Swift.String
+  public var digitizationReferenceNumber: Swift.String
+  public var authenticationCode: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct DigitizeRequestBody : Swift.Codable {
+  public struct DigitizeEligibilityReceipt : Swift.Codable {
+    public func encode(to encoder: any Swift.Encoder) throws
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  public struct ssdData : Swift.Codable {
+    public func encode(to encoder: any Swift.Encoder) throws
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  public struct DigitizeChannelSecurityContext : Swift.Codable {
+    public struct DigitizeChannelInfo : Swift.Codable {
+      public func encode(to encoder: any Swift.Encoder) throws
+      public init(from decoder: any Swift.Decoder) throws
+    }
+    public struct DigitizeDeviceCert : Swift.Codable {
+      public func encode(to encoder: any Swift.Encoder) throws
+      public init(from decoder: any Swift.Decoder) throws
+    }
+    public func encode(to encoder: any Swift.Encoder) throws
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  public struct VtsCert : Swift.Codable {
+    public func encode(to encoder: any Swift.Encoder) throws
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct DigitizeRequestBodyMDES : Swift.Encodable {
+  public struct EligibilityReceipt : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public struct FundingAccountInfo : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public struct EncryptedPayload : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct PNOCertificatesRequestBody : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct SignedCertificateRequestBody : Swift.Encodable {
+  public var deviceInfo: SecoraWalletSDK.DeviceInfo?
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct SigningData : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct GetTransactionHistoryRequest : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct GetTransactionHistoryRequestMDES : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct GetTransactionHistoryRequestRupay : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct GetRegistrationCodeRequest : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct TransactionRegisterRequest : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct TDSGetTransactionsRequest : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct GetTransactionHistoryRequestVTS : Swift.Encodable {
+  public struct ChannelInfo : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public struct DeviceCert : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public struct vtsCert : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct WearableChannelSecurityContext : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct WearableDeviceInfo : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct EligibilityHostDeviceInfo : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct CardInfo : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct DeviceInfo : Swift.Encodable {
+  public struct ChannelInfo : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public struct DeviceCert : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public struct vtsCert : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct CheckEligibilityRequestBodyMDES : Swift.Encodable {
+  public struct WearableDeviceInfoMDES : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public struct FundingAccountInfo : Swift.Encodable {
+    public struct EncryptedPayloadMDES : Swift.Encodable {
+      public func encode(to encoder: any Swift.Encoder) throws
+    }
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct CheckEligibilitySEInfo : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct CheckEligibilityRequestBodyRUPAY : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct WearableDeviceInfoRUPAY : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct DeviceInfoRUPAY : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct DigitizeRequestBodyRUPAY : Swift.Encodable {
+  public struct SSDData : Swift.Encodable {
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct FetchProvisioningDataRequest : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct NotifyProvisionStatusRequest : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct ApduResponseItem : Swift.Encodable {
+  public init(apduCommandId: Swift.String, apduCommandResponse: Swift.String)
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct UpdateCardStatusParams {
+  public let digitizationReferenceNumber: Swift.String
+  public let wearableAppInstanceId: Swift.String
+  public let deviceConnected: Swift.Bool
+  public let status: Swift.String
+  public let card: SecoraWalletSDK.Card?
+  public let pnoType: Swift.String
+  public init(digitizationReferenceNumber: Swift.String, wearableAppInstanceId: Swift.String, deviceConnected: Swift.Bool, status: Swift.String, card: SecoraWalletSDK.Card?, pnoType: Swift.String)
+}
+public struct CaptureCardDetailsResponse : Swift.Equatable {
+  public let pnoType: Swift.String
+  public let maskedCardNumber: Swift.String
+  public init(pnoType: Swift.String, maskedCardNumber: Swift.String)
+  public static func == (a: SecoraWalletSDK.CaptureCardDetailsResponse, b: SecoraWalletSDK.CaptureCardDetailsResponse) -> Swift.Bool
+}
+public enum AddCardEntryError : Swift.Error {
+  case cancelled
+  case validationFailed(Swift.String)
+}
+public struct PrepSERequestBody : Swift.Codable {
+  public var currentSequenceCounter: Swift.Int?
+  public init(seInfo: SecoraWalletSDK.SEInfo, wearableDeviceInfo: SecoraWalletSDK.PaymentDeviceInfoForPrepSE, cplcIcTypeIdAndSeGroupId: Swift.String, cardBIN: Swift.String, wearableAppInstanceId: Swift.String, truncatedHashPan: Swift.String, currentSequenceCounter: Swift.Int? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct SEScriptPreparationRequestBody : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct WearableCDCVMChallengeRequestBody : Swift.Codable {
+  public var wearableAppInstanceId: Swift.String
+  public var cdcvmChallenge: Swift.String
+  public init(wearableAppInstanceId: Swift.String, cdcvmChallenge: Swift.String)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct RegisterPaymentDeviceRequestBody : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct SEInfo : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct SECapabilities : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentDeviceInfo : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentDeviceInfo1 : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentDeviceInfoForPrepSE : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct OIDCLoginRequestBody : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct LoginConsumerMetadata : Swift.Encodable {
+  public let type: Swift.String
+  public let value: Swift.String
+  public init(type: Swift.String, value: Swift.String)
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct AttestedLoginEvidence {
+  public let challenge: Swift.String
+  public let attestationObject: Foundation.Data
+  public let keyId: Swift.String
+  public let assertion: Foundation.Data
+  public let wrappingPublicKey: Foundation.Data
+  public init(challenge: Swift.String, attestationObject: Foundation.Data, keyId: Swift.String, assertion: Foundation.Data, wrappingPublicKey: Foundation.Data)
+}
+public struct OceLoginMaterial {
+  public let oceKeyId: Swift.String?
+  public let ocePublicKeyCertificate: Swift.String?
+  public let kaKlocPublicKeyCertificate: Swift.String?
+  public let encryptedOcePrivateKey: Swift.String?
+  public let protectedTransportKey: Swift.String?
+  public init(oceKeyId: Swift.String?, ocePublicKeyCertificate: Swift.String?, kaKlocPublicKeyCertificate: Swift.String? = nil, encryptedOcePrivateKey: Swift.String?, protectedTransportKey: Swift.String?)
+  public var ocePublicKey: Swift.String? {
+    get
+  }
+  public var hasIosWrap: Swift.Bool {
+    get
+  }
+}
+public struct GetActivationCodeRequestBody : Swift.Encodable {
+  public var requestId: Swift.String?
+  public var walletAppId: Swift.String?
+  public var userId: Swift.String?
+  public var walletAppInstanceId: Swift.String?
+  public var wearableAppInstanceId: Swift.String?
+  public var digitizationReferenceNumber: Swift.String?
+  public var authenticationMethod: SecoraWalletSDK.authenticationMethod?
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct authenticationMethod : Swift.Encodable {
+  public var id: Swift.String
+  public var type: Swift.String
+  public var value: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct UserInfo {
+  public var cardNumber: Swift.String?
+  public var cvv: Swift.String?
+  public var expiryDate: Swift.String?
+  public init(cardNumber: Swift.String, cvv: Swift.String, expiryDate: Swift.String)
+}
+public struct UpdateTransactionNotificationRequest : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct CardAsDefaultRequest : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct RefreshTokenRequest : Swift.Encodable {
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct RedigitizeCardParams {
+  public var digitizationReferenceNumber: Swift.String
+  public var wearableAppInstanceId: Swift.String
+  public var pnoType: SecoraWalletSDK.PnoType
+  public var initResponse: SecoraWalletSDK.PrepareRedigitizeCardResponse?
+  public var casdCert: Swift.String
+  public var sdScript: Swift.String?
+  public var tag85: Swift.String?
+  public var tag86: Swift.String?
+  public var truncatedHashPan: Swift.String?
+  public init(digitizationReferenceNumber: Swift.String, wearableAppInstanceId: Swift.String, pnoType: SecoraWalletSDK.PnoType, initResponse: SecoraWalletSDK.PrepareRedigitizeCardResponse? = nil, casdCert: Swift.String, sdScript: Swift.String? = nil, tag85: Swift.String? = nil, tag86: Swift.String? = nil, truncatedHashPan: Swift.String? = nil)
+}
+public struct GetTransactionHistoryResponse : Swift.Decodable {
+  public var statusMessage: Swift.String
+  public var statusCode: Swift.String
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct DevicePendingTaskResponse : Swift.Decodable {
+  public let statusMessage: Swift.String?
+  public let statusCode: Swift.String?
+  public let deleteScriptList: [SecoraWalletSDK.DeleteScript]?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct DeleteScript : Swift.Decodable {
+  public let purpose: Swift.String?
+  public let scriptId: Swift.Int64?
+  public let digitizationReferenceNumber: Swift.String?
+  public let scriptData: Swift.String?
+  public init(purpose: Swift.String?, scriptId: Swift.Int64?, digitizationReferenceNumber: Swift.String?, scriptData: Swift.String?)
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct TokenTransaction : Swift.Decodable {
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct MDESGetTransactionHistoryResponse : Swift.Decodable {
+  public var statusMessage: Swift.String
+  public var statusCode: Swift.String
+  public var tokenTransactions: [SecoraWalletSDK.MDESTokenTransaction]
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct MDESTokenTransaction : Swift.Decodable {
+  public var tokenUniqueReference: Swift.String?
+  public var transactionIdentifier: Swift.String?
+  public var transactionType: Swift.String?
+  public var amount: Swift.String?
+  public var currencyCode: Swift.String?
+  public var authorizationStatus: Swift.String?
+  public var transactionTimestamp: Swift.String?
+  public var transactionTimestampAlt: Swift.String?
+  public var merchantName: Swift.String?
+  public var merchantType: Swift.String?
+  public var merchantPostalCode: Swift.String?
+  public var transactionStatus: Swift.String?
+  public var encTransactionInfo: Swift.String?
+  public var transactionID: Swift.String?
+  public var transactionDate: Swift.String?
+  public var industryCatgCode: Swift.Int?
+  public var industryCatgName: Swift.String?
+  public var industryCode: Swift.Int?
+  public var merchantZipCode: Swift.String?
+  public var merchantCity: Swift.String?
+  public var usingThisToken: Swift.Bool?
+  public var atc: Swift.String?
+  public var vProvisionedTokenID: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct VTSGetTransactionHistoryResponse : Swift.Decodable {
+  public var statusMessage: Swift.String
+  public var statusCode: Swift.String
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct VTSTransactionDetail : Swift.Decodable {
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct CheckEligibilityResponseBody : Swift.Codable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var digitizationReferenceNumber: Swift.String?
+  public var termsAndConditionsAssetId: Swift.String?
+  public var pnoType: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct CheckEligibilityResponseMDES : Swift.Decodable {
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ProvisionedCardsResponse : Swift.Decodable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var cardList: [SecoraWalletSDK.Card]?
+  public var apduCommands: SecoraWalletSDK.ApduCommands?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Card : Swift.Decodable {
+  public var dpanSuffix: Swift.String?
+  public var wearableAppInstanceId: Swift.String?
+  public var panUniqueReference: Swift.String?
+  public var tokenUniqueReference: Swift.String?
+  public var status: Swift.String?
+  public var pnoType: Swift.String?
+  public var appletInstanceAids: [Swift.String]?
+  public var productConfig: SecoraWalletSDK.ProductConfig?
+  public var tokenInfo: SecoraWalletSDK.TokenInfo1?
+  public var cardAsDefault: Swift.Bool?
+  public var ppseFileName: Swift.String?
+  public var apsdAid: Swift.String?
+  public var isTransactionNotificationEnabled: Swift.Bool?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct CardBody : Swift.Codable {
+  public var expirationDate: Swift.String?
+  public var dpanSuffix: Swift.String?
+  public var digitizationReferenceNumber: Swift.String?
+  public var status: Swift.String?
+  public var panUniqueReference: Swift.String?
+  public var wearableAppInstanceId: Swift.String?
+  public var tokenUniqueReference: Swift.String?
+  public var pnoType: Swift.String?
+  public var cardDecision: Swift.String?
+  public var cardAsDefault: Swift.Bool?
+  public var ppseFileName: Swift.String?
+  public var appletInstanceAids: [Swift.String]?
+  public var apsdAid: Swift.String?
+  public var tdsRegistrationUrl: Swift.String?
+  public var isTransactionNotificationEnabled: Swift.Bool?
+  public var productConfig: SecoraWalletSDK.ProductConfig?
+  public var tokenInfo: SecoraWalletSDK.TokenInfo1?
+  public var redigitizationStatus: Swift.String?
+  public init()
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ProvisionedCardsResponseBody : Swift.Codable {
+  public var cardList: [SecoraWalletSDK.CardBody]?
+  public var apduCommandsIncluded: Swift.Bool?
+  public init(statusMessage: Swift.String?, statusCode: Swift.String?, cardList: [SecoraWalletSDK.CardBody]?, apduCommandsIncluded: Swift.Bool? = nil)
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct TokenInfo1 : Swift.Codable {
+  public var tokenPanSuffix: Swift.String?
+  public var accountPanSuffix: Swift.String?
+  public var tokenExpiry: Swift.String?
+  public var isDSRPCapable: Swift.Bool?
+  public var accountStatus: Swift.String?
+  public var isTokenizable: Swift.String?
+  public var expiryDatePrintedInd: Swift.String?
+  public var cvv2PrintedInd: Swift.String?
+  public var paymentAccountReference: Swift.String?
+  public var enabledServices: SecoraWalletSDK.EnabledServices1?
+  public var verificationResults: SecoraWalletSDK.VerificationResults1?
+  public init()
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct EnabledServices1 : Swift.Codable {
+  public var merchantPresentedQR: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct VerificationResults1 : Swift.Codable {
+  public var cvv2VerificationCode: Swift.String?
+  public var addressVerificationCode: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct AuthenticationMethod : Swift.Decodable {
+  public init(from decoder: any Swift.Decoder) throws
+  public init(id: Swift.String?, key: Swift.String?, type: Swift.String?, value: Swift.String?)
+}
+public struct VerifyAuthenticationCodeResponse : Swift.Decodable {
+  public var statusMessage: Swift.String
+  public var statusCode: Swift.String
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct GenerateAuthenticationCodeResponse : Swift.Codable {
+  public var statusMessage: Swift.String
+  public var statusCode: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct GetRegistrationCodeResponse : Swift.Decodable {
+  public var responseId: Swift.String?
+  public var responseHost: Swift.String?
+  public var registrationCode1: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct TDSRegisterResponse : Swift.Decodable {
+  public var responseHost: Swift.String?
+  public var authenticationCode: Swift.String?
+  public var tdsUrl: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct TDSGetTransactionsResponse : Swift.Decodable {
+  public var responseHost: Swift.String?
+  public var authenticationCode: Swift.String?
+  public var transactions: [SecoraWalletSDK.MDESTokenTransaction]?
+  public var tokenTransactions: [SecoraWalletSDK.MDESTokenTransaction]?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct DigitizeResponseMDES : Swift.Decodable {
+  public var decision: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ProductConfig : Swift.Codable {
+  public var brandLogoAssetId: Swift.String?
+  public var issuerLogoAssetId: Swift.String?
+  public var isCoBranded: Swift.String?
+  public var coBrandName: Swift.String?
+  public var coBrandLogoAssetId: Swift.String?
+  public var cardBackgroundCombinedAssetId: Swift.String?
+  public var cardBackgroundAssetId: Swift.String?
+  public var iconAssetId: Swift.String?
+  public var foregroundColor: Swift.String?
+  public var backgroundColor: Swift.String?
+  public var issuerName: Swift.String?
+  public var shortDescription: Swift.String?
+  public var longDescription: Swift.String?
+  public var customerServiceUrl: Swift.String?
+  public var customerServiceEmail: Swift.String?
+  public var customerServicePhoneNumber: Swift.String?
+  public var termsAndConditionsUrl: Swift.String?
+  public var privacyPolicyUrl: Swift.String?
+  public var issuerProductConfigCode: Swift.String?
+  public var issuerMobileApp: SecoraWalletSDK.IssuerMobileApp?
+  public init()
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct IssuerMobileApp : Swift.Codable {
+  public var openIssuerMobileAppAndroidIntent: SecoraWalletSDK.IssuerAppIntent?
+  public var openIssuerMobileAppIOSDeepLinkingUrl: SecoraWalletSDK.IOSDeepLinkingUrl?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct IssuerAppIntent : Swift.Codable {
+  public var action: Swift.String?
+  public var packageName: Swift.String?
+  public var extraTextValue: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct IOSDeepLinkingUrl : Swift.Codable {
+  public var deepLinkingUrl: Swift.String?
+  public var extraTextValue: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct DigitizeResponse : Swift.Decodable {
+  public var decision: Swift.String?
+  public var provisionStatus: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct MediaContent : Swift.Codable {
+  public var type: Swift.String?
+  public var height: Swift.String?
+  public var width: Swift.String?
+  public var data: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct BaseResponse {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+}
+public struct acknowledgeBaseResponse : Swift.Codable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentDeviceListResponse : Swift.Decodable {
+  public var paymentDeviceLists: [SecoraWalletSDK.PaymentDeviceList]
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentDeviceBody : Swift.Codable {
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct PaymentDeviceList : Swift.Codable {
+  public var userId: Swift.Int?
+  public var walletAppInstanceId: Swift.String?
+  public var seId: Swift.String?
+  public var wearableAppInstanceId: Swift.String?
+  public var deviceModel: Swift.String?
+  public var wearableDeviceModelId: Swift.String?
+  public var cdcvmChallenge: Swift.String?
+  public var deviceName: Swift.String
+  public var status: Swift.String?
+  public var deviceMediaContent: SecoraWalletSDK.DeviceMediaContent?
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct DeviceMediaContent : Swift.Codable {
+  public var type: Swift.String?
+  public var height: Swift.String?
+  public var width: Swift.String?
+  public var data: Swift.String?
+  public init(type: Swift.String? = nil, height: Swift.String? = nil, width: Swift.String? = nil, data: Swift.String? = nil)
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct PrepSEBaseResponseBody : Swift.Decodable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PrepSEResponse : Swift.Decodable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var digitizationReferenceNumber: Swift.String?
+  public var script: [SecoraWalletSDK.scripts]?
+  public var pnoType: Swift.String?
+  public var tlva6: Swift.String?
+  public var apsdAid: Swift.String?
+  public var appletInstanceAids: [Swift.String]?
+  public var installInstanceAids: Swift.String?
+  public init(statusMessage: Swift.String?, statusCode: Swift.String?, digitizationReferenceNumber: Swift.String?, script: [SecoraWalletSDK.scripts]?, pnoType: Swift.String?)
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct SEScriptPreparationResponse : Swift.Decodable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var digitizationReferenceNumber: Swift.String?
+  public var pnoType: Swift.String?
+  public var script: [SecoraWalletSDK.scripts]?
+  public var appletInstanceAids: [Swift.String]?
+  public var apsdAid: Swift.String?
+  public var tlvA6: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+}
+extension SecoraWalletSDK.PrepSEResponse {
+  public func logDecodedScriptData()
+}
+public struct scripts : Swift.Codable {
+  public var purpose: Swift.String?
+  public var scriptData: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+  public init(purpose: Swift.String? = nil, scriptData: Swift.String? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+extension SecoraWalletSDK.scripts {
+  public func decodeScriptData() -> [Swift.String : Any]?
+  public func decodeAPDUList() -> [[Swift.String : Any]]?
+  public func decodeScriptDataAsPrettyJSON() -> Swift.String?
+}
+public struct RegisterPaymentDeviceResponse : Swift.Codable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var wearableAppInstanceId: Swift.String?
+  public init(statusMessage: Swift.String? = nil, statusCode: Swift.String? = nil, wearableAppInstanceId: Swift.String? = nil)
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct ApduCommands : Swift.Codable {
+  public var appletInstanceAID: Swift.String?
+  public var priorityCode: Swift.String?
+  public var apduLines: [SecoraWalletSDK.ApduLine]
+  public init(appletInstanceAID: Swift.String? = nil, priorityCode: Swift.String? = nil, apduLines: [SecoraWalletSDK.ApduLine])
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct ApduLine : Swift.Codable {
+  public var apduCommandId: Swift.String
+  public var apduCommand: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ResponseBody : Swift.Decodable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public struct JWTToken : Swift.Decodable {
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PNOCertificatesResponse : Swift.Codable {
+  public var statusMessage: Swift.String
+  public var statusCode: Swift.String
+  public struct Certificate : Swift.Codable {
+    public init(from decoder: any Swift.Decoder) throws
+    public func encode(to encoder: any Swift.Encoder) throws
+  }
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct SignedCertificateResponse : Swift.Codable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public enum Codingkeys : Swift.String, Swift.CodingKey {
+    case statusMessage
+    case statusCode
+    case signingDatas
+    public init?(rawValue: Swift.String)
+    public init?(stringValue: Swift.String)
+    public init?(intValue: Swift.Int)
+    public typealias RawValue = Swift.String
+    public var intValue: Swift.Int? {
+      get
+    }
+    public var rawValue: Swift.String {
+      get
+    }
+    public var stringValue: Swift.String {
+      get
+    }
+  }
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct signingDataResp : Swift.Codable {
+  public enum CodingKeys : Swift.String, Swift.CodingKey {
+    case type
+    case data
+    public init?(rawValue: Swift.String)
+    public init?(stringValue: Swift.String)
+    public init?(intValue: Swift.Int)
+    public typealias RawValue = Swift.String
+    public var intValue: Swift.Int? {
+      get
+    }
+    public var rawValue: Swift.String {
+      get
+    }
+    public var stringValue: Swift.String {
+      get
+    }
+  }
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct DeLinkRegisterPaymentDeviceResponse : Swift.Decodable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var deleteScriptList: [SecoraWalletSDK.DeleteScript]?
+  public enum CodingKeys : Swift.CodingKey {
+    case statusMessage
+    case statusCode
+    case responseId
+    case deleteScriptList
+    public init?(stringValue: Swift.String)
+    public init?(intValue: Swift.Int)
+    public static func == (a: SecoraWalletSDK.DeLinkRegisterPaymentDeviceResponse.CodingKeys, b: SecoraWalletSDK.DeLinkRegisterPaymentDeviceResponse.CodingKeys) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+    public var intValue: Swift.Int? {
+      get
+    }
+    public var stringValue: Swift.String {
+      get
+    }
+  }
+  public init(statusMessage: Swift.String?, statusCode: Swift.String?, responseId: Swift.String?)
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct APDUCommand : Swift.Codable {
+  public var apdu: Swift.String
+  public var apduSeqNum: Swift.Int
+  public var commandDescription: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct APDUFile : Swift.Codable {
+  public var apdu_list: [SecoraWalletSDK.APDUCommand]
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum ScriptDataDecoder {
+  public static func decodeScriptData(_ scriptData: Swift.String) -> [Swift.String : Any]?
+  public static func decodeAPDUList(_ scriptData: Swift.String) -> [[Swift.String : Any]]?
+  public static func decodeScriptDataAsPrettyJSON(_ scriptData: Swift.String) -> Swift.String?
+}
+public struct EnableTransactionNotificationResponse : Swift.Decodable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var enabled: Swift.Bool?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct CardAsDefaultResponse : Swift.Codable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var responseId: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct FetchWearableModelsResponse : Swift.Decodable {
+  public var statusMessage: Swift.String?
+  public var statusCode: Swift.String?
+  public var wearableModels: [SecoraWalletSDK.WearableModel]
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct WearableModel : Swift.Decodable {
+  public var wearableModelId: Swift.String?
+  public var wearableModelName: Swift.String?
+  public var deviceType: Swift.String?
+  public var wearableModelOS: Swift.String?
+  public var deviceLogo: SecoraWalletSDK.DeviceMediaContent?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct SetupScriptsSubResponse : Swift.Codable {
+  public let sequence: Swift.Int?
+  public let scriptName: Swift.String?
+  public let scriptData: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct RedigitizationScript : Swift.Codable {
+  public var purpose: Swift.String?
+  public var scriptData: Swift.String?
+  public var scriptId: Swift.Int64?
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct PrepareRedigitizeCardResponse : Swift.Codable {
+  public var statusCode: Swift.String?
+  public var statusMessage: Swift.String?
+  public var digitizationReferenceNumber: Swift.String?
+  public var pnoType: Swift.String?
+  public var apsdAid: Swift.String?
+  public var appletInstanceAids: [Swift.String]?
+  public var tlva6: Swift.String?
+  public var script: [SecoraWalletSDK.RedigitizationScript]?
+  public func script(purpose: Swift.String) -> SecoraWalletSDK.RedigitizationScript?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct RedigitizeTokenInfo : Swift.Decodable {
+  public var tokenPanSuffix: Swift.String?
+  public var accountPanSuffix: Swift.String?
+  public var tokenExpiry: Swift.String?
+  public var accountStatus: Swift.String?
+  public var paymentAccountReference: Swift.String?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct RedigitizeCardResponse : Swift.Decodable {
+  public var statusCode: Swift.String?
+  public var statusMessage: Swift.String?
+  public var tokenInfo: SecoraWalletSDK.RedigitizeTokenInfo?
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum FetchTransactionHistoryResponse {
+  case vts([Swift.String])
+  case mdes(SecoraWalletSDK.MDESGetTransactionHistoryResponse)
+  case failure(Swift.String, Swift.String?)
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class AuthManager : ObjectiveC.NSObject {
+  public static let sharedInstance: SecoraWalletSDK.AuthManager
+  public static let deviceModelMismatchCode: Swift.String
+  public func logout()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class CertificateManager : ObjectiveC.NSObject {
+  public static var shared: SecoraWalletSDK.CertificateManager
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class SecoraWalletSDKService {
+  public static var shared: SecoraWalletSDK.SecoraWalletSDKService
+  public static var sharedInstance: SecoraWalletSDK.SecoraWalletSDKService {
+    get
+  }
+  public func getSDKVersion() -> Swift.String
+  public var installOceLoginCredentials: ((SecoraWalletSDK.OceLoginMaterial) -> Swift.Void)?
+  public var clearOceLoginCredentials: (() -> Swift.Void)?
+  @objc deinit
+}
+extension SecoraWalletSDK.SecoraWalletSDKService {
+  public func userLogin(idToken: Swift.String?, fcmToken: Swift.String, challenge: Swift.String? = nil, email: Swift.String = "", completionHandler: @escaping (SecoraWalletSDK.UserLoginResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func fetchAttestationChallenge(completionHandler: @escaping (SecoraWalletSDK.FetchAttestationChallengeResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func userLogout(completionHandler: @escaping (SecoraWalletSDK.UserLogoutResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+}
+extension SecoraWalletSDK.SecoraWalletSDKService {
+  public func fetchPaymentDevices(completionHandler: @escaping (SecoraWalletSDK.FetchPaymentDevicesResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func fetchWearableModels(completionHandler: @escaping (SecoraWalletSDK.FetchWearableModelsResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func saveChallenge(wearableAppInstanceId: Swift.String, challenge: Swift.String, completionHandler: @escaping (SecoraWalletSDK.SaveChallengeResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func resetWearableDevice(wearableAppInstanceId: Swift.String, completionHandler: @escaping (SecoraWalletSDK.ResetWearableDeviceResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func registerPaymentDevice(seId: Swift.String, deviceName: Swift.String, wearableDeviceModelId: Swift.String, completionHandler: @escaping (SecoraWalletSDK.RegisterPaymentDeviceResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func removePaymentDevice(seId: Swift.String, wearableAppInstanceId: Swift.String, deviceConnected: Swift.Bool, completionHandler: @escaping (SecoraWalletSDK.RemovePaymentDeviceResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func fetchSetupScripts(cplcIcTypeIdAndSeGroupId: Swift.String, completionHandler: @escaping (SecoraWalletSDK.FetchSetupScriptsResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func performFactoryResetCleanup(seId: Swift.String, wearableAppInstanceId: Swift.String, completionHandler: @escaping (SecoraWalletSDK.PerformFactoryResetCleanupResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+}
+extension SecoraWalletSDK.SecoraWalletSDKService {
+  public func fetchTransactionHistory(wearableAppInstanceId: Swift.String, digitizationReferenceNumber: Swift.String, pnoType: SecoraWalletSDK.PnoType, completionHandler: @escaping (SecoraWalletSDK.FetchTransactionHistoryResponse) -> Swift.Void)
+  public func checkEligibility(params: SecoraWalletSDK.CheckEligibilityParams, completionHandler: @escaping (SecoraWalletSDK.CheckEligibilityResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func digitizeCard(digitizationReferenceNumber: Swift.String, wearableAppInstanceId: Swift.String, clientWalletAccountEmailAddress: Swift.String = "", sdScript: Swift.String? = nil, casdCert: Swift.String? = nil, completionHandler: @escaping (SecoraWalletSDK.DigitizeCardResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func prepareRedigitizeCard(digitizationReferenceNumber: Swift.String, wearableAppInstanceId: Swift.String, completionHandler: @escaping (SecoraWalletSDK.PrepareRedigitizeCardResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func redigitizeCard(params: SecoraWalletSDK.RedigitizeCardParams, completionHandler: @escaping (SecoraWalletSDK.RedigitizeCardResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public static let redigitizeProcessingErrorCode: Swift.String
+  public func fetchProvisionedData(wearableAppInstanceId: Swift.String, digitizationReferenceNumber: Swift.String, completionHandler: @escaping (SecoraWalletSDK.FetchProvisionedDataResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func notifyProvisionStatus(wearableAppInstanceId: Swift.String, digitizationReferenceNumber: Swift.String, apduResponses: [SecoraWalletSDK.ApduResponseItem]? = nil, status: Swift.String? = nil, completionHandler: @escaping (SecoraWalletSDK.NotifyProvisionStatusResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func updateCardStatus(params: SecoraWalletSDK.UpdateCardStatusParams, completionHandler: @escaping (SecoraWalletSDK.UpdateCardStatusResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func prepareSecureElement(wearableAppInstanceId: Swift.String, seId: Swift.String, deviceName: Swift.String, wearableDeviceModelId: Swift.String = "", completionHandler: @escaping (SecoraWalletSDK.PrepareSecureElementResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func fetchPrepSeScripts(wearableAppInstanceId: Swift.String, digitizationReferenceNumber: Swift.String, completionHandler: @escaping (SecoraWalletSDK.FetchPrepSeScriptsResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func fetchProvisionedCards(wearableAppInstanceId: Swift.String, completionHandler: @escaping (SecoraWalletSDK.FetchProvisionedCardsResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func setCardAsDefault(digitizationReferenceNumber: Swift.String, completionHandler: @escaping (SecoraWalletSDK.SetCardAsDefaultResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func enableTransactionNotification(wearableAppInstanceId: Swift.String, digitizationReferenceNumber: Swift.String, enabled: Swift.Bool, completionHandler: @escaping (SecoraWalletSDK.EnableTransactionNotificationResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func fetchAsset(assetId: Swift.String, digitizationReferenceNumber: Swift.String, wearableAppInstanceId: Swift.String, isCardImage: Swift.Bool, completionHandler: @escaping (SecoraWalletSDK.FetchAssetResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+}
+extension SecoraWalletSDK.SecoraWalletSDKService {
+  public func generateAuthenticationCode(digitizationReferenceNumber: Swift.String, wearableAppInstanceId: Swift.String, authenticationMethod: SecoraWalletSDK.AuthenticationMethod, completionHandler: @escaping (SecoraWalletSDK.GenerateAuthenticationCodeResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func verifyAuthenticationCode(digitizationReferenceNumber: Swift.String, wearableAppInstanceId: Swift.String, authenticationCode: Swift.String, completionHandler: @escaping (SecoraWalletSDK.VerifyAuthenticationCodeResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+}
+extension SecoraWalletSDK.SecoraWalletSDKService {
+  public func fetchPendingTasks(seId: Swift.String, digitizationReferenceNumber: Swift.String? = nil, completionHandler: @escaping (SecoraWalletSDK.FetchPendingTasksResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+  public func acknowledgePendingTask(seId: Swift.String, scriptId: Swift.Int64, digitizationReferenceNumber: Swift.String, provisionStatus: Swift.String, completionHandler: @escaping (SecoraWalletSDK.AcknowledgePendingTaskResponse?, SecoraWalletSDK.WalletAPIError?) -> Swift.Void)
+}
+extension SecoraWalletSDK.SecoraWalletSDKService {
+  public func setScreenConfiguration(_ screenConfiguration: SecoraWalletSDK.ScreenConfiguration?)
+  public func captureCardDetails(from viewController: UIKit.UIViewController, completion: @escaping (Swift.Result<SecoraWalletSDK.CaptureCardDetailsResponse, SecoraWalletSDK.AddCardEntryError>) -> Swift.Void)
+}
+extension SecoraWalletSDK.SecoraWalletSDKService {
+  public static func saveOEMDetails(oemId: Swift.String, groupId: Swift.String)
+}
+public enum PnoType : Swift.String {
+  case VTS
+  case MDES
+  case RUPAY
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@available(*, deprecated, renamed: "PnoType")
+public typealias pnoType = SecoraWalletSDK.PnoType
+extension SecoraWalletSDK.SecoraWalletSDKService {
+  public func userLogin(idToken: Swift.String?, fcmToken: Swift.String, challenge: Swift.String? = nil, email: Swift.String = "") async -> Swift.Result<SecoraWalletSDK.UserLoginResponse, SecoraWalletSDK.SecoraWalletError>
+  public func userLogout() async -> Swift.Result<SecoraWalletSDK.UserLogoutResponse, SecoraWalletSDK.SecoraWalletError>
+  public func fetchPaymentDevices() async -> Swift.Result<SecoraWalletSDK.FetchPaymentDevicesResponse, SecoraWalletSDK.SecoraWalletError>
+  public func registerPaymentDevice(seId: Swift.String, deviceName: Swift.String, wearableDeviceModelId: Swift.String = "") async -> Swift.Result<SecoraWalletSDK.RegisterPaymentDeviceResponse, SecoraWalletSDK.SecoraWalletError>
+  public func checkEligibility(params: SecoraWalletSDK.CheckEligibilityParams) async -> Swift.Result<SecoraWalletSDK.CheckEligibilityResponse, SecoraWalletSDK.SecoraWalletError>
+  public func digitizeCard(digitizationReferenceNumber: Swift.String, wearableAppInstanceId: Swift.String, clientWalletAccountEmailAddress: Swift.String = "", sdScript: Swift.String? = nil, casdCert: Swift.String? = nil) async -> Swift.Result<SecoraWalletSDK.DigitizeCardResponse, SecoraWalletSDK.SecoraWalletError>
+  public func fetchTransactionHistory(wearableAppInstanceId: Swift.String, digitizationReferenceNumber: Swift.String, pnoType: SecoraWalletSDK.PnoType) async -> Swift.Result<SecoraWalletSDK.FetchTransactionHistoryResponse, SecoraWalletSDK.SecoraWalletError>
+  public func fetchProvisionedCards(wearableAppInstanceId: Swift.String) async -> Swift.Result<SecoraWalletSDK.FetchProvisionedCardsResponse, SecoraWalletSDK.SecoraWalletError>
+  public func fetchProvisionedData(wearableAppInstanceId: Swift.String, digitizationReferenceNumber: Swift.String) async -> Swift.Result<SecoraWalletSDK.FetchProvisionedDataResponse, SecoraWalletSDK.SecoraWalletError>
+}
+public enum CasdCertificateService {
+  public static func normalizeMdesCasdPkCertificate(_ raw: Swift.String?) -> Swift.String
+  public static func visaCasdCertForDigitize(_ raw: Swift.String?) -> Swift.String
+}
+public enum CasdCertWrapper {
+  public static func prepareVtsCasdForStorage(_ rawHex: Swift.String) -> Swift.String
+  public static func cleanCasdCert(storedHex: Swift.String) -> Swift.String
+}
+public enum PnoTypeResolver {
+  public static func resolve(fromPan pan: Swift.String) -> SecoraWalletSDK.PnoType?
+  public static func isSupportedScheme(pan: Swift.String) -> Swift.Bool
+  public static func brandAssetName(for pnoType: SecoraWalletSDK.PnoType) -> Swift.String
+}
+public enum WalletSdkConstants {
+  public static let noDataReceived: Swift.String
+  public static let suspendWallet: Swift.String
+  public static let walletSuspendedStatusCode: Swift.String
+  public static let walletSuspendedErrorCode: Swift.String
+  public static let cardDetailsUnavailable: Swift.String
+  public static let errorCodeNoData: Swift.String
+  public static let noResponseReceived: Swift.String
+  public static var infineonGreenColor: SwiftUICore.Color {
+    get
+  }
+  public static let cardProvisionReceivedNotificationName: Foundation.Notification.Name
+  public static let sequenceCounterKey: Swift.String
+  public static let dsemSequenceCounter: Swift.Int
+  public static var dsemCurrentSequenceCounterForAPI: Swift.Int? {
+    get
+  }
+  public static let spsdAppletInstanceAidKey: Swift.String
+  public static let spsdAidKey: Swift.String
+  public static let spsdAidArrayKey: Swift.String
+  public static let encryptedRiskDataInfoKey: Swift.String
+  public static let spsdSdScriptKey: Swift.String
+  public static let spsdTlvA6Key: Swift.String
+  public static let spsdTag85Key: Swift.String
+  public static let spsdTag86Key: Swift.String
+  public static let mdesEligibilityScriptKey: Swift.String
+  public static let provisionStatusKey: Swift.String
+  public static let visaDekCredentialKey: Swift.String
+  public static var walletAppId: Swift.String {
+    get
+    set
+  }
+  public static var groupId: Swift.String
+  public static let bundleConfigurationPlistName: Swift.String
+  public static var userServicePath: Swift.String {
+    get
+  }
+  public static var tokenServicePath: Swift.String {
+    get
+  }
+  public static var oidcServicePath: Swift.String {
+    get
+  }
+  public static var releaseLogEnabled: Swift.Bool {
+    get
+  }
+}
+public enum OEMConfig {
+  public static func configuredOEMIdForCurrentEnvironment() -> Swift.String
+  public static func configuredOEMNameForCurrentEnvironment() -> Swift.String
+}
+public class CryptoUtil {
+  public static let defaultKeySize: Swift.Int
+  public init()
+  public func sha256Hex(of data: Foundation.Data) -> Swift.String
+  public func generateKeyPair(keySize: Swift.Int = CryptoUtil.defaultKeySize, tagPrivate: Swift.String, tagPublic: Swift.String) -> Security.SecKey?
+  public func encrypt(text: Swift.String, publicKey _: Security.SecKey) -> Foundation.Data?
+  public func decrypt(encryptedData: Foundation.Data, privateKey _: Security.SecKey?) -> Swift.String?
+  public func generateCSR(tagPrivate: Swift.String, tagPublic: Swift.String) -> Swift.String
+  public static func binHash(fromCardNumber cardNumber: Swift.String) -> Swift.String?
+  public static func truncatedHashPan(from pan: Swift.String) -> Swift.String?
+  public func encryptAESGCM(_ data: Foundation.Data, key: Swift.String? = nil) throws -> Foundation.Data
+  public func decryptAESGCM(_ encryptedData: Foundation.Data, key: Swift.String? = nil) throws -> Foundation.Data
+  public static func generateSecureRandomBytes(count: Swift.Int) throws -> Foundation.Data
+  public static func deriveKey(password: Swift.String, salt: Foundation.Data, rounds: Swift.UInt32 = 100_000, keyLength: Swift.Int = 32) throws -> Foundation.Data
+  public enum CryptoError : Swift.Error {
+    case invalidKey
+    case invalidData
+    case invalidPassword
+    case randomGenerationFailed
+    case keyDerivationFailed
+    case encryptionFailed
+    case decryptionFailed
+    case csrValidationFailed
+    public static func == (a: SecoraWalletSDK.CryptoUtil.CryptoError, b: SecoraWalletSDK.CryptoUtil.CryptoError) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public func encryptFundingAccount(tagCardDetails _: Swift.String, tagPublicKey: Swift.String) -> [Swift.String : Any]?
+  public func encryptFundingAccountForEligibilityCheck(tagCardDetails _: Swift.String, tagPublicKey: Swift.String) -> [Swift.String : Any]?
+  public func getPublicKeyFingerprint() -> Swift.String?
+  public func getPublicKeyDER(publicKey: Security.SecKey) -> Foundation.Data?
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class CardDBHelper : SecoraWalletSDK.DBHelper {
+  public static var shared: SecoraWalletSDK.CardDBHelper
+  public func fetchCardData() -> [SecoraWalletSDK.CardDataSQL]
+  public func isCardExists(with digitizationRefNumber: Swift.String) -> Swift.Bool
+  public func deleteCard(with digitizationRefNumber: Swift.String)
+  public func deleteCardsNotInProvisionedKeepList(keepDigitizationRefs: Swift.Set<Swift.String>, wearableAppInstanceId: Swift.String)
+  public func hasCards(forDevice wearableAppInstanceId: Swift.String) -> Swift.Bool
+  public func isCardAlreadyAdded(dpanSuffix: Swift.String, forDevice wearableAppInstanceId: Swift.String) -> Swift.Bool
+  public func deleteAllCards()
+  public func deleteCardsForDevice(wearableAppInstanceId: Swift.String)
+  public func cardStatus(digitizationRefNumber: Swift.String) -> Swift.String?
+  public func updateCardStatus(digitizationRefNumber: Swift.String, newStatus: Swift.String)
+  public func updateCardDecision(digitizationRefNumber: Swift.String, cardDecision: Swift.String)
+  public func updateTokenExpiry(digitizationRefNumber: Swift.String, tokenExpiry: Swift.String)
+  public func getCardAID(forCardNumber cardNumber: Swift.String) -> Swift.String?
+  public func getCardAID(digitizationRefNumber: Swift.String?) -> Swift.String?
+  public func getPPSEFileName(forCardNumber cardNumber: Swift.String? = nil, digitizationRefNumber: Swift.String? = nil) -> Swift.String?
+  public func getDigitizationRefNumber(forCardNumber cardNumber: Swift.String?) -> Swift.String?
+  public func resolveDigitizationRefForDefaultStorageId(_ storedId: Swift.String?) -> Swift.String?
+  @objc deinit
+}
+public struct CardDataSQL {
+  public let id: Swift.Int
+  public let maskedCardNumber: Swift.String
+  public let cardExpiry: Swift.String
+  public let tokenExpiry: Swift.String
+  public let cardStatus: Swift.String
+  public let digitizationRefNumber: Swift.String
+  public let panUniqueReference: Swift.String
+  public let wearableAppInstanceId: Swift.String
+  public let pnoType: Swift.String
+  public let cardDecision: Swift.String
+  public let ppseFileName: Swift.String?
+  public init(id: Swift.Int, maskedCardNumber: Swift.String, cardExpiry: Swift.String, tokenExpiry: Swift.String, cardStatus: Swift.String, digitizationRefNumber: Swift.String, panUniqueReference: Swift.String, wearableAppInstanceId: Swift.String, pnoType: Swift.String, cardDecision: Swift.String, ppseFileName: Swift.String? = nil)
+}
+public class DBHelper {
+  public init()
+  public func vacuumDeletedPages()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers final public class DeviceDBHelper : SecoraWalletSDK.DBHelper {
+  public static let shared: SecoraWalletSDK.DeviceDBHelper
+  final public func replaceDevices(_ devices: [SecoraWalletSDK.PaymentDeviceList])
+  final public func fetchDevices() -> [SecoraWalletSDK.PaymentDeviceList]
+  final public func deleteDevice(wearableAppInstanceId: Swift.String, deviceName: Swift.String)
+  final public func deleteAllDevices()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class TxnDBHelper : SecoraWalletSDK.DBHelper {
+  public static let shared: SecoraWalletSDK.TxnDBHelper
+  public func insertVTSTxnData(tokenRefNumber: Swift.String, transactionId: Swift.String, transactionType: Swift.String, amount: Swift.String, currencyCode: Swift.String, authStatus: Swift.String, timestamp: Swift.String, merchantName: Swift.String, merchantType: Swift.String, merchantPostalCode: Swift.String, merchantCity: Swift.String, industryCategoryCode: Swift.String, industryCategoryName: Swift.String, industryCode: Swift.String, atc: Swift.String)
+  public func insertMDEStxndata(tokenRefNumber: Swift.String, transactionId: Swift.String, transactionType: Swift.String, amount: Swift.String, currencyCode: Swift.String, authStatus: Swift.String, timestamp: Swift.String, merchantName: Swift.String, merchantType: Swift.String, merchantPostalCode: Swift.String) -> Swift.Bool
+  public func fetchTransactions(from source: SecoraWalletSDK.TransactionSource, tokenRef: Swift.String? = nil) -> [Any]
+  public func deleteTransactions(forTokenRef tokenRef: Swift.String)
+  public func deleteAllTransactions()
+  @objc deinit
+}
+public enum TransactionSource {
+  case mdes
+  case vts
+  public static func == (a: SecoraWalletSDK.TransactionSource, b: SecoraWalletSDK.TransactionSource) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public struct MDESTokenTransactionData {
+  public let id: Swift.Int
+  public let tokenRefNumber: Swift.String
+  public let transactionId: Swift.String
+  public let transactionType: Swift.String
+  public let amount: Swift.String
+  public let currencyCode: Swift.String
+  public let authStatus: Swift.String
+  public let timestamp: Swift.String
+  public let merchantName: Swift.String
+  public let merchantType: Swift.String
+  public let merchantPostalCode: Swift.String
+}
+public struct VTSTokenTransactionData {
+  public let id: Swift.Int
+  public let tokenRefNumber: Swift.String
+  public let transactionId: Swift.String
+  public let transactionType: Swift.String
+  public let amount: Swift.String
+  public let currencyCode: Swift.String
+  public let authStatus: Swift.String
+  public let timestamp: Swift.String
+  public let merchantName: Swift.String
+  public let merchantType: Swift.String
+  public let merchantPostalCode: Swift.String
+  public let merchantCity: Swift.String
+  public let industryCategoryCode: Swift.String
+  public let industryCategoryName: Swift.String
+  public let industryCode: Swift.String
+  public let atc: Swift.String
+}
+public enum WalletStoredData {
+  public static func clearDevice(wearableAppInstanceId: Swift.String, deviceName: Swift.String)
+  public static func clearAll()
+}
+public class CommonUtils {
+  public static let sharedInstance: SecoraWalletSDK.CommonUtils
+  public init(keychainHelper: any SecoraWalletSDK.KeychainHelperProtocol)
+  public static func saveWearableDeviceModelId(_ wearableDeviceModelId: Swift.String)
+  public static func saveWearableDeviceModelId(_ wearableDeviceModelId: Swift.String, for deviceName: Swift.String)
+  public static func getWearableDeviceModelId(for deviceName: Swift.String) -> Swift.String
+  public static func getWearableDeviceModelId() -> Swift.String
+  public static func saveWearableCDCVMChallenge(_ cdcvmChallenge: Swift.String, identities: [Swift.String])
+  public static func wearableCDCVMChallenge(for identity: Swift.String) -> Swift.String?
+  public static func hasWearableCDCVMChallenge(for identity: Swift.String) -> Swift.Bool
+  public static func clearWearableCDCVMChallenges()
+  public static func clearWearableCDCVMChallenges(matchingIdentities identities: [Swift.String])
+  public static func hostHardwareModelIdentifier() -> Swift.String
+  public static func base64EncodedDeviceName(_ name: Swift.String) -> Swift.String
+  public static func saveWearableOsVersion(_ osVersion: Swift.String)
+  public static func resolveWearableOsVersion() -> Swift.String
+  public static func resolveWearableSerialNumber(for deviceName: Swift.String) -> Swift.String
+  public static func resolveWearableDeviceModelId(for deviceModelOrName: Swift.String) -> Swift.String
+  public static func formatDeviceNameForUI(_ deviceName: Swift.String) -> Swift.String
+  public static func formatDeviceNameForUIWithHexOnly(_ deviceName: Swift.String) -> Swift.String
+  public static func getFullDeviceNameForSEID(_ formattedDeviceName: Swift.String, discoveredDevices: [Swift.String : Swift.String] = [:]) -> Swift.String
+  public static func parseLSMetadataString(_ lsString: Swift.String) -> [Swift.String : Swift.String]
+  public static func parseLSMetadata(_ lsData: Foundation.Data) -> [Swift.String : Swift.String]
+  public func generateUUID() -> Swift.String
+  public func generateIdentity() -> Swift.String
+  public static func resolveCplcIcTypeIdAndSeGroupId() -> Swift.String
+  public static func cleanDeviceModel(from deviceName: Swift.String) -> Swift.String
+  public static func isNfcConnectXKit(deviceName: Swift.String) -> Swift.Bool
+  public static func extractDisplayDeviceName(from deviceName: Swift.String) -> Swift.String
+  public static func strippingTrailingUuidSuffix(from deviceName: Swift.String) -> Swift.String
+  @objc deinit
+}
+public enum PaymentAppInstanceStore {
+  public static func currentPaymentAppInstanceId() -> Swift.String?
+  @discardableResult
+  public static func setCurrentPaymentAppInstanceId(_ id: Swift.String) -> Swift.Bool
+  public static func clearCurrentPaymentAppInstanceId()
+  public static func currentPaymentAppInstanceId(forDevice device: Swift.String?) -> Swift.String?
+  public static func currentPaymentAppInstanceId(forSeid seid: Swift.String?) -> Swift.String?
+}
+extension Foundation.NSNotification.Name {
+  public static let walletEvent: Foundation.Notification.Name
+}
+public enum SecoraUnifiedLogFileAppender {
+  public static func append(_ message: Swift.String)
+  public static func appendRawLine(_ line: Swift.String)
+  public static func deleteAllLogFiles()
+}
+extension SecoraWalletSDK.CaptureCardDetailsView : Swift.Sendable {}
+extension SecoraWalletSDK.OutsideTapKeyboardDismissArea : Swift.Sendable {}
+extension SecoraWalletSDK.CommonResponse : Swift.Equatable {}
+extension SecoraWalletSDK.CommonResponse : Swift.Hashable {}
+extension SecoraWalletSDK.CommonResponse : Swift.RawRepresentable {}
+extension SecoraWalletSDK.URLConstants.Environment : Swift.Equatable {}
+extension SecoraWalletSDK.URLConstants.Environment : Swift.Hashable {}
+extension SecoraWalletSDK.URLConstants.Environment : Swift.RawRepresentable {}
+extension SecoraWalletSDK.SignedCertificateResponse.Codingkeys : Swift.Equatable {}
+extension SecoraWalletSDK.SignedCertificateResponse.Codingkeys : Swift.Hashable {}
+extension SecoraWalletSDK.SignedCertificateResponse.Codingkeys : Swift.RawRepresentable {}
+extension SecoraWalletSDK.signingDataResp.CodingKeys : Swift.Equatable {}
+extension SecoraWalletSDK.signingDataResp.CodingKeys : Swift.Hashable {}
+extension SecoraWalletSDK.signingDataResp.CodingKeys : Swift.RawRepresentable {}
+extension SecoraWalletSDK.DeLinkRegisterPaymentDeviceResponse.CodingKeys : Swift.Equatable {}
+extension SecoraWalletSDK.DeLinkRegisterPaymentDeviceResponse.CodingKeys : Swift.Hashable {}
+extension SecoraWalletSDK.PnoType : Swift.Equatable {}
+extension SecoraWalletSDK.PnoType : Swift.Hashable {}
+extension SecoraWalletSDK.PnoType : Swift.RawRepresentable {}
+extension SecoraWalletSDK.CryptoUtil.CryptoError : Swift.Equatable {}
+extension SecoraWalletSDK.CryptoUtil.CryptoError : Swift.Hashable {}
+extension SecoraWalletSDK.TransactionSource : Swift.Equatable {}
+extension SecoraWalletSDK.TransactionSource : Swift.Hashable {}

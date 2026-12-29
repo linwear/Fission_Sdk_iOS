@@ -30,25 +30,42 @@
         UIImageView *iconImage = [[UIImageView alloc] initWithImage:UIImageMake(@"ic_sports_location")];
         iconImage.contentMode = UIViewContentModeScaleAspectFit;
         [self.contentView addSubview:iconImage];
-        iconImage.sd_layout.rightSpaceToView(self.contentView, 20).centerYEqualToView(self.contentView).widthIs(25).heightIs(25);
+        [iconImage mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.right.mas_equalTo(-20);
+            make.centerY.equalTo(self.contentView);
+            make.width.height.mas_equalTo(25);
+        }];
         self.iconImage = iconImage;
         
         UILabel *titleLab = [[UILabel alloc] qmui_initWithFont:[NSObject BahnschriftFont:15] textColor:UIColorBlack];
         titleLab.numberOfLines = 0;
         [self.contentView addSubview:titleLab];
-        titleLab.sd_layout.leftSpaceToView(self.contentView, 20).rightSpaceToView(iconImage, 20).topSpaceToView(self.contentView, 20).autoHeightRatio(0);
+        [titleLab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.mas_equalTo(20);
+            make.right.equalTo(iconImage.mas_left).offset(-20);
+            make.top.mas_equalTo(20);
+        }];
         self.titleLab = titleLab;
         
         UILabel *detailLab = [[UILabel alloc] qmui_initWithFont:[NSObject BahnschriftFont:15] textColor:UIColorGray];
         detailLab.numberOfLines = 0;
         [self.contentView addSubview:detailLab];
-        detailLab.sd_layout.leftEqualToView(titleLab).rightEqualToView(titleLab).topSpaceToView(titleLab, 10).autoHeightRatio(0);
+        [detailLab mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.right.equalTo(titleLab);
+            make.top.equalTo(titleLab.mas_bottom).offset(10);
+            make.bottom.mas_equalTo(-20);
+        }];
         self.detailLab = detailLab;
         
         UIView *line = UIView.new;
         line.backgroundColor = UIColorGrayLighten;
         [self.contentView addSubview:line];
-        line.sd_layout.leftEqualToView(detailLab).rightEqualToView(iconImage).bottomEqualToView(self.contentView).heightIs(0.7);
+        [line mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.equalTo(detailLab);
+            make.right.equalTo(iconImage);
+            make.bottom.equalTo(self.contentView);
+            make.height.mas_equalTo(0.7);
+        }];
         self.line = line;
     }
     return self;
@@ -82,7 +99,6 @@
     
     self.line.hidden = isHidden;
     
-    [self setupAutoHeightWithBottomView:self.detailLab bottomMargin:20];
 }
 
 @end

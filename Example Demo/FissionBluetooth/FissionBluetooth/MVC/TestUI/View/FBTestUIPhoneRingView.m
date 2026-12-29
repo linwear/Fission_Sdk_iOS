@@ -59,8 +59,10 @@
         self.animatedImageView.image = animatedImage;
         
         UIWindow *window = UIApplication.sharedApplication.keyWindow;
-        self.frame = window.bounds;
         [window addSubview:self];
+        [self mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(window);
+        }];
         
         self.repeat = YES;
         [self audioServicesPlaySystemSoundID:1022];

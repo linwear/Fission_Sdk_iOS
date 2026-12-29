@@ -19,6 +19,13 @@
     self.window.rootViewController = naviBar;
     self.window.clipsToBounds = YES;
     [self.window makeKeyAndVisible];
+    NSURL *callback = connectionOptions.URLContexts.anyObject.URL;
+    if (callback) [FBPayCommand fbPayHandleIssuerCallbackURL:callback];
+}
+
+- (void)scene:(UIScene *)scene openURLContexts:(NSSet<UIOpenURLContext *> *)URLContexts {
+    NSURL *url = URLContexts.anyObject.URL;
+    if (url) [FBPayCommand fbPayHandleIssuerCallbackURL:url];
 }
 
 @end

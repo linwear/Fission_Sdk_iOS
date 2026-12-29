@@ -64,28 +64,28 @@
             landmarkType = "7">
             <Locations>
                <Location
-                  uuid = "E6120CC7-4F8E-4565-A44E-366FBC4FD769 - 21abd62887363503"
+                  uuid = "E6120CC7-4F8E-4565-A44E-366FBC4FD769 - e07f15defdc988bd"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
                   symbolName = "-[FBCustomDialListContentView collectionView:didSelectItemAtIndexPath:]"
                   moduleName = "FissionBluetooth.debug.dylib"
                   usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/liebian/Desktop/Fission_Sdk_iOS/Example%20Demo/FissionBluetooth/FissionBluetooth/MVC/CustomWatchFace/ViewController/FBCustomDialListContentView.m"
+                  urlString = "file:///Users/liebian/Desktop/FissionKit_Dev/GitHub/Fission_Sdk_iOS/Example%20Demo/FissionBluetooth/FissionBluetooth/MVC/CustomWatchFace/ViewController/FBCustomDialListContentView.m"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "276"
                   endingLineNumber = "276">
                </Location>
                <Location
-                  uuid = "E6120CC7-4F8E-4565-A44E-366FBC4FD769 - f11509e06196a141"
+                  uuid = "E6120CC7-4F8E-4565-A44E-366FBC4FD769 - 30c1ca161b691ff3"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
                   symbolName = "__71-[FBCustomDialListContentView collectionView:didSelectItemAtIndexPath:]_block_invoke"
                   moduleName = "FissionBluetooth.debug.dylib"
                   usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/liebian/Desktop/Fission_Sdk_iOS/Example%20Demo/FissionBluetooth/FissionBluetooth/MVC/CustomWatchFace/ViewController/FBCustomDialListContentView.m"
+                  urlString = "file:///Users/liebian/Desktop/FissionKit_Dev/GitHub/Fission_Sdk_iOS/Example%20Demo/FissionBluetooth/FissionBluetooth/MVC/CustomWatchFace/ViewController/FBCustomDialListContentView.m"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "278"

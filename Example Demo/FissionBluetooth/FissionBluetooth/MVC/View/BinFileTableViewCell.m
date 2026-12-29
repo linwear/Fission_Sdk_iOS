@@ -33,13 +33,23 @@
     titleLab.numberOfLines = 0;
     titleLab.lineBreakMode = NSLineBreakByTruncatingMiddle;
     [self.contentView addSubview:titleLab];
-    titleLab.sd_layout.leftSpaceToView(self.contentView, 12).topSpaceToView(self.contentView, 12).widthIs(SCREEN_WIDTH-24).autoHeightRatio(0).maxHeightIs(60);
+    [titleLab mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(12);
+        make.right.mas_equalTo(-12);
+        make.top.mas_equalTo(12);
+        make.height.mas_lessThanOrEqualTo(60);
+    }];
     self.titleLab = titleLab;
     
     QMUILabel *detailLab = [[QMUILabel alloc] qmui_initWithFont:[NSObject BahnschriftFont:13] textColor:BlueColor];
     detailLab.numberOfLines = 0;
     [self.contentView addSubview:detailLab];
-    detailLab.sd_layout.leftEqualToView(titleLab).rightEqualToView(titleLab).topSpaceToView(titleLab, 8).autoHeightRatio(0).maxHeightIs(60);
+    [detailLab mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(titleLab);
+        make.top.equalTo(titleLab.mas_bottom).offset(8);
+        make.height.mas_lessThanOrEqualTo(60);
+        make.bottom.mas_equalTo(-12);
+    }];
     self.detailLab = detailLab;
 }
 
@@ -64,7 +74,6 @@
         self.detailLab.text = LWLocalizbleString(@"From Local Folder");
     }
 
-    [self setupAutoHeightWithBottomView:self.detailLab bottomMargin:12];
 }
 
 @end

@@ -27,9 +27,14 @@
         
         UIView *bgView = UIView.new;
         bgView.backgroundColor = UIColorWhite;
+        bgView.layer.cornerRadius = 16;
+        bgView.layer.masksToBounds = YES;
         [self.contentView addSubview:bgView];
-        bgView.sd_layout.leftSpaceToView(self.contentView, 10).rightSpaceToView(self.contentView, 10).topEqualToView(self.contentView).bottomEqualToView(self.contentView);
-        [bgView setSd_cornerRadius:@(16)];
+        [bgView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.mas_equalTo(10);
+            make.right.mas_equalTo(-10);
+            make.top.bottom.equalTo(self.contentView);
+        }];
         
         WeakSelf(self);
         LWMotionPushCollectionView *collectionView = [[LWMotionPushCollectionView alloc] initWithIcon:UIImageMake(@"ic_push_delete") add:YES block:^(LWMotionPushClickType clickType, id  _Nonnull result) {
@@ -38,7 +43,9 @@
             }
         }];
         [bgView addSubview:collectionView];
-        collectionView.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+        [collectionView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(bgView);
+        }];
         self.collectionView = collectionView;
     }
     return self;

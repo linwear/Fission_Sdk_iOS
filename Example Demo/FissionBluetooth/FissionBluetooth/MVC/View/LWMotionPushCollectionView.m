@@ -46,7 +46,9 @@
         collectionView.backgroundColor = UIColorWhite;
         [collectionView registerNib:[UINib nibWithNibName:@"LWMotionPushCell" bundle:nil] forCellWithReuseIdentifier:@"LWMotionPushCell"];
         [self addSubview:collectionView];
-        collectionView.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+        [collectionView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(self);
+        }];
         _collectionView = collectionView;
         
         if (self.isAdd) {

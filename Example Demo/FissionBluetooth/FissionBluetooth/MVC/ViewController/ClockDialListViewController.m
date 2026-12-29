@@ -77,7 +77,9 @@
     collectionView.dataSource = self;
     [collectionView registerNib:[UINib nibWithNibName:@"MotionPushCollectionViewCell" bundle:nil] forCellWithReuseIdentifier:@"MotionPushCollectionViewCell"];
     [self.view addSubview:collectionView];
-    collectionView.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 0, 0, 0));
+    [collectionView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(self.view);
+    }];
     self.collectionView = collectionView;
 }
 

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1E29CF31781E67E402257E0F /* Pods_FissionBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 18EE9E81A4ED5C0501FB81F3 /* Pods_FissionBluetooth.framework */; };
+		58D001B14F1BBD4BF99066C4 /* Pods_FissionBluetooth_FissionBluetoothUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3B6A28821D303D594DE9E7DA /* Pods_FissionBluetooth_FissionBluetoothUITests.framework */; };
 		590419832A2F058600BD3A0A /* FBTestUIOverviewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 590419822A2F058600BD3A0A /* FBTestUIOverviewModel.m */; };
 		590419862A2F241C00BD3A0A /* FBTestUISportsSectionHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = 590419852A2F241C00BD3A0A /* FBTestUISportsSectionHeader.m */; };
 		590419882A2F243300BD3A0A /* FBTestUISportsSectionHeader.xib in Resources */ = {isa = PBXBuildFile; fileRef = 590419872A2F243300BD3A0A /* FBTestUISportsSectionHeader.xib */; };
@@ -22,6 +23,7 @@
 		59116DE12A0B4CCD009C242B /* FBTestUISportsRecordCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 59116DDF2A0B4CCD009C242B /* FBTestUISportsRecordCell.m */; };
 		59116DE22A0B4CCD009C242B /* FBTestUISportsRecordCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 59116DE02A0B4CCD009C242B /* FBTestUISportsRecordCell.xib */; };
 		59116DEF2A0CC319009C242B /* RLMStepModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 59116DEE2A0CC319009C242B /* RLMStepModel.m */; };
+		5915FCA830B992D10023C896 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5915FCA730B992D10023C896 /* GoogleService-Info.plist */; };
 		5920EAC32A3873C2008D1CB0 /* FBCustomDialListColorCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 5920EAC12A3873C2008D1CB0 /* FBCustomDialListColorCell.m */; };
 		5920EAC42A3873C2008D1CB0 /* FBCustomDialListColorCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5920EAC22A3873C2008D1CB0 /* FBCustomDialListColorCell.xib */; };
 		592197202A1B514800A4BE45 /* WeatherCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 5921966D2A1B514700A4BE45 /* WeatherCell.m */; };
@@ -195,6 +197,8 @@
 		5982AB622E13DAB200B16465 /* FBAudioRecorder.m in Sources */ = {isa = PBXBuildFile; fileRef = 5982AB612E13DAB200B16465 /* FBAudioRecorder.m */; };
 		59831BD72A78DD03008BB4C8 /* FBHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 59831BD62A78DD03008BB4C8 /* FBHUD.m */; };
 		599BF8882A5FA6A400751831 /* FBTextImageView.m in Sources */ = {isa = PBXBuildFile; fileRef = 599BF8872A5FA6A400751831 /* FBTextImageView.m */; };
+		59A11C052F10000100CC515E /* FBDeviceNFCViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 59A11C022F10000100CC515E /* FBDeviceNFCViewController.m */; };
+		59A11C062F10000100CC515E /* FBDevicePayViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 59A11C042F10000100CC515E /* FBDevicePayViewController.m */; };
 		59A31EFA2AF5D89E00F6CC7F /* FBOTAFilePickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 59A31EF92AF5D89E00F6CC7F /* FBOTAFilePickerViewController.m */; };
 		59A31EFD2AF6528300F6CC7F /* FBOTAFailureReportViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 59A31EFC2AF6528300F6CC7F /* FBOTAFailureReportViewController.m */; };
 		59A31F012AF87DE900F6CC7F /* FBOTAFailureReportCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 59A31EFF2AF87DE900F6CC7F /* FBOTAFailureReportCell.m */; };
@@ -251,8 +255,6 @@
 		59CAAAAC2AE9332500BF061A /* FFDropDownMenuModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 59CAAAA52AE9332500BF061A /* FFDropDownMenuModel.m */; };
 		59CAAAAD2AE9332500BF061A /* FFDropDownMenuTriangleView.m in Sources */ = {isa = PBXBuildFile; fileRef = 59CAAAA62AE9332500BF061A /* FFDropDownMenuTriangleView.m */; };
 		59CB29DE2D8D5E150043BC3B /* TestSwiftFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59CB29DD2D8D5E150043BC3B /* TestSwiftFile.swift */; };
-		59CF6EBA30A46BAE007B70D7 /* Fission_Sdk_iOS.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 59CF6EB930A46BAE007B70D7 /* Fission_Sdk_iOS.framework */; };
-		59CF6EBB30A46BAE007B70D7 /* Fission_Sdk_iOS.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 59CF6EB930A46BAE007B70D7 /* Fission_Sdk_iOS.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		59D905722BEF788100C924C6 /* 16k-0.pcm in Resources */ = {isa = PBXBuildFile; fileRef = 59D905712BEF788100C924C6 /* 16k-0.pcm */; };
 		59E7BE68268C13C400B8001A /* ic_dial_button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 59E7BE50268C13C400B8001A /* ic_dial_button@2x.png */; };
 		59E7BE69268C13C400B8001A /* examples_img_03.png in Resources */ = {isa = PBXBuildFile; fileRef = 59E7BE51268C13C400B8001A /* examples_img_03.png */; };
@@ -329,6 +331,13 @@
 		59F84BAE269D3CF1001E4D65 /* 时分7.bmp in Resources */ = {isa = PBXBuildFile; fileRef = 59F84BA0269D3CF1001E4D65 /* 时分7.bmp */; };
 		59F84BAF269D3CF1001E4D65 /* 时分5.bmp in Resources */ = {isa = PBXBuildFile; fileRef = 59F84BA1269D3CF1001E4D65 /* 时分5.bmp */; };
 		59FA408E2A9D95C40035FD1E /* FBLocationManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 59FA408D2A9D95C40035FD1E /* FBLocationManager.m */; };
+		EDEF01784A0C951927754910 /* Pods_FissionBluetoothTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E5D933880282F2E9539012E7 /* Pods_FissionBluetoothTests.framework */; };
+		FBPAYADD2D7000000000003 /* FBDemoPayAddController.m in Sources */ = {isa = PBXBuildFile; fileRef = FBPAYADD2D7000000000002 /* FBDemoPayAddController.m */; };
+		FBPAYCEL2D7000000000003 /* FBDemoPayListCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FBPAYCEL2D7000000000002 /* FBDemoPayListCell.m */; };
+		FBPAYCFG12D700000000001 /* config.plist in Resources */ = {isa = PBXBuildFile; fileRef = FBPAYCFG12D700000000002 /* config.plist */; };
+		FBPAYDTL2D7000000000003 /* FBDemoPayDetailController.m in Sources */ = {isa = PBXBuildFile; fileRef = FBPAYDTL2D7000000000002 /* FBDemoPayDetailController.m */; };
+		FBPAYLOG2D7000000000003 /* FBDemoPayLoginController.m in Sources */ = {isa = PBXBuildFile; fileRef = FBPAYLOG2D7000000000002 /* FBDemoPayLoginController.m */; };
+		FBPAYSUP2D7000000000003 /* FBDemoPaySupport.m in Sources */ = {isa = PBXBuildFile; fileRef = FBPAYSUP2D7000000000002 /* FBDemoPaySupport.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -348,24 +357,12 @@
 		};
 /* End PBXContainerItemProxy section */
 
-/* Begin PBXCopyFilesBuildPhase section */
-		59F5EB702AD10A4B00EFFE3C /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				59CF6EBB30A46BAE007B70D7 /* Fission_Sdk_iOS.framework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
 /* Begin PBXFileReference section */
 		0CB60DEA510E787BA165D8D0 /* Pods-FissionBluetooth-FissionBluetoothUITests.internal.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetooth-FissionBluetoothUITests.internal.xcconfig"; path = "Target Support Files/Pods-FissionBluetooth-FissionBluetoothUITests/Pods-FissionBluetooth-FissionBluetoothUITests.internal.xcconfig"; sourceTree = "<group>"; };
 		18EE9E81A4ED5C0501FB81F3 /* Pods_FissionBluetooth.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_FissionBluetooth.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		4BBC12414EEA40B97F25BA54 /* Pods-FissionBluetooth.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetooth.release.xcconfig"; path = "../../../../../Pods/Target Support Files/Pods-FissionBluetooth/Pods-FissionBluetooth.release.xcconfig"; sourceTree = "<group>"; };
+		283322A1A70E52923CBA1EA7 /* Pods-FissionBluetooth-FissionBluetoothUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetooth-FissionBluetoothUITests.release.xcconfig"; path = "Target Support Files/Pods-FissionBluetooth-FissionBluetoothUITests/Pods-FissionBluetooth-FissionBluetoothUITests.release.xcconfig"; sourceTree = "<group>"; };
+		3B6A28821D303D594DE9E7DA /* Pods_FissionBluetooth_FissionBluetoothUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_FissionBluetooth_FissionBluetoothUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		4BBC12414EEA40B97F25BA54 /* Pods-FissionBluetooth.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetooth.release.xcconfig"; path = "Target Support Files/Pods-FissionBluetooth/Pods-FissionBluetooth.release.xcconfig"; sourceTree = "<group>"; };
 		590419812A2F058600BD3A0A /* FBTestUIOverviewModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBTestUIOverviewModel.h; sourceTree = "<group>"; };
 		590419822A2F058600BD3A0A /* FBTestUIOverviewModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBTestUIOverviewModel.m; sourceTree = "<group>"; };
 		590419842A2F241C00BD3A0A /* FBTestUISportsSectionHeader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBTestUISportsSectionHeader.h; sourceTree = "<group>"; };
@@ -389,6 +386,7 @@
 		59116DE02A0B4CCD009C242B /* FBTestUISportsRecordCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FBTestUISportsRecordCell.xib; sourceTree = "<group>"; };
 		59116DED2A0CC319009C242B /* RLMStepModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RLMStepModel.h; sourceTree = "<group>"; };
 		59116DEE2A0CC319009C242B /* RLMStepModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RLMStepModel.m; sourceTree = "<group>"; };
+		5915FCA730B992D10023C896 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		5920EAC02A3873C2008D1CB0 /* FBCustomDialListColorCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBCustomDialListColorCell.h; sourceTree = "<group>"; };
 		5920EAC12A3873C2008D1CB0 /* FBCustomDialListColorCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBCustomDialListColorCell.m; sourceTree = "<group>"; };
 		5920EAC22A3873C2008D1CB0 /* FBCustomDialListColorCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FBCustomDialListColorCell.xib; sourceTree = "<group>"; };
@@ -693,6 +691,10 @@
 		59831BD62A78DD03008BB4C8 /* FBHUD.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBHUD.m; sourceTree = "<group>"; };
 		599BF8862A5FA6A400751831 /* FBTextImageView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FBTextImageView.h; sourceTree = "<group>"; };
 		599BF8872A5FA6A400751831 /* FBTextImageView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FBTextImageView.m; sourceTree = "<group>"; };
+		59A11C012F10000100CC515E /* FBDeviceNFCViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBDeviceNFCViewController.h; sourceTree = "<group>"; };
+		59A11C022F10000100CC515E /* FBDeviceNFCViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBDeviceNFCViewController.m; sourceTree = "<group>"; };
+		59A11C032F10000100CC515E /* FBDevicePayViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBDevicePayViewController.h; sourceTree = "<group>"; };
+		59A11C042F10000100CC515E /* FBDevicePayViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBDevicePayViewController.m; sourceTree = "<group>"; };
 		59A31EF82AF5D89E00F6CC7F /* FBOTAFilePickerViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBOTAFilePickerViewController.h; sourceTree = "<group>"; };
 		59A31EF92AF5D89E00F6CC7F /* FBOTAFilePickerViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBOTAFilePickerViewController.m; sourceTree = "<group>"; };
 		59A31EFB2AF6528300F6CC7F /* FBOTAFailureReportViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBOTAFailureReportViewController.h; sourceTree = "<group>"; };
@@ -775,7 +777,8 @@
 		59CAAAA72AE9332500BF061A /* FFDropDownMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FFDropDownMenu.h; sourceTree = "<group>"; };
 		59CB29DD2D8D5E150043BC3B /* TestSwiftFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSwiftFile.swift; sourceTree = "<group>"; };
 		59CB29DF2D8D5EAC0043BC3B /* FissionBluetooth-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "FissionBluetooth-Bridging-Header.h"; sourceTree = "<group>"; };
-		59CF6EB930A46BAE007B70D7 /* Fission_Sdk_iOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Fission_Sdk_iOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		59D74D1E30E3AC8B0070A03C /* Fission_Sdk_iOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Fission_Sdk_iOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		59D74D2130E3C03B0070A03C /* Fission_Sdk_iOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Fission_Sdk_iOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		59D905712BEF788100C924C6 /* 16k-0.pcm */ = {isa = PBXFileReference; lastKnownFileType = file; path = "16k-0.pcm"; sourceTree = "<group>"; };
 		59E7BE50268C13C400B8001A /* ic_dial_button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ic_dial_button@2x.png"; sourceTree = "<group>"; };
 		59E7BE51268C13C400B8001A /* examples_img_03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = examples_img_03.png; sourceTree = "<group>"; };
@@ -857,9 +860,24 @@
 		59F84BA1269D3CF1001E4D65 /* 时分5.bmp */ = {isa = PBXFileReference; lastKnownFileType = image.bmp; path = "时分5.bmp"; sourceTree = "<group>"; };
 		59FA408C2A9D95C40035FD1E /* FBLocationManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBLocationManager.h; sourceTree = "<group>"; };
 		59FA408D2A9D95C40035FD1E /* FBLocationManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBLocationManager.m; sourceTree = "<group>"; };
-		84A0D48047ACB40815F24D2A /* Pods-FissionBluetooth.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetooth.debug.xcconfig"; path = "../../../../../Pods/Target Support Files/Pods-FissionBluetooth/Pods-FissionBluetooth.debug.xcconfig"; sourceTree = "<group>"; };
+		84A0D48047ACB40815F24D2A /* Pods-FissionBluetooth.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetooth.debug.xcconfig"; path = "Target Support Files/Pods-FissionBluetooth/Pods-FissionBluetooth.debug.xcconfig"; sourceTree = "<group>"; };
 		8634D9D26DE91154EE874117 /* Pods-FissionBluetooth.internal.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetooth.internal.xcconfig"; path = "Target Support Files/Pods-FissionBluetooth/Pods-FissionBluetooth.internal.xcconfig"; sourceTree = "<group>"; };
 		9ABFD8D868523719455BBE12 /* Pods-FissionBluetoothTests.internal.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetoothTests.internal.xcconfig"; path = "Target Support Files/Pods-FissionBluetoothTests/Pods-FissionBluetoothTests.internal.xcconfig"; sourceTree = "<group>"; };
+		9C5722B7EFA0E4CE22C2CDA7 /* Pods-FissionBluetoothTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetoothTests.release.xcconfig"; path = "Target Support Files/Pods-FissionBluetoothTests/Pods-FissionBluetoothTests.release.xcconfig"; sourceTree = "<group>"; };
+		B8F56668AD110785D9F76E1C /* Pods-FissionBluetoothTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetoothTests.debug.xcconfig"; path = "Target Support Files/Pods-FissionBluetoothTests/Pods-FissionBluetoothTests.debug.xcconfig"; sourceTree = "<group>"; };
+		DFED621396498E1DAA44F6E0 /* Pods-FissionBluetooth-FissionBluetoothUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FissionBluetooth-FissionBluetoothUITests.debug.xcconfig"; path = "Target Support Files/Pods-FissionBluetooth-FissionBluetoothUITests/Pods-FissionBluetooth-FissionBluetoothUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		E5D933880282F2E9539012E7 /* Pods_FissionBluetoothTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_FissionBluetoothTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		FBPAYADD2D7000000000001 /* FBDemoPayAddController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBDemoPayAddController.h; sourceTree = "<group>"; };
+		FBPAYADD2D7000000000002 /* FBDemoPayAddController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBDemoPayAddController.m; sourceTree = "<group>"; };
+		FBPAYCEL2D7000000000001 /* FBDemoPayListCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBDemoPayListCell.h; sourceTree = "<group>"; };
+		FBPAYCEL2D7000000000002 /* FBDemoPayListCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBDemoPayListCell.m; sourceTree = "<group>"; };
+		FBPAYCFG12D700000000002 /* config.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = config.plist; sourceTree = "<group>"; };
+		FBPAYDTL2D7000000000001 /* FBDemoPayDetailController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBDemoPayDetailController.h; sourceTree = "<group>"; };
+		FBPAYDTL2D7000000000002 /* FBDemoPayDetailController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBDemoPayDetailController.m; sourceTree = "<group>"; };
+		FBPAYLOG2D7000000000001 /* FBDemoPayLoginController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBDemoPayLoginController.h; sourceTree = "<group>"; };
+		FBPAYLOG2D7000000000002 /* FBDemoPayLoginController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBDemoPayLoginController.m; sourceTree = "<group>"; };
+		FBPAYSUP2D7000000000001 /* FBDemoPaySupport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBDemoPaySupport.h; sourceTree = "<group>"; };
+		FBPAYSUP2D7000000000002 /* FBDemoPaySupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBDemoPaySupport.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -870,7 +888,6 @@
 				1E29CF31781E67E402257E0F /* Pods_FissionBluetooth.framework in Frameworks */,
 				59C6CC4B25ADA95F007C2521 /* AudioToolbox.framework in Frameworks */,
 				5982AB5F2E13C87C00B16465 /* NativeLib.framework in Frameworks */,
-				59CF6EBA30A46BAE007B70D7 /* Fission_Sdk_iOS.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -878,6 +895,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EDEF01784A0C951927754910 /* Pods_FissionBluetoothTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -885,6 +903,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				58D001B14F1BBD4BF99066C4 /* Pods_FissionBluetooth_FissionBluetoothUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -894,10 +913,13 @@
 		2F7260CFD7131112B53695AC /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				59CF6EB930A46BAE007B70D7 /* Fission_Sdk_iOS.framework */,
+				59D74D2130E3C03B0070A03C /* Fission_Sdk_iOS.framework */,
+				59D74D1E30E3AC8B0070A03C /* Fission_Sdk_iOS.framework */,
 				59CA6D8F25B7C4BD00093622 /* CoreTelephony.framework */,
 				59C6CC4A25ADA95F007C2521 /* AudioToolbox.framework */,
 				18EE9E81A4ED5C0501FB81F3 /* Pods_FissionBluetooth.framework */,
+				3B6A28821D303D594DE9E7DA /* Pods_FissionBluetooth_FissionBluetoothUITests.framework */,
+				E5D933880282F2E9539012E7 /* Pods_FissionBluetoothTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -934,6 +956,8 @@
 		5921966C2A1B514700A4BE45 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				FBPAYCEL2D7000000000001 /* FBDemoPayListCell.h */,
+				FBPAYCEL2D7000000000002 /* FBDemoPayListCell.m */,
 				592196852A1B514700A4BE45 /* BinFileTableViewCell.h */,
 				592196A12A1B514700A4BE45 /* BinFileTableViewCell.m */,
 				5921969F2A1B514700A4BE45 /* ClockListTableViewCell.h */,
@@ -1067,6 +1091,18 @@
 			children = (
 				592197862A1B522400A4BE45 /* MainViewController.h */,
 				592197872A1B522400A4BE45 /* MainViewController.m */,
+				59A11C012F10000100CC515E /* FBDeviceNFCViewController.h */,
+				59A11C022F10000100CC515E /* FBDeviceNFCViewController.m */,
+				59A11C032F10000100CC515E /* FBDevicePayViewController.h */,
+				59A11C042F10000100CC515E /* FBDevicePayViewController.m */,
+				FBPAYADD2D7000000000001 /* FBDemoPayAddController.h */,
+				FBPAYADD2D7000000000002 /* FBDemoPayAddController.m */,
+				FBPAYLOG2D7000000000001 /* FBDemoPayLoginController.h */,
+				FBPAYLOG2D7000000000002 /* FBDemoPayLoginController.m */,
+				FBPAYDTL2D7000000000001 /* FBDemoPayDetailController.h */,
+				FBPAYDTL2D7000000000002 /* FBDemoPayDetailController.m */,
+				FBPAYSUP2D7000000000001 /* FBDemoPaySupport.h */,
+				FBPAYSUP2D7000000000002 /* FBDemoPaySupport.m */,
 				592196D52A1B514700A4BE45 /* LeftViewController.h */,
 				592196FF2A1B514700A4BE45 /* LeftViewController.m */,
 				5921970B2A1B514700A4BE45 /* ListViewController.h */,
@@ -1217,6 +1253,8 @@
 				59626E752DD70C9800F11E28 /* AppDelegate+Ai.h */,
 				59626E762DD70C9800F11E28 /* AppDelegate+Ai.m */,
 				59CB29DF2D8D5EAC0043BC3B /* FissionBluetooth-Bridging-Header.h */,
+				5915FCA730B992D10023C896 /* GoogleService-Info.plist */,
+				FBPAYCFG12D700000000002 /* config.plist */,
 				59B66DB525A436FB0068B89A /* SystemBaseclass */,
 				5923580D293EDED300E5379C /* MVC */,
 				592A9FF425A4173B00CC515E /* Info.plist */,
@@ -1722,6 +1760,10 @@
 				8634D9D26DE91154EE874117 /* Pods-FissionBluetooth.internal.xcconfig */,
 				0CB60DEA510E787BA165D8D0 /* Pods-FissionBluetooth-FissionBluetoothUITests.internal.xcconfig */,
 				9ABFD8D868523719455BBE12 /* Pods-FissionBluetoothTests.internal.xcconfig */,
+				DFED621396498E1DAA44F6E0 /* Pods-FissionBluetooth-FissionBluetoothUITests.debug.xcconfig */,
+				283322A1A70E52923CBA1EA7 /* Pods-FissionBluetooth-FissionBluetoothUITests.release.xcconfig */,
+				B8F56668AD110785D9F76E1C /* Pods-FissionBluetoothTests.debug.xcconfig */,
+				9C5722B7EFA0E4CE22C2CDA7 /* Pods-FissionBluetoothTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -1737,7 +1779,6 @@
 				592A9FDC25A4173A00CC515E /* Sources */,
 				592A9FDD25A4173A00CC515E /* Frameworks */,
 				592A9FDE25A4173A00CC515E /* Resources */,
-				59F5EB702AD10A4B00EFFE3C /* Embed Frameworks */,
 				6235FD9EC4CAC95057AAC8D5 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
@@ -1753,6 +1794,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 592AA01225A4173C00CC515E /* Build configuration list for PBXNativeTarget "FissionBluetoothTests" */;
 			buildPhases = (
+				036B617567D659EC627F79EF /* [CP] Check Pods Manifest.lock */,
 				592A9FF725A4173C00CC515E /* Sources */,
 				592A9FF825A4173C00CC515E /* Frameworks */,
 				592A9FF925A4173C00CC515E /* Resources */,
@@ -1771,9 +1813,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 592AA01525A4173C00CC515E /* Build configuration list for PBXNativeTarget "FissionBluetoothUITests" */;
 			buildPhases = (
+				EF3BD0A9F1571224ECF97847 /* [CP] Check Pods Manifest.lock */,
 				592AA00225A4173C00CC515E /* Sources */,
 				592AA00325A4173C00CC515E /* Frameworks */,
 				592AA00425A4173C00CC515E /* Resources */,
+				116286FB53D9877EB83E26AC /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -1844,6 +1888,8 @@
 				59BA8BF82BC275CF00DC578D /* NonGlo_1710583182.eph in Resources */,
 				590776162A57E82900D449E9 /* FBSystemFunctionSwitchCell.xib in Resources */,
 				59BA8BFE2BC275CF00DC578D /* NonGlo_1710626382.eph in Resources */,
+				5915FCA830B992D10023C896 /* GoogleService-Info.plist in Resources */,
+				FBPAYCFG12D700000000001 /* config.plist in Resources */,
 				59E7BE68268C13C400B8001A /* ic_dial_button@2x.png in Resources */,
 				59E7BE77268C13C400B8001A /* hotnoon_front_image.jpg in Resources */,
 				59E7BFAA2696893700B8001A /* 日期10.bmp in Resources */,
@@ -2011,6 +2057,28 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		036B617567D659EC627F79EF /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-FissionBluetoothTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 		081CEFA10F37C2726BD37072 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -2033,6 +2101,23 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		116286FB53D9877EB83E26AC /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-FissionBluetooth-FissionBluetoothUITests/Pods-FissionBluetooth-FissionBluetoothUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-FissionBluetooth-FissionBluetoothUITests/Pods-FissionBluetooth-FissionBluetoothUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-FissionBluetooth-FissionBluetoothUITests/Pods-FissionBluetooth-FissionBluetoothUITests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		6235FD9EC4CAC95057AAC8D5 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -2041,17 +2126,35 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-FissionBluetooth/Pods-FissionBluetooth-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-FissionBluetooth/Pods-FissionBluetooth-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
-			outputPaths = (
-			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-FissionBluetooth/Pods-FissionBluetooth-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		EF3BD0A9F1571224ECF97847 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-FissionBluetooth-FissionBluetoothUITests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -2075,6 +2178,13 @@
 				59CAAAAB2AE9332500BF061A /* FFDropDownMenuBasedModel.m in Sources */,
 				5941D77D2AE3D760004F17A6 /* FBLocationConverter.m in Sources */,
 				592197882A1B522400A4BE45 /* MainViewController.m in Sources */,
+				59A11C052F10000100CC515E /* FBDeviceNFCViewController.m in Sources */,
+				59A11C062F10000100CC515E /* FBDevicePayViewController.m in Sources */,
+				FBPAYADD2D7000000000003 /* FBDemoPayAddController.m in Sources */,
+				FBPAYLOG2D7000000000003 /* FBDemoPayLoginController.m in Sources */,
+				FBPAYDTL2D7000000000003 /* FBDemoPayDetailController.m in Sources */,
+				FBPAYCEL2D7000000000003 /* FBDemoPayListCell.m in Sources */,
+				FBPAYSUP2D7000000000003 /* FBDemoPaySupport.m in Sources */,
 				59CAAAA92AE9332500BF061A /* FFDropDownMenuView.m in Sources */,
 				592197322A1B514800A4BE45 /* FBBatteryView.m in Sources */,
 				59EE2EB42BF5E925002A8E5B /* FBWebViewController.m in Sources */,
@@ -2345,7 +2455,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2399,7 +2509,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -2433,7 +2543,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/FissionBluetooth/SystemBaseclass/PrefixHeader.pch";
 				INFOPLIST_FILE = FissionBluetooth/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2449,7 +2559,8 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "FissionBluetooth/FissionBluetooth-Bridging-Header.h";
 				SWIFT_OBJC_INTEROP_MODE = objc;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 6.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
@@ -2480,7 +2591,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/FissionBluetooth/SystemBaseclass/PrefixHeader.pch";
 				INFOPLIST_FILE = FissionBluetooth/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2495,19 +2606,21 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_OBJC_BRIDGING_HEADER = "FissionBluetooth/FissionBluetooth-Bridging-Header.h";
 				SWIFT_OBJC_INTEROP_MODE = objc;
-				SWIFT_VERSION = 6.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
 		592AA01325A4173C00CC515E /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B8F56668AD110785D9F76E1C /* Pods-FissionBluetoothTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = PL4B74TGHZ;
 				INFOPLIST_FILE = FissionBluetoothTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2522,12 +2635,13 @@
 		};
 		592AA01425A4173C00CC515E /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9C5722B7EFA0E4CE22C2CDA7 /* Pods-FissionBluetoothTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = PL4B74TGHZ;
 				INFOPLIST_FILE = FissionBluetoothTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2542,6 +2656,7 @@
 		};
 		592AA01625A4173C00CC515E /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DFED621396498E1DAA44F6E0 /* Pods-FissionBluetooth-FissionBluetoothUITests.debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = PL4B74TGHZ;
@@ -2560,6 +2675,7 @@
 		};
 		592AA01725A4173C00CC515E /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 283322A1A70E52923CBA1EA7 /* Pods-FissionBluetooth-FissionBluetoothUITests.release.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = PL4B74TGHZ;

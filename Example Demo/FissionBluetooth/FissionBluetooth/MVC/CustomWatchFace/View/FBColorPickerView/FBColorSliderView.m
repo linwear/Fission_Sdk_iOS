@@ -21,10 +21,13 @@
     if (self = [super initWithFrame:frame]) {
         self.block = block;
         
-        UIImageView *trackImage = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, frame.size.width, frame.size.height)];
+        UIImageView *trackImage = UIImageView.new;
         trackImage.image = UIImageMake(@"ic_colorSlider");
         trackImage.contentMode = UIViewContentModeScaleToFill;
         [self addSubview:trackImage];
+        [trackImage mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(self);
+        }];
         self.trackImage = trackImage;
     }
     return self;

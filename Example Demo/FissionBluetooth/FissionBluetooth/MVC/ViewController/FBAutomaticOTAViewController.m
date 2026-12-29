@@ -79,7 +79,7 @@ static NSString *FBAutomaticOTAHeaderViewID = @"FBAutomaticOTAHeaderView";
     UIBarButtonItem *timeItem = [[UIBarButtonItem alloc] initWithTitle:@"⏰" style:UIBarButtonItemStylePlain target:self action:@selector(selectTime)];
     self.navigationItem.rightBarButtonItems = @[timeItem, continueItem];
     
-    self.topConstraint.constant = NavigationContentTop + 10;
+    self.topConstraint.constant = FBNavigationBarHeight + 10;
 
     // 固件OTA 部分设备需要重启，暂时设置120秒周期；其他类型5秒的周期；可以根据selectTime:自行选择
     self.interval = self.OTAType==FB_OTANotification_Firmware ? 120 : 5;

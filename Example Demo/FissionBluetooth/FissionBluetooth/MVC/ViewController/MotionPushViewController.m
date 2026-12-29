@@ -77,7 +77,12 @@
     [mainButton addTarget:self action:@selector(butClick) forControlEvents:UIControlEventTouchUpInside];
     
     [self.view addSubview:mainButton];
-    mainButton.sd_layout.leftSpaceToView(self.view, 60).rightSpaceToView(self.view, 60).heightIs(48).bottomSpaceToView(self.view, 30);
+    [mainButton mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(60);
+        make.right.mas_equalTo(-60);
+        make.height.mas_equalTo(48);
+        make.bottom.mas_equalTo(-30);
+    }];
     self.button = mainButton;
     self.button.hidden = YES;
     self.button.enabled = NO;
@@ -92,7 +97,11 @@
     [tableView registerClass:LWMotionPushSelectCell.class forCellReuseIdentifier:@"LWMotionPushSelectCell"];
     [tableView registerClass:LWMotionPushDataCell.class forCellReuseIdentifier:@"LWMotionPushDataCell"];
     self.tableView = tableView;
-    self.tableView.sd_layout.topSpaceToView(self.view, NavigationContentTop).leftEqualToView(self.view).rightEqualToView(self.view).bottomSpaceToView(self.button, 15);
+    [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.mas_equalTo(FBNavigationBarHeight);
+        make.left.right.equalTo(self.view);
+        make.bottom.equalTo(self.button.mas_top).offset(-15);
+    }];
     
     // get
     [self reloadList];
@@ -261,24 +270,33 @@
     [headerView addSubview:titleLabel];
     
     if (StringIsEmpty(detail)) {
-        titleLabel.sd_layout.spaceToSuperView(UIEdgeInsetsMake(0, 20, 0, 20));
-        [titleLabel updateLayout];
+        [titleLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(headerView).insets(UIEdgeInsetsMake(0, 20, 0, 20));
+        }];
+        [headerView layoutIfNeeded];
         
         CGFloat h = CGRectGetMaxY(titleLabel.frame);
         
         headerView.frame = CGRectMake(0, 0, SCREEN_WIDTH, h>60 ? h : 60); // 更新高度
         
     } else {
-        titleLabel.sd_layout.leftSpaceToView(headerView, 20).topSpaceToView(headerView, 10).rightSpaceToView(headerView, 20).autoHeightRatio(0);
+        [titleLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.mas_equalTo(20);
+            make.top.mas_equalTo(10);
+            make.right.mas_equalTo(-20);
+        }];
         
         QMUILabel *detailLabel = [[QMUILabel alloc] qmui_initWithFont:FONT(14) textColor:UIColorGrayLighten];
         detailLabel.numberOfLines = 0;
         [headerView addSubview:detailLabel];
-        detailLabel.sd_layout.leftEqualToView(titleLabel).rightEqualToView(titleLabel).topSpaceToView(titleLabel, 5).autoHeightRatio(0);
+        [detailLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.right.equalTo(titleLabel);
+            make.top.equalTo(titleLabel.mas_bottom).offset(5);
+        }];
         
         detailLabel.text = detail;
         
-        [detailLabel updateLayout];
+        [headerView layoutIfNeeded];
         
         headerView.frame = CGRectMake(0, 0, SCREEN_WIDTH, CGRectGetMaxY(detailLabel.frame)+10); // 更新高度
     }

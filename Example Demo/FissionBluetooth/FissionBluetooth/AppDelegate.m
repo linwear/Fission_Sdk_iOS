@@ -7,8 +7,12 @@
 
 #import "AppDelegate.h"
 #import "AppDelegate+FissionSDK.h"
+#import "FBDemoPaySupport.h"
+#import <FirebaseCore/FirebaseCore.h>
+#import <FirebaseMessaging/FirebaseMessaging.h>
+#import <UserNotifications/UserNotifications.h>
 
-@interface AppDelegate () <JJExceptionHandle>
+@interface AppDelegate () <JJExceptionHandle, FIRMessagingDelegate>
 
 @end
 
@@ -26,8 +30,18 @@
     // 初始化日志记录功能｜Initialize the logging function
     [FBLogManager sharedInstance];
     
+    if ([[NSBundle mainBundle] pathForResource:@"GoogleService-Info" ofType:@"plist"].length) {
+        [FIRApp configure];
+        [FIRMessaging messaging].delegate = self;
+    }
+    UNUserNotificationCenter *center = UNUserNotificationCenter.currentNotificationCenter;
+    [center requestAuthorizationWithOptions:(UNAuthorizationOptionAlert | UNAuthorizationOptionSound | UNAuthorizationOptionBadge)
+                          completionHandler:^(BOOL granted, NSError * _Nullable error) {}];
+    [[UIApplication sharedApplication] registerForRemoteNotifications];
+
     // 初始化裂变SDK｜FissionSDK initialization
     [self FissionSDK_Initialization];
+    [self observePayDeviceLogout];
     
     // HUD
     [SVProgressHUD setBackgroundColor:UIColorBlack];
@@ -52,17 +66,8 @@
     manager.shouldResignOnTouchOutside = YES;
     manager.enableAutoToolbar = NO;
     
-    if (@available(ios 11.0,*)) {
-        UIScrollView.appearance.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
-        UITableView.appearance.estimatedRowHeight = 0;
-        UITableView.appearance.estimatedSectionFooterHeight = 0;
-        UITableView.appearance.estimatedSectionHeaderHeight = 0;
-        QMUISearchBar.appearance.qmui_centerPlaceholder = YES;
-    }
-    
-    if (@available(iOS 15.0, *)) {
-        UITableView.appearance.sectionHeaderTopPadding = 0;
-    }
+    QMUISearchBar.appearance.qmui_centerPlaceholder = YES;
+    UITableView.appearance.sectionHeaderTopPadding = 0;
     
     
     // token
@@ -78,6 +83,46 @@
     }];
     
     return YES;
+}
+
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+    FBLog(@"[FBPay] didRegisterForRemoteNotificationsWithDeviceToken %@", deviceToken);
+    [FIRMessaging messaging].APNSToken = deviceToken;
+}
+
+/// 启动后和 token 更新时都会回调。topic 跟着 token 走，要重新订阅。没有登录支付账号时不订阅。
+- (void)messaging:(FIRMessaging *)messaging didReceiveRegistrationToken:(NSString *)fcmToken {
+    GCD_MAIN_QUEUE(^{
+        FBDemoPaySyncPushTopics(YES);
+    });
+}
+
+/// 支付账号被强制退出，例如登录设备数超过上限。提示文字用英飞凌推送里的。
+- (void)observePayDeviceLogout {
+    [FBPayCommand.sharedInstance fbPayOnDeviceLogout:^(NSString * _Nullable reason, NSString * _Nullable message) {
+        [FBPayCommand.sharedInstance fbPayLogoutWithBlock:^(NSError * _Nullable error) {
+            GCD_MAIN_QUEUE(^{
+                FBDemoPayClearPushTopics();
+                FBDemoPaySignedIn = NO;
+                [NSNotificationCenter.defaultCenter postNotificationName:FBDemoPaySignedOutNotification object:nil];
+                NSString *text = message ?: reason ?: LWLocalizbleString(@"Signed out");
+                [UIAlertObject presentAlertTitle:LWLocalizbleString(@"Prompt") message:text cancel:nil sure:LWLocalizbleString(@"OK") block:nil];
+            });
+        }];
+    }];
+}
+
+- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
+    return [FBPayCommand fbPayHandleIssuerCallbackURL:url];
+}
+
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
+    FBLog(@"[FBPay] didReceiveRemoteNotification %@", userInfo);
+    [FBPayCommand fbPayForwardRemoteNotificationToSecora:userInfo completion:^(BOOL handled) {
+        if (completionHandler) {
+            completionHandler(handled ? UIBackgroundFetchResultNewData : UIBackgroundFetchResultNoData);
+        }
+    }];
 }
 
 #pragma mark - UIScene lifecycle

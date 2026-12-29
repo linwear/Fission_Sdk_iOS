@@ -2,12 +2,12 @@
 
 BRPickerView 封装的是iOS中常用的选择器组件，主要包括：**`BRDatePickerView`** 日期选择器（支持年月日、年月等15种日期样式选择，支持设置星期、至今等）、**`BRTextPickerView`** 文本选择器（支持单列、多列、省市区、省市、省、自定义多级联动选择）。支持自定义主题样式，适配深色模式，支持将选择器组件添加到指定容器视图。
 
-【特别说明】
+⚠️【特别说明】
 
->- 从 `2.9.0` 版本起新增了`BRTextPickerView` 组件，用于替代原先 `BRAddressPickerView` 和 `BRStringPickerView` 组件（这两个组件目前做了兼容，可以继续使用，后续会废弃掉，建议使用 `BRTextPickerView` 组件进行替代）
->- 如果不能找到最新版本，请先执行一下 `pod repo update` 更新本地仓库，待更新完成后；再执行 `pod search BRPickerView` 进行搜索，就会看到最新版本。
+>- 从 `V3.0.0` 版本起，移除了 `BRAddressPickerView`、`BRStringPickerView` 废弃组件；请使用 `BRTextPickerView` 新组件进行替代。如果项目大面积报错：① 可暂时使用 2.9.9 旧版本：`pod 'BRPickerView', '2.9.9'`；② 或下载Demo，手动把`Deprecated` 目录添加到项目中。
+>- 如果不能找到最新版本，请先执行一下 `pod repo update ` 更新本地仓库，使 CocoaPods 能识别最新可用的库版本。 
 
-#### 📒 稀土掘金地址：https://juejin.cn/post/6844903605468676104
+#### 📒 稀土掘金：https://juejin.cn/post/6844903605468676104
 
 
 
@@ -27,23 +27,22 @@ BRPickerView 封装的是iOS中常用的选择器组件，主要包括：**`BRDa
 2. 执行 `pod install` 或 `pod update` 
 3. 导入头文件 ` #import <BRPickerView.h>`
 
->安装说明：
->
->**pod 'BRPickerView'** ：默认是安装全部组件（包含：`BRDatePickerView` 、 `BRTextPickerView` ，和废弃的`BRAddressPickerView` 、`BRStringPickerView` 组件），等价于：`pod 'BRPickerView/All'`
->
->**pod 'BRPickerView/Default'** ：仅安装`BRDatePickerView` 和 `BRTextPickerView` 组件
+#### SPM Supported
+
+1. 依次点击 Xcode 的菜单 File  > Add Package Dependencies...
+2. 输出 `https://github.com/agiapp/BRPickerView`搜索并选择，然后点击 Add Package
 
 
 #### 手动导入
 
-1. 将与 `README.md` 同级目录下的 `BRPickerView` 文件夹拽入项目中
+1. 将与 `README.md` 同级目录下的 `BRPickerView` 文件夹拽入项目中（注意：删除PrivacyInfo.xcprivacy文件）
 
 2. 导入头文件 ` #import "BRPickerView.h"`。
 
 
 # 系统要求
 
-- iOS 9.0+
+- iOS 11.0+
 - ARC
 
 # 使用
@@ -369,7 +368,7 @@ customStyle.columnSpacing = 60;
 // 设置圆角矩形背景
 // 方式1：使用系统自带样式，保留iOS14之后系统默认的圆角样式。
 customStyle.clearPickerNewStyle = NO;
-// 方式2：可以使用UIView自定义一个圆角矩形视图rectView，并添加到 alertView 上也能实现同样的效果（[stringPickerView.alertView addSubview:rectView];）
+// 方式2：可以使用UIView自定义一个圆角矩形视图rectView，并添加到 alertView 上也能实现同样的效果（[textPickerView.alertView addSubview:rectView];）
 // 设置选择器中间选中行的样式
 customStyle.selectRowTextFont = [UIFont boldSystemFontOfSize:20.0f];
 customStyle.selectRowTextColor = [UIColor blueColor];
@@ -431,13 +430,13 @@ textPickerView.multiResultBlock = ^(NSArray<BRTextModel *> * _Nullable models, N
 
 
 
-- 实现省、市、区/县选择（使用本地数据源：region_tree_data.json）
+- 实现省、市、区/县选择（通常省市区/县数据是从自己业务后台API获取，这里使用本地数据源仅做参考，文件下载地址：[region_tree_data.json](https://raw.githubusercontent.com/agiapp/BRPickerView/master/BRPickerViewDemo/DataFile/region_tree_data.json)）
 
 ```objective-c
 // 地区
 BRTextPickerView *textPickerView = [[BRTextPickerView alloc]initWithPickerMode:BRTextPickerComponentCascade];
 textPickerView.title = @"请选择地区";
-// 设置数据源：传入本地json文件名（可以下载Demo中的 region_tree_data.json 文件放到自己的项目中，该数据源来源于高德地图最新数据）
+// 设置数据源：传入本地json文件名（可以下载Demo中的 region_tree_data.json 文件放到自己的项目中）
 textPickerView.fileName = @"region_tree_data.json";
 // 设置选择器显示的列数(即层级数)，默认是根据数据源层级动态计算显示。如：设置1则只显示前1列数据（即只显示省）；设置2则只显示前2列数据（即只显示省、市）；设置3则只显示前3列数据（即显示省、市、区）
 textPickerView.showColumnNum = 3;
@@ -461,21 +460,13 @@ textPickerView.multiResultBlock = ^(NSArray<BRTextModel *> * _Nullable models, N
 | ![省份](https://github.com/agiapp/BRPickerView/blob/master/BRPickerViewDemo/images/text_cascade_province.png?raw=true) |                                                              |
 | 样式3：textPickerView.showColumnNum = 1;                     |                                                              |
 
->高德地图行政区划数据源（省、市、区/县），数据更新于2024年7月
->
->- 原数据：[amap_region_data.json](https://raw.githubusercontent.com/agiapp/BRPickerView/master/BRPickerViewDemo/DataFile/amap_region_data.json)
->- 处理后的树状结构数据1：[region_tree_data.json](https://raw.githubusercontent.com/agiapp/BRPickerView/master/BRPickerViewDemo/DataFile/region_tree_data.json) （组件使用本地数据源时，需要下载的文件）
->- 处理后的树状结构数据2：[region_list_data.json](https://raw.githubusercontent.com/agiapp/BRPickerView/master/BRPickerViewDemo/DataFile/region_list_data.json)
-
-
-
 - 处理树状结构数据
 
 ```json
 {
-    "status": "1",
-    "info": "OK",
-    "districts": [
+    "code": "200",
+    "message": "OK",
+    "data": [
         {
             "adcode": "330000",
             "name": "浙江省",
@@ -511,7 +502,7 @@ BRTextPickerView *textPickerView = [[BRTextPickerView alloc]initWithPickerMode:B
 textPickerView.title = @"多列联动文本选择器";
 
 // 接收网络请求结果数据（下面省略号表示省略部分代码）
-NSArray *dataArr = ...... responseObject[@"districts"];
+NSArray *dataArr = ...... responseObject[@"data"];
 // 指定 BRTextModel模型的属性 与 字典key 的映射关系
 NSDictionary *mapper = @{ @"code": @"adcode", @"text": @"name", @"children": @"districts" };
 // 将上面数组 转为 模型数组（组件内封装的工具方法）
@@ -644,12 +635,43 @@ textPickerView.pickerStyle = customStyle;
 /// 应用场景：可将中间的滚轮选择器 pickerView 视图（不包含蒙层及标题栏）添加到任何自定义视图上（会自动填满容器视图），也方便自定义更多的弹框样式
 /// 补充说明：如果是自定义确定按钮，需要回调默认选择的值：只需在自定义确定按钮的点击事件方法里执行一下 doneBlock 回调（目的是去触发组件内部执行 resultBlock 回调，进而回调默认选择的值）
 /// @param view 容器视图
-- (void)addPickerToView:(nullable UIView *)view NS_REQUIRES_SUPER;
+- (void)addPickerToView:(nullable UIView *)view;
 ```
 
 
 
 # 更新记录
+
+#### 2026-05-20（V3.0.0）
+
+- 移除 BRAddressPickerView、BRStringPickerView 废弃组件
+- 修改库支持的平台和版本为 iOS 11.0+
+
+- fix：[#355](https://github.com/agiapp/BRPickerView/issues/355) 
+
+#### 2025-10-24（V2.9.9）
+
+- Merge pull request  [#329](https://github.com/agiapp/BRPickerView/pull/329)、 [#348](https://github.com/agiapp/BRPickerView/pull/348)
+
+#### 2025-10-17（V2.9.8）
+
+- fix：[#345](https://github.com/agiapp/BRPickerView/issues/345) 、[#349](https://github.com/agiapp/BRPickerView/issues/349) 
+
+#### 2025-05-27（V2.9.7）
+
+- 修改 Swift Package Manager 集成方式
+
+#### 2025-05-21（V2.9.6）
+
+- fix：[#318](https://github.com/agiapp/BRPickerView/issues/318) 
+
+#### 2025-04-22（V2.9.5）
+
+- fix：[#319](https://github.com/agiapp/BRPickerView/issues/319) 、[#326](https://github.com/agiapp/BRPickerView/issues/326) 、[#340](https://github.com/agiapp/BRPickerView/issues/340) 
+
+#### 2025-03-16（V2.9.3）
+
+- [#336](https://github.com/agiapp/BRPickerView/issues/336) ：优化选择年月日时分秒时，UI显示最后一个秒显示不全问题
 
 #### 2024-07-24（V2.9.1）
 

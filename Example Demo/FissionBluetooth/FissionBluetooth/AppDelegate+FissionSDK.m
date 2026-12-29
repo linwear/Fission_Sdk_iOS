@@ -16,9 +16,8 @@
     DDLog(@"%@", string);
 }
 
-- (void)FissionSDK_Initialization {
-    WeakSelf(self);
-    
+- (void)FissionSDK_Initialization
+{
     // SDK日志｜SDK log
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(logOutput:) name:FBLOGNOTIFICATIONOFOUTPUT object:nil];
     

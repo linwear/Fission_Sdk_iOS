@@ -45,22 +45,42 @@
         "ImageIO"
       ],
       "dependencies": {
-        "QMUIKit/QMUIWeakObjectContainer": [],
-        "QMUIKit/QMUILog": []
+        "QMUIKit/QMUIWeakObjectContainer": [
+
+        ],
+        "QMUIKit/QMUILog": [
+
+        ]
       }
     },
     {
       "name": "QMUIMainFrame",
       "source_files": "QMUIKit/QMUIMainFrame",
       "dependencies": {
-        "QMUIKit/QMUICore": [],
-        "QMUIKit/QMUIComponents/QMUINavigationTitleView": [],
-        "QMUIKit/QMUIComponents/QMUITableView": [],
-        "QMUIKit/QMUIComponents/QMUITableViewHeaderFooterView": [],
-        "QMUIKit/QMUIComponents/QMUIEmptyView": [],
-        "QMUIKit/QMUIComponents/QMUIKeyboardManager": [],
-        "QMUIKit/QMUILog": [],
-        "QMUIKit/QMUIComponents/QMUIMultipleDelegates": []
+        "QMUIKit/QMUICore": [
+
+        ],
+        "QMUIKit/QMUIComponents/QMUINavigationTitleView": [
+
+        ],
+        "QMUIKit/QMUIComponents/QMUITableView": [
+
+        ],
+        "QMUIKit/QMUIComponents/QMUITableViewHeaderFooterView": [
+
+        ],
+        "QMUIKit/QMUIComponents/QMUIEmptyView": [
+
+        ],
+        "QMUIKit/QMUIComponents/QMUIKeyboardManager": [
+
+        ],
+        "QMUIKit/QMUILog": [
+
+        ],
+        "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+        ]
       }
     },
     {
@@ -87,21 +107,27 @@
     {
       "name": "QMUIComponents",
       "dependencies": {
-        "QMUIKit/QMUICore": []
+        "QMUIKit/QMUICore": [
+
+        ]
       },
       "subspecs": [
         {
           "name": "QMUICAAnimationExtension",
           "source_files": "QMUIKit/QMUIComponents/CAAnimation+QMUI.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": []
+            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+            ]
           }
         },
         {
           "name": "QMUICALayerExtension",
           "source_files": "QMUIKit/QMUIComponents/CALayer+QMUIViewAnimation.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": []
+            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+            ]
           }
         },
         {
@@ -112,22 +138,30 @@
           "name": "QMUINavigationTitleView",
           "source_files": "QMUIKit/QMUIComponents/QMUINavigationTitleView.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUIAppearance": []
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAppearance": [
+
+            ]
           }
         },
         {
           "name": "QMUIButton",
           "source_files": "QMUIKit/QMUIComponents/QMUIButton/QMUIButton.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUILayouter": []
+            "QMUIKit/QMUIComponents/QMUILayouter": [
+
+            ]
           }
         },
         {
           "name": "QMUINavigationButton",
           "source_files": "QMUIKit/QMUIComponents/QMUIButton/QMUINavigationButton.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIMainFrame": []
+            "QMUIKit/QMUIMainFrame": [
+
+            ]
           }
         },
         {
@@ -138,7 +172,9 @@
           "name": "QMUITableView",
           "source_files": "QMUIKit/QMUIComponents/QMUITableView.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUITableViewProtocols": []
+            "QMUIKit/QMUIComponents/QMUITableViewProtocols": [
+
+            ]
           }
         },
         {
@@ -149,8 +185,12 @@
           "name": "QMUIEmptyView",
           "source_files": "QMUIKit/QMUIComponents/QMUIEmptyView.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUIAppearance": []
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAppearance": [
+
+            ]
           }
         },
         {
@@ -165,18 +205,30 @@
           "name": "QMUISheetPresentation",
           "source_files": "QMUIKit/QMUIComponents/QMUISheetPresentation/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIMainFrame": [],
-            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [],
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUINavigationButton": []
+            "QMUIKit/QMUIMainFrame": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUINavigationButton": [
+
+            ]
           }
         },
         {
           "name": "QMUIKeyboardManager",
           "source_files": "QMUIKit/QMUIComponents/QMUIKeyboardManager.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIAppearance": [],
-            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": []
+            "QMUIKit/QMUIComponents/QMUIAppearance": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+            ]
           }
         },
         {
@@ -187,12 +239,24 @@
           "name": "QMUIAlertController",
           "source_files": "QMUIKit/QMUIComponents/QMUIAlertController.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIModalPresentationViewController": [],
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUITextField": [],
-            "QMUIKit/QMUIComponents/QMUIKeyboardManager": [],
-            "QMUIKit/QMUIComponents/QMUIAppearance": [],
-            "QMUIKit/QMUIComponents/QMUILabel": []
+            "QMUIKit/QMUIComponents/QMUIModalPresentationViewController": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITextField": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIKeyboardManager": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAppearance": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUILabel": [
+
+            ]
           }
         },
         {
@@ -203,37 +267,63 @@
           "name": "QMUICellHeightCache",
           "source_files": "QMUIKit/QMUIComponents/QMUICellHeightCache.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUITableViewProtocols": []
+            "QMUIKit/QMUIComponents/QMUITableViewProtocols": [
+
+            ]
           }
         },
         {
           "name": "QMUICellHeightKeyCache",
           "source_files": "QMUIKit/QMUIComponents/QMUICellHeightKeyCache/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUITableViewProtocols": [],
-            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": []
+            "QMUIKit/QMUIComponents/QMUITableViewProtocols": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+            ]
           }
         },
         {
           "name": "QMUICellSizeKeyCache",
           "source_files": "QMUIKit/QMUIComponents/QMUICellSizeKeyCache/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": []
+            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+            ]
           }
         },
         {
           "name": "QMUIConsole",
           "source_files": "QMUIKit/QMUIComponents/QMUIConsole/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIResources": [],
-            "QMUIKit/QMUIComponents/QMUITextView": [],
-            "QMUIKit/QMUIComponents/QMUITextField": [],
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUITableView": [],
-            "QMUIKit/QMUIComponents/QMUITableViewCell": [],
-            "QMUIKit/QMUIComponents/QMUICellHeightKeyCache": [],
-            "QMUIKit/QMUIComponents/QMUIPopupMenuView": [],
-            "QMUIKit/QMUIComponents/QMUICAAnimationExtension": []
+            "QMUIKit/QMUIResources": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITextView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITextField": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITableView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITableViewCell": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUICellHeightKeyCache": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIPopupMenuView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUICAAnimationExtension": [
+
+            ]
           }
         },
         {
@@ -244,23 +334,45 @@
           "name": "QMUIDialogViewController",
           "source_files": "QMUIKit/QMUIComponents/QMUIDialogViewController.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIMainFrame": [],
-            "QMUIKit/QMUIComponents/QMUILabel": [],
-            "QMUIKit/QMUIComponents/QMUIModalPresentationViewController": [],
-            "QMUIKit/QMUIComponents/QMUITableView": [],
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUITextField": [],
-            "QMUIKit/QMUIComponents/QMUITableViewCell": [],
-            "QMUIKit/QMUIComponents/QMUINavigationTitleView": [],
-            "QMUIKit/QMUIComponents/QMUIAppearance": []
+            "QMUIKit/QMUIMainFrame": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUILabel": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIModalPresentationViewController": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITableView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITextField": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITableViewCell": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUINavigationTitleView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAppearance": [
+
+            ]
           }
         },
         {
           "name": "QMUIEmotionView",
           "source_files": "QMUIKit/QMUIComponents/QMUIEmotionView.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIResources": [],
-            "QMUIKit/QMUIComponents/QMUIButton": []
+            "QMUIKit/QMUIResources": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ]
           }
         },
         {
@@ -275,13 +387,27 @@
           "name": "QMUIImagePreviewView",
           "source_files": "QMUIKit/QMUIComponents/QMUIImagePreviewView/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIZoomImageView": [],
-            "QMUIKit/QMUIComponents/QMUICollectionViewPagingLayout": [],
-            "QMUIKit/QMUIComponents/QMUIEmptyView": [],
-            "QMUIKit/QMUIComponents/QMUIPieProgressView": [],
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUIAppearance": [],
-            "QMUIKit/QMUIMainFrame": []
+            "QMUIKit/QMUIComponents/QMUIZoomImageView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUICollectionViewPagingLayout": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIEmptyView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIPieProgressView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAppearance": [
+
+            ],
+            "QMUIKit/QMUIMainFrame": [
+
+            ]
           }
         },
         {
@@ -292,17 +418,27 @@
           "name": "QMUIModalPresentationViewController",
           "source_files": "QMUIKit/QMUIComponents/QMUIModalPresentationViewController.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIKeyboardManager": [],
-            "QMUIKit/QMUIComponents/QMUIAppearance": []
+            "QMUIKit/QMUIComponents/QMUIKeyboardManager": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAppearance": [
+
+            ]
           }
         },
         {
           "name": "QMUIMoreOperationController",
           "source_files": "QMUIKit/QMUIComponents/QMUIMoreOperationController.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIModalPresentationViewController": [],
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUIAppearance": []
+            "QMUIKit/QMUIComponents/QMUIModalPresentationViewController": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAppearance": [
+
+            ]
           }
         },
         {
@@ -317,34 +453,54 @@
           "name": "QMUIPopupContainerView",
           "source_files": "QMUIKit/QMUIComponents/QMUIPopupContainerView.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIMainFrame": [],
-            "QMUIKit/QMUIComponents/QMUIAppearance": []
+            "QMUIKit/QMUIMainFrame": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAppearance": [
+
+            ]
           }
         },
         {
           "name": "QMUIPopupMenuView",
           "source_files": "QMUIKit/QMUIComponents/QMUIPopupMenuView/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUITableView": [],
-            "QMUIKit/QMUIComponents/QMUILabel": [],
-            "QMUIKit/QMUIComponents/QMUILayouter": [],
-            "QMUIKit/QMUIComponents/QMUIPopupContainerView": [],
-            "QMUIKit/QMUIComponents/QMUICheckbox": []
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITableView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUILabel": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUILayouter": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIPopupContainerView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUICheckbox": [
+
+            ]
           }
         },
         {
           "name": "QMUIScrollAnimator",
           "source_files": "QMUIKit/QMUIComponents/QMUIScrollAnimator/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": []
+            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+            ]
           }
         },
         {
           "name": "QMUIEmotionInputManager",
           "source_files": "QMUIKit/QMUIComponents/QMUIEmotionInputManager.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIEmotionView": []
+            "QMUIKit/QMUIComponents/QMUIEmotionView": [
+
+            ]
           }
         },
         {
@@ -355,9 +511,15 @@
           "name": "QMUISearchController",
           "source_files": "QMUIKit/QMUIComponents/QMUISearchController.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIMainFrame": [],
-            "QMUIKit/QMUIComponents/QMUISearchBar": [],
-            "QMUIKit/QMUIComponents/QMUIEmptyView": []
+            "QMUIKit/QMUIMainFrame": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUISearchBar": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIEmptyView": [
+
+            ]
           }
         },
         {
@@ -368,7 +530,9 @@
           "name": "QMUITableViewCell",
           "source_files": "QMUIKit/QMUIComponents/QMUITableViewCell.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIButton": []
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ]
           }
         },
         {
@@ -383,45 +547,87 @@
           "name": "QMUITextField",
           "source_files": "QMUIKit/QMUIComponents/QMUITextField.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": []
+            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+            ]
           }
         },
         {
           "name": "QMUITextView",
           "source_files": "QMUIKit/QMUIComponents/QMUITextView.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUILabel": [],
-            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": []
+            "QMUIKit/QMUIComponents/QMUILabel": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+            ]
           }
         },
         {
           "name": "QMUITheme",
           "source_files": "QMUIKit/QMUIComponents/QMUITheme/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIImagePickerLibrary": [],
-            "QMUIKit/QMUIComponents/QMUIAlertController": [],
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUIConsole": [],
-            "QMUIKit/QMUIComponents/QMUIEmotionView": [],
-            "QMUIKit/QMUIComponents/QMUIEmptyView": [],
-            "QMUIKit/QMUIComponents/QMUIGridView": [],
-            "QMUIKit/QMUIComponents/QMUIImagePreviewView": [],
-            "QMUIKit/QMUIComponents/QMUILabel": [],
-            "QMUIKit/QMUIComponents/QMUIPopupContainerView": [],
-            "QMUIKit/QMUIComponents/QMUIPopupMenuView": [],
-            "QMUIKit/QMUIComponents/QMUITextField": [],
-            "QMUIKit/QMUIComponents/QMUITextView": [],
-            "QMUIKit/QMUIComponents/QMUIToastView": [],
-            "QMUIKit/QMUIComponents/QMUIModalPresentationViewController": [],
-            "QMUIKit/QMUIComponents/QMUIBadge": []
+            "QMUIKit/QMUIComponents/QMUIImagePickerLibrary": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAlertController": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIConsole": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIEmotionView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIEmptyView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIGridView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIImagePreviewView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUILabel": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIPopupContainerView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIPopupMenuView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITextField": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITextView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIToastView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIModalPresentationViewController": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIBadge": [
+
+            ]
           }
         },
         {
           "name": "QMUITips",
           "source_files": "QMUIKit/QMUIComponents/QMUITips.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIResources": [],
-            "QMUIKit/QMUIComponents/QMUIToastView": []
+            "QMUIKit/QMUIResources": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIToastView": [
+
+            ]
           }
         },
         {
@@ -438,11 +644,21 @@
             "QuartzCore"
           ],
           "dependencies": {
-            "QMUIKit/QMUIResources": [],
-            "QMUIKit/QMUIComponents/QMUIEmptyView": [],
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUIPieProgressView": [],
-            "QMUIKit/QMUIComponents/QMUIAssetLibrary": []
+            "QMUIKit/QMUIResources": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIEmptyView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIPieProgressView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAssetLibrary": [
+
+            ]
           }
         },
         {
@@ -457,28 +673,60 @@
           "name": "QMUIImagePickerLibrary",
           "source_files": "QMUIKit/QMUIComponents/ImagePickerLibrary/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIMainFrame": [],
-            "QMUIKit/QMUIResources": [],
-            "QMUIKit/QMUIComponents/QMUIImagePreviewView": [],
-            "QMUIKit/QMUIComponents/QMUITableViewCell": [],
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIComponents/QMUINavigationButton": [],
-            "QMUIKit/QMUIComponents/QMUIAssetLibrary": [],
-            "QMUIKit/QMUIComponents/QMUIZoomImageView": [],
-            "QMUIKit/QMUIComponents/QMUIAlertController": [],
-            "QMUIKit/QMUIComponents/QMUIEmptyView": [],
-            "QMUIKit/QMUIComponents/QMUIAppearance": []
+            "QMUIKit/QMUIMainFrame": [
+
+            ],
+            "QMUIKit/QMUIResources": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIImagePreviewView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITableViewCell": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUINavigationButton": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAssetLibrary": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIZoomImageView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAlertController": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIEmptyView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIAppearance": [
+
+            ]
           }
         },
         {
           "name": "QMUILogManagerViewController",
           "source_files": "QMUIKit/QMUIComponents/QMUILogManagerViewController.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIMainFrame": [],
-            "QMUIKit/QMUIComponents/QMUIStaticTableView": [],
-            "QMUIKit/QMUIComponents/QMUITableView": [],
-            "QMUIKit/QMUIComponents/QMUIPopupMenuView": [],
-            "QMUIKit/QMUIComponents/QMUISearchController": []
+            "QMUIKit/QMUIMainFrame": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIStaticTableView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUITableView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIPopupMenuView": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUISearchController": [
+
+            ]
           }
         },
         {
@@ -489,38 +737,54 @@
           "name": "NavigationBarTransition",
           "source_files": "QMUIKit/QMUIComponents/NavigationBarTransition/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIMainFrame": [],
-            "QMUIKit/QMUIComponents/QMUINavigationTitleView": []
+            "QMUIKit/QMUIMainFrame": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUINavigationTitleView": [
+
+            ]
           }
         },
         {
           "name": "QMUIBadge",
           "source_files": "QMUIKit/QMUIComponents/QMUIBadge/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUILabel": []
+            "QMUIKit/QMUIComponents/QMUILabel": [
+
+            ]
           }
         },
         {
           "name": "QMUIToastView",
           "source_files": "QMUIKit/QMUIComponents/ToastView/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIKeyboardManager": []
+            "QMUIKit/QMUIComponents/QMUIKeyboardManager": [
+
+            ]
           }
         },
         {
           "name": "QMUIStaticTableView",
           "source_files": "QMUIKit/QMUIComponents/StaticTableView/*.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUITableViewCell": [],
-            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": []
+            "QMUIKit/QMUIComponents/QMUITableViewCell": [
+
+            ],
+            "QMUIKit/QMUIComponents/QMUIMultipleDelegates": [
+
+            ]
           }
         },
         {
           "name": "QMUICheckbox",
           "source_files": "QMUIKit/QMUIComponents/QMUICheckbox.{h,m}",
           "dependencies": {
-            "QMUIKit/QMUIComponents/QMUIButton": [],
-            "QMUIKit/QMUIResources": []
+            "QMUIKit/QMUIComponents/QMUIButton": [
+
+            ],
+            "QMUIKit/QMUIResources": [
+
+            ]
           }
         }
       ]

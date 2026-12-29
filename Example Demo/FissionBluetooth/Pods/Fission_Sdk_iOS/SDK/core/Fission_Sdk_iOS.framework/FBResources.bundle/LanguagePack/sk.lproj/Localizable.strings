@@ -1,0 +1,177 @@
+/* 
+  Localizable.strings
+  Fission_Sdk_iOS
+
+  Created by 裂变智能 on 2021/4/1.
+  
+*/
+
+//****************************** 🇸🇰斯洛伐克语 ******************************
+
+/**
+ FBAtCommand
+ */
+"蓝牙未打开或不支持" = "Bluetooth je vypnutý alebo nie je podporovaný";
+"尚未连接到设备" = "Nie je pripojené žiadne zariadenie";
+"设备尚未初始化完成" = "Inicializácia zariadenia sa ešte nedokončila";
+"写指令失败，或缺少连接参数" = "Príkaz sa nepodarilo odoslať alebo chýbajú parametre pripojenia";
+"应答超时" = "Uplynul časový limit odpovede";
+"AT指令异常，无效指令/无效参数" = "Chyba príkazu AT: neplatný príkaz alebo parameter";
+"参数错误，UTC时间设置不能为0" = "Chyba parametra: čas UTC nesmie byť 0";
+"参数错误，时区设置需大于等于-1440，小于等于+1440" = "Chyba parametra: časové pásmo musí byť v rozsahu od -1440 do +1440";
+"数据长度错误" = "Nesprávna dĺžka údajov";
+"设备连接超时" = "Uplynul časový limit pripojenia zariadenia";
+"数据写入失败" = "Údaje sa nepodarilo zapísať";
+
+"执行失败，低压无法执行" = "Chyba: úroveň nabitia batérie hodiniek je príliš nízka";
+"指令状态错误" = "Nesprávny stav príkazu";
+"常规运动中，请先停止当前运动" = "Prebieha cvičenie. Najprv ho ukončite";
+"正在通话中，无法执行此指令" = "Tento príkaz nie je počas hovoru k dispozícii";
+"手表取消开启运动" = "Spustenie cvičenia bolo na hodinkách zrušené";
+"本地无此运动信息" = "Toto cvičenie sa v zariadení nenašlo";
+"当前设备不支持此功能" = "Toto zariadenie nepodporuje túto funkciu";
+
+/**
+ FBBgCommand
+ */
+"参数错误，开始查询时间不能大于结束查询时间" = "Chyba parametra: čas začiatku dopytu nesmie byť neskorší ako čas konca";
+
+"参数错误，用户Id设置需大于0，小于0xFFFFFFFF（4294967295）" = "Chyba parametra: ID používateľa musí byť väčšie ako 0 a menšie ako 0xFFFFFFFF (4294967295)";
+"参数错误，用户昵称设置长度需小于32字节" = "Chyba parametra: prezývka musí byť kratšia ako 32 bajtov";
+"参数错误，用户身高设置需大于100cm，小于250cm" = "Chyba parametra: výška musí byť väčšia ako 100 cm a menšia ako 250 cm";
+"参数错误，用户体重设置需大于30kg，小于250kg" = "Chyba parametra: hmotnosť musí byť väčšia ako 30 kg a menšia ako 250 kg";
+"参数错误，用户年龄设置需大于5岁，小于130岁" = "Chyba parametra: vek musí byť vyšší ako 5 rokov a nižší ako 130 rokov";
+"参数错误，用户步幅设置需大于40，小于90" = "Chyba parametra: dĺžka kroku musí byť väčšia ako 40 a menšia ako 90";
+
+"参数错误，序号ID设置需大于等于0，小于等于%d" = "Chyba parametra: ID musí byť v rozsahu od 0 do %d";
+"参数错误，描述内容设置长度需小于24字节" = "Chyba parametra: opis musí byť kratší ako 24 bajtov";
+"参数错误，日期时间设置不能为空，格式：YYYY-MM-dd HH:mm" = "Chyba parametra: chýba dátum a čas. Formát: YYYY-MM-dd HH:mm";
+"参数错误，时间设置不能为空，格式：HH:mm" = "Chyba parametra: chýba čas. Formát: HH:mm";
+"参数错误，星期未选择" = "Chyba parametra: nie je vybraný deň v týždni";
+"参数错误，星期选中标记设置不能为空（星期日、星期一、星期二、星期三、星期四、星期五、星期六）" = "Chyba parametra: vyberte aspoň jeden deň v týždni (nedeľa, pondelok, utorok, streda, štvrtok, piatok, sobota)";
+
+"参数错误，起始时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Chyba parametra: čas začiatku musí byť zadaný v minútach od polnoci (0 až 1440)";
+"参数错误，结束时间，一天的绝对分钟（大于等于0分钟，小于等于1440分钟）" = "Chyba parametra: čas konca musí byť zadaný v minútach od polnoci (0 až 1440)";
+"参数错误，起始时间需小于结束时间" = "Chyba parametra: čas začiatku musí byť skorší ako čas konca";
+"参数错误，检测时间需大于0" = "Chyba parametra: trvanie detekcie musí byť väčšie ako 0";
+"参数错误，目标步数需大于0" = "Chyba parametra: cieľový počet krokov musí byť väčší ako 0";
+
+"参数错误，目标卡路里消耗需大于0" = "Chyba parametra: cieľový počet kalórií musí byť väčší ako 0";
+"参数错误，目标里程数需大于0" = "Chyba parametra: cieľová vzdialenosť musí byť väčšia ako 0";
+"参数错误，目标运动时间需大于0" = "Chyba parametra: cieľový čas cvičenia musí byť väčší ako 0";
+
+"参数错误，天气数据推送至少一天，最多%d天" = "Chyba parametra: počet dní v predpovedi počasia musí byť od 1 do %d";
+"参数错误，序号设置值范围0-%d" = "Chyba parametra: index musí byť v rozsahu 0 až %d";
+
+"参数错误，提前提醒天数，范围为1-3天" = "Chyba parametra: predstih pripomienky musí byť 1 až 3 dni";
+"参数错误，经期天数，范围为3-15天" = "Chyba parametra: dĺžka menštruácie musí byť 3 až 15 dní";
+"参数错误，经期周期天数，范围为17-60天" = "Chyba parametra: dĺžka menštruačného cyklu musí byť 17 až 60 dní";
+"参数错误，最后一次经期年月日，年份范围为最近两年（去年，今年），月份范围为1-12，日数范围为1-31" = "Chyba parametra: neplatný dátum poslednej menštruácie. Rok musí byť aktuálny alebo minulý, mesiac 1 až 12 a deň 1 až 31";
+"参数错误，提醒时间，小时范围为0-23，分钟范围为0-59" = "Chyba parametra: neplatný čas pripomienky. Hodiny musia byť v rozsahu 0 až 23 a minúty 0 až 59";
+
+"参数错误，心率提醒上限值需大于等于30，小于等于200" = "Chyba parametra: horný limit upozornenia na srdcový tep musí byť v rozsahu od 30 do 200";
+"参数错误，心率提醒下限值需大于等于30，小于等于200" = "Chyba parametra: dolný limit upozornenia na srdcový tep musí byť v rozsahu od 30 do 200";
+"参数错误，心率提醒下限值需小于心率提醒上限值" = "Chyba parametra: dolný limit upozornenia na srdcový tep musí byť nižší ako horný limit";
+"参数错误，心率值连续超标次数不能小于1" = "Chyba parametra: počet po sebe idúcich meraní srdcového tepu mimo rozsahu nesmie byť menší ako 1";
+
+"参数错误，联系人最多不能超过%d个" = "Chyba parametra: počet kontaktov nesmie byť vyšší ako %d";
+
+"空间不足" = "Nedostatok voľného miesta";
+"执行失败" = "Operácia zlyhala";
+"失败，数据校验未通过" = "Chyba: overenie údajov zlyhalo";
+"数据无效(格式错误)" = "Neplatné údaje (nesprávny formát)";
+"通信中(系统忙)" = "Prebieha komunikácia (systém je zaneprázdnený)";
+"无效指令" = "Neplatný príkaz";
+"协议版本不符" = "Verzie protokolu sa nezhodujú";
+"收到正确的结果" = "Bol prijatý správny výsledok";
+"数据错误" = "Chyba údajov";
+"接收超时" = "Uplynul časový limit prijímania údajov";
+"内存超出" = "Nedostatok pamäte";
+"校验和错误" = "Chyba kontrolného súčtu";
+"参数错误" = "Chyba parametra";
+"数据长度错误" = "Nesprávna dĺžka údajov";
+"未知的错误" = "Neznáma chyba";
+
+"没有卡片" = "Žiadne karty";
+"无激活的卡片" = "Žiadna aktívna karta";
+"已有相同 ID 的卡片" = "Karta s týmto ID už existuje";
+"没有此 ID 的卡片" = "Karta s týmto ID neexistuje";
+"创建卡片失败" = "Kartu sa nepodarilo vytvoriť";
+"删除卡片失败" = "Kartu sa nepodarilo vymazať";
+"卡片已满" = "Dosiahol sa maximálny počet kariet";
+
+/**
+ FBBluetoothOTA
+ */
+"参数错误，bin文件错误" = "Chyba parametra: neplatný súbor bin";
+"当前连接的设备OTA升级不可用" = "Aktualizácia OTA nie je pre pripojené zariadenie k dispozícii";
+"OTA升级失败，切换到OTA mode失败" = "Aktualizácia OTA zlyhala: nepodarilo sa prepnúť do režimu OTA";
+"OTA升级失败，不支持普通升级" = "Aktualizácia OTA zlyhala: bežná aktualizácia nie je podporovaná";
+"OTA升级失败，不支持静默升级" = "Aktualizácia OTA zlyhala: aktualizácia na pozadí nie je podporovaná";
+"手表电量低于30%" = "Úroveň nabitia batérie hodiniek je nižšia ako 30%";
+
+"正在同步数据，请稍后重试..." = "Prebieha synchronizácia údajov. Skúste to znova neskôr...";
+"空间不足禁止推送文件" = "Na odoslanie súboru nie je dostatok miesta";
+"适配号错误禁止升级" = "Aktualizácia nie je povolená: číslo kompatibility zariadenia sa nezhoduje";
+"设备处于禁止OTA状态，请稍后重试..." = "Aktualizácia OTA nie je v zariadení momentálne povolená. Skúste to znova neskôr...";
+"设备处于运动中，请结束运动后重试..." = "V zariadení prebieha cvičenie. Ukončite ho a skúste to znova...";
+"参数错误，未找到文件信息" = "Chyba parametra: informácie o súbore sa nenašli";
+
+"网络错误，请检查你的网络" = "Chyba siete. Skontrolujte pripojenie na internet";
+
+/* Payment card */
+"PIN须为4位数字" = "PIN musí mať 4 číslice";
+"手表保存PIN失败" = "Hodinkám sa nepodarilo uložiť PIN";
+"找不到该槽位的卡" = "V tomto slote sa nenašla žiadna karta";
+"支付IC上电失败" = "Platobný čip sa nepodarilo zapnúť";
+"指令编码失败" = "Príkaz sa nepodarilo zakódovať";
+"卡片字段不合法" = "Neplatné údaje karty";
+"卡片不能超过6张" = "Môžete pridať najviac 6 kariet";
+"脱敏卡号不合法" = "Neplatné maskované číslo karty";
+"有效期不合法" = "Neplatný dátum platnosti";
+"槽位或卡号重复" = "Duplicitný slot alebo číslo karty";
+"默认卡不能超过一张" = "Povolená je iba jedna predvolená karta";
+"支付卡片同步失败" = "Platobné karty sa nepodarilo synchronizovať";
+"未集成支付模块" = "Platobný modul nie je integrovaný";
+"支付模块失败" = "Chyba platobného modulu";
+"找不到该卡号的卡" = "Karta s týmto číslom sa nenašla";
+"未配置支付云端环境" = "Cloudové prostredie pre platby nie je nakonfigurované";
+"缺少FCM推送令牌" = "Chýba push token FCM";
+"Firebase未就绪" = "Služba Firebase nie je pripravená";
+"身份令牌格式无效" = "Použite id_token Infineon OIDC (trojdielny JWT). Nepoužívajte access token ani predponu Bearer.";
+"未连接手表" = "Nie sú pripojené žiadne hodinky";
+"请先设置支付密码" = "Najprv nastavte platobný PIN";
+"支付密码已锁定" = "Platobný PIN je zablokovaný";
+"请先登录支付账号" = "Najprv sa prihláste do platobného účtu";
+"手表已被挂起，不能添卡" = "Platby na týchto hodinkách sú pozastavené. Karty nie je možné pridať";
+"请先将手表戴在手腕上" = "Najprv si nasaďte hodinky na zápästie";
+"需要额外验证" = "Vyžaduje sa dodatočné overenie";
+"这张卡不需要继续验证" = "Túto kartu už netreba ďalej overovať";
+"找不到这张卡的验证方式，请删除后重新添加" = "Pre túto kartu sa nenašiel žiadny spôsob overenia. Vymažte ju a pridajte znova";
+"不支持这种验证方式" = "Tento spôsob overenia nie je podporovaný";
+"银行应用验证超时" = "Uplynul časový limit overenia v bankovej aplikácii";
+"银行应用验证没有通过" = "Overenie v bankovej aplikácii zlyhalo";
+"录卡界面配置不完整" = "Konfigurácia obrazovky na zadanie karty nie je úplná";
+"设置默认卡失败" = "Predvolenú kartu sa nepodarilo nastaviť";
+"没有匹配到可取消关联的设备" = "Nenašlo sa žiadne zodpovedajúce zariadenie, ktorého prepojenie možno zrušiť";
+"注册结果里没有支付实例号" = "Výsledok registrácie neobsahuje ID platobnej inštancie";
+"准备安全单元没有返回安装脚本" = "Príprava zabezpečeného prvku nevrátila inštalačný skript";
+"安装脚本无法解析" = "Inštalačný skript sa nepodarilo analyzovať";
+"安装脚本没有完整执行" = "Inštalačný skript sa nevykonal celý";
+"安全单元准备没有返回结果，设备 SEID 未缓存或卡号摘要失败" = "Príprava zabezpečeného prvku nevrátila výsledok. SEID zariadenia nie je vo vyrovnávacej pamäti alebo sa nepodarilo vytvoriť hash čísla karty";
+"开通指令无法组包" = "Príkazy na aktiváciu karty sa nepodarilo zostaviť";
+"开通指令没有完整执行" = "Príkazy na aktiváciu karty sa nevykonali úplne";
+"没有读到 Mastercard CASD 证书" = "Certifikát Mastercard CASD sa nepodarilo načítať";
+"没有读到 Visa CASD 证书" = "Certifikát Visa CASD sa nepodarilo načítať";
+"没有读到 RuPay CASD 证书" = "Certifikát RuPay CASD sa nepodarilo načítať";
+"删除脚本执行失败" = "Skript na vymazanie sa nepodarilo vykonať";
+"手表尚未注册支付" = "Tieto hodinky nie sú zaregistrované na platby";
+"没有拿到卡片列表" = "Zoznam kariet sa nepodarilo načítať";
+"支付模块设置PIN失败" = "Platobnému modulu sa nepodarilo nastaviť PIN";
+"手表已断开" = "Hodinky sa odpojili";
+"手表未连接" = "Hodinky nie sú pripojené";
+"支付蓝牙已释放" = "Platobné pripojenie Bluetooth bolo ukončené";
+"支付写入失败" = "Platobné údaje sa nepodarilo odoslať do hodiniek";
+"支付写入超时" = "Uplynul časový limit odosielania platobných údajov do hodiniek";
+"没有支付写入特征" = "Charakteristika na zápis platobných údajov sa nenašla";
+"未集成 Fission_Sdk_iOS/RTK，无法使用瑞昱原厂 OTA" = "Modul Fission_Sdk_iOS/RTK nie je integrovaný. Aktualizácia Realtek OTA nie je k dispozícii";

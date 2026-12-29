@@ -30,19 +30,28 @@
     preferences.minimumFontSize = 14.0;
     configuration.preferences = preferences;
     self.webView = ({
-        WKWebView * webView = [[WKWebView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, SCREEN_HEIGHT-NavigationContentTop) configuration:configuration];
+        WKWebView * webView = [[WKWebView alloc] initWithFrame:CGRectZero configuration:configuration];
         webView.UIDelegate = self;
         webView.navigationDelegate = self;
         [self.view addSubview:webView];
+        [webView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.right.bottom.equalTo(self.view);
+            make.top.mas_equalTo(FBNavigationBarHeight);
+        }];
         webView;
     });
     
     // 加载提示进度条
     self.progressView = ({
-        UIProgressView *progressView = [[UIProgressView alloc] initWithFrame:CGRectMake(0, NavigationContentTop, SCREEN_WIDTH, 1)];
+        UIProgressView *progressView = UIProgressView.new;
         progressView.tintColor = UIColor.redColor;
         progressView.trackTintColor = UIColorGray;
         [self.view addSubview:progressView];
+        [progressView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.right.equalTo(self.view);
+            make.top.mas_equalTo(FBNavigationBarHeight);
+            make.height.mas_equalTo(1);
+        }];
         progressView;
     });
     [self.webView addObserver:self forKeyPath:@"estimatedProgress" options:NSKeyValueObservingOptionNew context:NULL];
