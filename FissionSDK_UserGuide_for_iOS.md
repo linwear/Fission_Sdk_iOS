@@ -353,7 +353,7 @@ The SDK consists of the following modules. RTK, HS and Pay all include Core:
 | Core | Base module: Bluetooth connection, AT/BG commands, OTA management | ✅ |
 | RTK | Realtek chips: vendor OTA, dial RLE compression, voice | ✅ |
 | HS | HiSilicon chips: dial compression, opus; plus FFmpeg audio/video transcoding and NFC cracking | ✅ |
-| Pay | Payment cards (Infineon Secora). Requires Firebase, see [Payment card API](#payment-card-apifbpaycommand) |  |
+| Pay | Payment cards (Infineon Secora). Requires Firebase, installed by the app, see [Payment card API](#payment-card-apifbpaycommand) |  |
 
 The SDK can only be installed through CocoaPods.
 
@@ -384,13 +384,16 @@ pod 'Fission_Sdk_iOS/RTK', :git => 'https://github.com/linwear/Fission_Sdk_iOS.g
 pod 'Fission_Sdk_iOS/HS', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
 ```
 
-For payment cards, also add Pay and Firebase (the SDK does not install Firebase):
+For payment cards, also add Pay. The app installs Firebase itself, with CocoaPods or the officially recommended Swift Package Manager:
 
 ```ruby
 pod 'Fission_Sdk_iOS/Pay', :git => 'https://github.com/linwear/Fission_Sdk_iOS.git'
+# Install Firebase with CocoaPods:
 pod 'Firebase/Core'
 pod 'Firebase/Messaging'
 ```
+
+Swift Package Manager: in Xcode, `File > Add Package Dependencies`, repository `https://github.com/firebase/firebase-ios-sdk`, then select `FirebaseCore` and `FirebaseMessaging`. See [Add Firebase to your Apple project](https://firebase.google.com/docs/ios/setup).
 
 2. Run `pod install`, then open the generated `.xcworkspace`.
 
@@ -5953,7 +5956,8 @@ Payment cards require the `Fission_Sdk_iOS/Pay` module. Use it through `FBPayCom
 ### Before you start
 
 1. Add `config.plist` from Infineon to the app target. URLs, OEM, group and model are read from it.
-2. Infineon requires the app to integrate Firebase (FirebaseCore and FirebaseMessaging). The SDK does not install or initialize it. The app must:
+2. Infineon requires the app to integrate Firebase (FirebaseCore and FirebaseMessaging). The app installs Firebase itself, with CocoaPods or the officially recommended Swift Package Manager. The app must:
+   - Install Firebase. With CocoaPods, add `Firebase/Core` and `Firebase/Messaging`. With Swift Package Manager, add `https://github.com/firebase/firebase-ios-sdk` and select `FirebaseCore` and `FirebaseMessaging`.
    - Add `GoogleService-Info.plist` to the app target. Its `BUNDLE_ID` must match the app. Get the file from the Firebase console or the Infineon PORTAL team.
    - Upload the APNs key in the Firebase console. Enable `Push Notifications`, and `Remote notifications` under `Background Modes`.
    - At launch call `[FIRApp configure]` and `registerForRemoteNotifications`, then set the device token on `[FIRMessaging messaging].APNSToken`.
