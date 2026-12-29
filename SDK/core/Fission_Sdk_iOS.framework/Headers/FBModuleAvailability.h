@@ -100,8 +100,7 @@ static inline BOOL FBSDKIsHSCompressAvailable(void) {
 /// 运行时判断：宿主是否安装了 Pay 模块
 static inline BOOL FBSDKIsPayAvailable(void) {
     return NSClassFromString(@"SecoraWalletSDK.AuthManager") != nil
-        && NSClassFromString(@"SecoraWearableSDK.CommandAPDU") != nil
-        && NSClassFromString(@"SecoraBleSDK.BluetoothManager") != nil;
+        && NSClassFromString(@"SecoraWearableSDK.CommandAPDU") != nil;
 }
 
 #endif /* FBModuleAvailability_h */

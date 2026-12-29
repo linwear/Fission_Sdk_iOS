@@ -952,17 +952,6 @@
       },
       {
         "kind": "Import",
-        "name": "SecoraBleSDK",
-        "printedName": "SecoraBleSDK",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS",
-        "declAttributes": [
-          "AccessControl",
-          "Preconcurrency"
-        ]
-      },
-      {
-        "kind": "Import",
         "name": "iWearable",
         "printedName": "iWearable",
         "declKind": "Import",
@@ -3876,8 +3865,68 @@
       },
       {
         "kind": "Import",
-        "name": "SecoraBleSDK",
-        "printedName": "SecoraBleSDK",
+        "name": "iWearable",
+        "printedName": "iWearable",
+        "declKind": "Import",
+        "moduleName": "Fission_Sdk_iOS",
+        "declAttributes": [
+          "AccessControl",
+          "Preconcurrency"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "Fission_Sdk_iOS",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "Fission_Sdk_iOS"
+      },
+      {
+        "kind": "Import",
+        "name": "CryptoKit",
+        "printedName": "CryptoKit",
+        "declKind": "Import",
+        "moduleName": "Fission_Sdk_iOS"
+      },
+      {
+        "kind": "Import",
+        "name": "Security",
+        "printedName": "Security",
+        "declKind": "Import",
+        "moduleName": "Fission_Sdk_iOS"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "Fission_Sdk_iOS"
+      },
+      {
+        "kind": "Import",
+        "name": "SecoraWalletSDK",
+        "printedName": "SecoraWalletSDK",
+        "declKind": "Import",
+        "moduleName": "Fission_Sdk_iOS",
+        "declAttributes": [
+          "AccessControl",
+          "Preconcurrency"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "SecoraWearableSDK",
+        "printedName": "SecoraWearableSDK",
         "declKind": "Import",
         "moduleName": "Fission_Sdk_iOS",
         "declAttributes": [
@@ -3958,17 +4007,6 @@
       },
       {
         "kind": "Import",
-        "name": "SecoraBleSDK",
-        "printedName": "SecoraBleSDK",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS",
-        "declAttributes": [
-          "AccessControl",
-          "Preconcurrency"
-        ]
-      },
-      {
-        "kind": "Import",
         "name": "iWearable",
         "printedName": "iWearable",
         "declKind": "Import",
@@ -4031,99 +4069,6 @@
         "kind": "Import",
         "name": "SecoraWearableSDK",
         "printedName": "SecoraWearableSDK",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS",
-        "declAttributes": [
-          "AccessControl",
-          "Preconcurrency"
-        ]
-      },
-      {
-        "kind": "Import",
-        "name": "SecoraBleSDK",
-        "printedName": "SecoraBleSDK",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS",
-        "declAttributes": [
-          "AccessControl",
-          "Preconcurrency"
-        ]
-      },
-      {
-        "kind": "Import",
-        "name": "iWearable",
-        "printedName": "iWearable",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS",
-        "declAttributes": [
-          "AccessControl",
-          "Preconcurrency"
-        ]
-      },
-      {
-        "kind": "Import",
-        "name": "Foundation",
-        "printedName": "Foundation",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS",
-        "declAttributes": [
-          "RawDocComment"
-        ]
-      },
-      {
-        "kind": "Import",
-        "name": "CoreBluetooth",
-        "printedName": "CoreBluetooth",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS"
-      },
-      {
-        "kind": "Import",
-        "name": "CryptoKit",
-        "printedName": "CryptoKit",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS"
-      },
-      {
-        "kind": "Import",
-        "name": "Security",
-        "printedName": "Security",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS"
-      },
-      {
-        "kind": "Import",
-        "name": "UIKit",
-        "printedName": "UIKit",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS"
-      },
-      {
-        "kind": "Import",
-        "name": "SecoraWalletSDK",
-        "printedName": "SecoraWalletSDK",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS",
-        "declAttributes": [
-          "AccessControl",
-          "Preconcurrency"
-        ]
-      },
-      {
-        "kind": "Import",
-        "name": "SecoraWearableSDK",
-        "printedName": "SecoraWearableSDK",
-        "declKind": "Import",
-        "moduleName": "Fission_Sdk_iOS",
-        "declAttributes": [
-          "AccessControl",
-          "Preconcurrency"
-        ]
-      },
-      {
-        "kind": "Import",
-        "name": "SecoraBleSDK",
-        "printedName": "SecoraBleSDK",
         "declKind": "Import",
         "moduleName": "Fission_Sdk_iOS",
         "declAttributes": [
@@ -5035,182 +4980,182 @@
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "BooleanLiteral",
-      "offset": 1185,
+      "offset": 1113,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "StringLiteral",
-      "offset": 1812,
+      "offset": 1740,
       "length": 13,
       "value": "\"FBPaySecora\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 1862,
+      "offset": 1790,
       "length": 4,
       "value": "1001"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 1904,
+      "offset": 1832,
       "length": 4,
       "value": "1002"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 1950,
+      "offset": 1878,
       "length": 4,
       "value": "1004"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 2081,
+      "offset": 2009,
       "length": 4,
       "value": "1006"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 2209,
+      "offset": 2137,
       "length": 4,
       "value": "1007"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 2304,
+      "offset": 2232,
       "length": 4,
       "value": "1008"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 2418,
+      "offset": 2346,
       "length": 4,
       "value": "1009"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 2538,
+      "offset": 2466,
       "length": 4,
       "value": "1011"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 2675,
+      "offset": 2603,
       "length": 4,
       "value": "1012"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "StringLiteral",
-      "offset": 3778,
+      "offset": 3679,
       "length": 21,
       "value": "\"FBPaySecora.adapter\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "BooleanLiteral",
-      "offset": 3850,
+      "offset": 3751,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "Array",
-      "offset": 3944,
+      "offset": 3845,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "BooleanLiteral",
-      "offset": 12821,
+      "offset": 12639,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "Array",
-      "offset": 12863,
+      "offset": 12681,
       "length": 52,
       "value": "[\"jwtAuthenticationToken\", \"JwtAuthenticationToken\"]"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "StringLiteral",
-      "offset": 62321,
+      "offset": 61329,
       "length": 20,
       "value": "\"FBPayCardNicknames\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "StringLiteral",
-      "offset": 64814,
+      "offset": 63822,
       "length": 28,
       "value": "\"FBPayDeletedCardReferences\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraBridge.swift",
       "kind": "StringLiteral",
-      "offset": 66597,
+      "offset": 65605,
       "length": 20,
       "value": "\"FBPayCardAsDefault\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraSupport.swift",
       "kind": "BooleanLiteral",
-      "offset": 17205,
+      "offset": 17025,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraSupport.swift",
       "kind": "BooleanLiteral",
-      "offset": 18316,
+      "offset": 18136,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraProvision.swift",
       "kind": "StringLiteral",
-      "offset": 33556,
+      "offset": 33349,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraOce.swift",
       "kind": "StringLiteral",
-      "offset": 481,
+      "offset": 454,
       "length": 27,
       "value": "\"com.fission.pay.oce.keyId\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraOce.swift",
       "kind": "StringLiteral",
-      "offset": 549,
+      "offset": 522,
       "length": 33,
       "value": "\"com.fission.pay.oce.certificate\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraOce.swift",
       "kind": "StringLiteral",
-      "offset": 622,
+      "offset": 595,
       "length": 27,
       "value": "\"com.fission.pay.oce.pkcs8\""
     },
     {
       "filePath": "\/Users\/liebian\/Desktop\/FissionKit_Dev\/iOS-Fission\/Fission_Sdk_iOS\/FBBuletoothManger\/FBBasic\/FBPaySecoraOce.swift",
       "kind": "StringLiteral",
-      "offset": 4759,
+      "offset": 4732,
       "length": 21,
       "value": "\"com.fission.pay.oce\""
     },

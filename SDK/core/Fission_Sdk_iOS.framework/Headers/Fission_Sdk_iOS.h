@@ -15,7 +15,7 @@
   GitHub @link https://github.com/linwear/Fission_Sdk_iOS.git
   修改记录｜Modification Record:
  
-    project    2026-12-28  Version:4.0.0 Build:20261228002
+    project    2026-12-29  Version:4.0.0 Build:20261229001
                             1.最低系统版本要求 iOS 16.0 及以上
                             2.支持分模块集成:
                                 - 全量安装 RTK + HS 模块（包含Core基础）
