@@ -58,8 +58,6 @@ Pod::Spec.new do |spec|
   spec.subspec 'Pay_libs' do |s|
     s.vendored_frameworks  = 'SDK/pay/SecoraWalletSDK.framework',
                              'SDK/pay/SecoraWearableSDK.framework',
-                             'SDK/pay/SecoraBleSDK.framework',
-                             'SDK/pay/SecoraNfcSDK.framework',
                              'SDK/pay/iWearable.framework'
   end
 end
