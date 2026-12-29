@@ -293,7 +293,7 @@ Applies to: Fission_Sdk_iOS **4.0.0** (Build **20261229001**)
 
 | Version | Release Date | Update Content | Note |
 | :--- | :--- | :--- | :--- |
-| V4.0.0 | 2026-12-29 | 1. Requires iOS 16.0 or later<br>2. Modular integration: Core, RTK, HS and Pay can be installed separately, see "Import SDK"<br>3. Added the payment card module, see FBPayCommand / FBPayCard | Build 20261229001 |
+| V4.0.0 | 2026-12-29 | 1. Requires iOS 16.0 or later<br>2. Modular integration: Core, RTK, HS and Pay can be installed separately, see "Import SDK"<br>3. Added the payment card module, see FBPayCommand / FBPayCard<br>4. FBFirmwareVersionObject new flag: whether Infineon wallet payment is supported, supportInfineonWalletPayment | Build 20261229001 |
 | V3.3.7 | 2026-04-22 | 1. Sleep status record, added resting heart rate (some devices only), see FBSleepStatusRecordModel<br>2. Fixed altitude parsing |  |
 | V3.3.6 | 2026-04-03 | 1. Compatible with RTK OTA upgrade |  |
 | V3.3.5 | 2026-02-05 | 1. Generating a custom dial now returns FBCustomDialResult instead of NSData<br>2. Swift5 |  |
@@ -963,6 +963,7 @@ For `BOOL` flags, YES means supported and NO means not supported.
 | `supportBloodComponentPrivate` | `BOOL` | Whether to support private mode for blood components |
 | `supportBloodSugarPrivate` | `BOOL` | Whether to support private mode for blood sugar |
 | `supportBloodPressurePrivate` | `BOOL` | Whether to support private mode for blood pressure |
+| `supportInfineonWalletPayment` | `BOOL` | Whether to support Infineon wallet payment |
 
 <a id="fb_chipmanufacturertype"></a>
 
@@ -5951,7 +5952,7 @@ Depends on `slm_remote_iOS.framework` in the HS module. The input comes from `fb
 
 ## Payment card API（FBPayCommand）
 
-Payment cards require the `Fission_Sdk_iOS/Pay` module. Use it through `FBPayCommand.sharedInstance`. The APIs are listed in calling order.
+Payment cards require the `Fission_Sdk_iOS/Pay` module. Use it through `FBPayCommand.sharedInstance`. The APIs are listed in calling order. Before calling them, confirm that `FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment` is YES.
 
 ### Before you start
 
@@ -5965,6 +5966,7 @@ Payment cards require the `Fission_Sdk_iOS/Pay` module. Use it through `FBPayCom
    - After signing in, subscribe to the topics from `fbPayPushTopics` with `[[FIRMessaging messaging] subscribeToTopic:]`. Without them, device detach and forced sign-out notifications may not arrive.
    - Forward received notifications unchanged to `fbPayForwardRemoteNotificationToSecora:completion:`. Card provisioning, transaction history, card deletion or device detach from the cloud, and forced sign-out all use them.
 3. Register a URL scheme in `CFBundleURLTypes` in `Info.plist` so that the app can be reopened after bank verification. If there are several, the SDK uses the first one.
+4. Before calling the payment APIs, confirm that `FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment` is YES.
 
 **Code example, set up Firebase and the system callbacks in AppDelegate:**
 
@@ -6093,6 +6095,9 @@ typedef void (^FBPayCardsChangedBlock)(NSArray<FBPayCard *> * _Nullable cards, N
 
 /** 是否默认卡。同一时刻最多一张｜Whether this is the default card. At most one card at a time */
 @property (nonatomic, assign) BOOL isDefault;
+
+/** 是否冻结。冻结后手表置灰且不能支付。账户状态为 Suspended 时为 YES｜Whether the card is frozen. A frozen card is greyed out on the watch and cannot pay. YES when the account status is Suspended */
+@property (nonatomic, assign) BOOL isFrozen;
 
 /** 英飞凌返回的卡片状态，例如 Active、Suspended、Pending。Pending 表示还没有开通完成，不能支付，不会设为默认卡，也不下发到手表，可以删除｜Card status returned by Infineon, such as Active, Suspended or Pending. A Pending card is not fully provisioned: it cannot pay, is never the default and is not sent to the watch. It can be deleted */
 @property (nonatomic, copy, nullable) NSString *status;
@@ -6270,7 +6275,7 @@ Refresh from the account, which is the source of truth, and sync the full list t
 
 #### Set the payment PIN
 
-Set the 4-digit payment PIN: write it to the secure element, then notify the watch. Sign-in required
+Set the 4-digit payment PIN: write it to the secure element, then notify the watch. Sign-in required. Weak PINs with four identical digits, or four strictly increasing or decreasing digits, are rejected
 
 ```objective-c
 - (void)fbPayNotifyPin:(NSString *)pin block:(FBPayResultBlock)block;
@@ -6492,7 +6497,7 @@ End adding a card early. Pass YES when the user quits, NO when adding failed. A 
 
 #### Sync card changes
 
-Sync the full list to the watch after changing a nickname, the default card or the order
+Sync the full list to the watch after changing a nickname, the default card, freeze state or the order
 
 ```objective-c
 - (void)fbPaySyncCards:(NSArray<FBPayCard *> *)cards block:(FBPayResultBlock)block;
