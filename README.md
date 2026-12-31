@@ -107,7 +107,22 @@ Privacy - Bluetooth Always Usage Description
 
 3. 在 `Signing & Capabilities` 中开启 `Push Notifications`，以及 `Background Modes` 里的 `Remote notifications`｜In `Signing & Capabilities`, enable `Push Notifications`, and `Remote notifications` under `Background Modes`
 
-4. 在 `AppDelegate` 中初始化 Firebase 并转发推送｜Initialize Firebase and forward notifications in `AppDelegate`
+4. 英飞凌要求开启 App Attest。在 Apple Developer 中为对应 App ID 勾选 `App Attest`，在 Xcode 的 `Signing & Capabilities` 中添加 `App Attest`，并在对应 `xxx.entitlements` 中把 `App Attest Environment` 设为 `production`｜Infineon requires App Attest. Enable `App Attest` for the matching App ID in Apple Developer, add the `App Attest` capability in Xcode `Signing & Capabilities`, and set `App Attest Environment` to `production` in the matching `xxx.entitlements`
+
+| App ID App Attest  |
+| :----:  |
+| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/009.png) |
+
+| Xcode App Attest  |
+| :----:  |
+| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/010.png) |
+
+```xml
+<key>com.apple.developer.devicecheck.appattest-environment</key>
+<string>production</string>
+```
+
+5. 在 `AppDelegate` 中初始化 Firebase 并转发推送｜Initialize Firebase and forward notifications in `AppDelegate`
 ```objective-c
 #import <FirebaseCore/FirebaseCore.h>
 #import <FirebaseMessaging/FirebaseMessaging.h>
@@ -129,14 +144,14 @@ Privacy - Bluetooth Always Usage Description
 }
 ```
 
-5. 登录成功后和每次 FCM token 更新后，订阅 `fbPayPushTopics` 返回的 topic，退出登录后取消订阅。在 App 启动时注册 `fbPayOnDeviceLogout:`，处理强制退出｜After signing in and whenever the FCM token changes, subscribe to the topics from `fbPayPushTopics`, and unsubscribe after signing out. Register `fbPayOnDeviceLogout:` at launch to handle forced sign-out
+6. 登录成功后和每次 FCM token 更新后，订阅 `fbPayPushTopics` 返回的 topic，退出登录后取消订阅。在 App 启动时注册 `fbPayOnDeviceLogout:`，处理强制退出｜After signing in and whenever the FCM token changes, subscribe to the topics from `fbPayPushTopics`, and unsubscribe after signing out. Register `fbPayOnDeviceLogout:` at launch to handle forced sign-out
 ```objective-c
 for (NSString *topic in [FBPayCommand fbPayPushTopics]) {
     [[FIRMessaging messaging] subscribeToTopic:topic];
 }
 ```
 
-6. 登录、刷新、设密、添卡等接口的调用顺序见 `FBPayCommand.h` 的类说明｜See the class description in `FBPayCommand.h` for the calling order of sign-in, refresh, PIN and add-card APIs
+7. 登录、刷新、设密、添卡等接口的调用顺序见 `FBPayCommand.h` 的类说明｜See the class description in `FBPayCommand.h` for the calling order of sign-in, refresh, PIN and add-card APIs
 
 ### 使用｜Usage
 1. 由于SDK使用Objective-C与Swift混合开发。如果你的项目没有自动生成桥接头文件（Bridging Header），请手动创建一个。这里不对Bridging Header做过多叙述。｜Because the SDK is developed using a mixture of Objective-C and Swift. If your project does not automatically generate a bridging header file (Bridging Header), please create one manually. There is not much description of Bridging Header here.
@@ -190,7 +205,7 @@ for (NSString *topic in [FBPayCommand fbPayPushTopics]) {
 
 | Public Header Files  |
 | :----:  |
-| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/009.png) |
+| ![image1](https://github.com/linwear/Fission_Sdk_iOS/blob/main/Resources/011.png) |
 
      project    2026-12-29  Version:4.0.0 Build:20261229001
                             1.最低系统版本要求 iOS 16.0 及以上
