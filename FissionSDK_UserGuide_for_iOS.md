@@ -5965,8 +5965,19 @@ Payment cards require the `Fission_Sdk_iOS/Pay` module. Use it through `FBPayCom
    - Get the FCM token with `[[FIRMessaging messaging] tokenWithCompletion:]` and pass it when signing in.
    - After signing in, subscribe to the topics from `fbPayPushTopics` with `[[FIRMessaging messaging] subscribeToTopic:]`. Without them, device detach and forced sign-out notifications may not arrive.
    - Forward received notifications unchanged to `fbPayForwardRemoteNotificationToSecora:completion:`. Card provisioning, transaction history, card deletion or device detach from the cloud, and forced sign-out all use them.
-3. Register a URL scheme in `CFBundleURLTypes` in `Info.plist` so that the app can be reopened after bank verification. If there are several, the SDK uses the first one.
-4. Before calling the payment APIs, confirm that `FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment` is YES.
+3. Infineon requires App Attest. Enable `App Attest` for the matching App ID in Apple Developer, add the `App Attest` capability in Xcode `Signing & Capabilities`, and set `App Attest Environment` to `production` in the matching `xxx.entitlements`.
+
+![App ID App Attest](Resources/009.png)
+
+![Xcode App Attest](Resources/010.png)
+
+```xml
+<key>com.apple.developer.devicecheck.appattest-environment</key>
+<string>production</string>
+```
+
+4. Register a URL scheme in `CFBundleURLTypes` in `Info.plist` so that the app can be reopened after bank verification. If there are several, the SDK uses the first one.
+5. Before calling the payment APIs, confirm that `FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment` is YES.
 
 **Code example, set up Firebase and the system callbacks in AppDelegate:**
 
@@ -6006,7 +6017,8 @@ Payment cards require the `Fission_Sdk_iOS/Pay` module. Use it through `FBPayCom
 4. **Payment PIN**: must be set before adding a card.
 5. **Add a card**: call 5.1 → 5.7 in order. 5.5 and 5.6 are needed only when verification is required. Call `fbPayStopAddCardCancelled:block:` to end early.
 6. **Manage cards**: sync changes, delete, clear.
-7. **Unlink and sign out**: to unlink, call `fbPayUnlinkDeviceWithBlock:` before `fbPayLogoutWithBlock:`. Unsubscribe from the topics after signing out. Disconnecting Bluetooth does not unlink the watch.
+7. **Factory-reset script**: after signing in and connecting the watch, call `fbPayPushFactoryResetScriptWithBlock:` to store the secure-element factory-reset script on the watch. The script is only stored; the watch runs it locally during factory reset.
+8. **Unlink and sign out**: to unlink, call `fbPayUnlinkDeviceWithBlock:` before `fbPayLogoutWithBlock:`. Unsubscribe from the topics after signing out. Disconnecting Bluetooth does not unlink the watch.
 
 ```mermaid
 flowchart TD
@@ -6523,7 +6535,17 @@ Delete all cards on this watch. The watch stays linked
 - (void)fbPayClearCardsWithBlock:(FBPayResultBlock)block;
 ```
 
-### 7. Unlink and sign out
+### 7. Factory-reset script
+
+#### Fetch and store the secure-element factory-reset script
+
+Fetch the secure-element factory-reset script from the cloud and store it on the watch with `0704H`. Sign-in and a connected watch are required. Succeeds after the watch returns `8704H` with a matching CRC. The script is only stored and is not run on receipt; the watch runs it locally after the user confirms factory reset. The phone waits 30 seconds.
+
+```objective-c
+- (void)fbPayPushFactoryResetScriptWithBlock:(FBPayResultBlock)block;
+```
+
+### 8. Unlink and sign out
 
 #### Unlink the watch from the payment account
 
