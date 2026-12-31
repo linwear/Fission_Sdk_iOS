@@ -5965,8 +5965,19 @@ typedef NS_ENUM (NSInteger, FB_CUSTOMDIALITEMS) {
    - 登录前用 `[[FIRMessaging messaging] tokenWithCompletion:]` 取 FCM token，登录时传入。
    - 登录后用 `[[FIRMessaging messaging] subscribeToTopic:]` 订阅 `fbPayPushTopics` 返回的 topic，否则可能收不到解除关联和强制退出的推送。
    - 收到的推送原样转给 `fbPayForwardRemoteNotificationToSecora:completion:`。开卡、交易记录、云端删卡、解除关联和强制退出都要用到推送。
-3. 在 `Info.plist` 的 `CFBundleURLTypes` 注册 URL Scheme，用于银行验证后回到 App。有多个时，SDK 使用第一个。
-4. 调用支付接口前，先确认 `FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment` 为 YES。
+3. 英飞凌要求开启 App Attest。在 Apple Developer 中为对应 App ID 勾选 `App Attest`，在 Xcode 的 `Signing & Capabilities` 中添加 `App Attest`，并在对应 `xxx.entitlements` 中把 `App Attest Environment` 设为 `production`。
+
+![App ID App Attest](Resources/009.png)
+
+![Xcode App Attest](Resources/010.png)
+
+```xml
+<key>com.apple.developer.devicecheck.appattest-environment</key>
+<string>production</string>
+```
+
+4. 在 `Info.plist` 的 `CFBundleURLTypes` 注册 URL Scheme，用于银行验证后回到 App。有多个时，SDK 使用第一个。
+5. 调用支付接口前，先确认 `FBAllConfigObject.firmwareConfig.supportInfineonWalletPayment` 为 YES。
 
 **代码示例，在 AppDelegate 中接入 Firebase 和系统回调：**
 
@@ -6006,7 +6017,8 @@ typedef NS_ENUM (NSInteger, FB_CUSTOMDIALITEMS) {
 4. **支付密码**：添卡前必须先设置。
 5. **添卡**：按 5.1 → 5.7 依次调用，5.5、5.6 仅在需要验证时调用。中途结束调用 `fbPayStopAddCardCancelled:block:`。
 6. **卡片管理**：同步修改、删除、清空。
-7. **解除关联与退出**：需要解除关联时，先 `fbPayUnlinkDeviceWithBlock:` 再 `fbPayLogoutWithBlock:`，退出后取消订阅 topic。只断开蓝牙不会解除关联。
+7. **出厂重置脚本**：登录并连上手表后，调用 `fbPayPushFactoryResetScriptWithBlock:` 把安全单元出厂重置脚本存到手表。脚本只存储，恢复出厂时由手表本地执行。
+8. **解除关联与退出**：需要解除关联时，先 `fbPayUnlinkDeviceWithBlock:` 再 `fbPayLogoutWithBlock:`，退出后取消订阅 topic。只断开蓝牙不会解除关联。
 
 ```mermaid
 flowchart TD
@@ -6523,7 +6535,17 @@ typedef void (^FBPayCardEntryBlock)(FBPayCard * _Nullable card, NSError * _Nulla
 - (void)fbPayClearCardsWithBlock:(FBPayResultBlock)block;
 ```
 
-### 7. 解除关联与退出
+### 7. 出厂重置脚本
+
+#### 获取并推送安全单元出厂重置脚本
+
+从云端获取安全单元出厂重置脚本，并用 `0704H` 存到手表。需要先登录并连上手表。手表回 `8704H` 且 CRC 一致后回调成功。脚本只存储，收包时不执行；手表确认恢复出厂后本地执行。手机等待 30 秒。
+
+```objective-c
+- (void)fbPayPushFactoryResetScriptWithBlock:(FBPayResultBlock)block;
+```
+
+### 8. 解除关联与退出
 
 #### 解除手表与支付账号的关联
 
